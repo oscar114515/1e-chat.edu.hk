@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script>(function(){try{
+var W=window;if(W.__TOY_PERF__){return;}
+var P=W.performance;if(!P||!P.getEntriesByType){return;}
+var M={fw:[],sent:false};W.__TOY_PERF__=M;
+M.pnow=function(){try{return P.now?P.now():(Date.now()-M.t0);}catch(e){return 0;}};
+M.head=Math.round(P.now?P.now():0);
+M.t0=Math.round((P.timeOrigin!==undefined&&P.timeOrigin!==null)?P.timeOrigin:
+ ((P.timing&&P.timing.navigationStart)||Date.now()));
+M.sid=(W.crypto&&W.crypto.randomUUID)?W.crypto.randomUUID():
+ (Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10));
+M.fcp=undefined;
+M.readFCP=function(){try{
+ if(M.fcp!==undefined){return M.fcp;}
+ var es=P.getEntriesByType("paint")||[];
+ for(var i=0;i<es.length;i++){
+  if(es[i].name==="first-contentful-paint"){M.fcp=Math.round(es[i].startTime);return M.fcp;}}
+}catch(e){}
+return M.fcp;};
+try{var po=new W.PerformanceObserver(function(l){try{
+ var es=l.getEntries();for(var i=0;i<es.length;i++){
+  if(es[i].name==="first-contentful-paint"&&M.fcp===undefined){M.fcp=Math.round(es[i].startTime);
+   try{if(M.onFCP){M.onFCP();}}catch(e){}}}
+}catch(e){}});
+try{po.observe({type:"paint",buffered:true});}catch(e){po.observe({entryTypes:["paint"]});}
+}catch(e){}
+M.probe=function(){try{
+ var hit=[];var d=document;
+ var add=function(k){if(hit.indexOf(k)<0){hit.push(k);}};
+ if(W.unityInstance||W.UnityLoader||W.createUnityInstance){add("unity");}
+ if(W.vm||W.Scratch||W.ScratchVM){add("scratch");}
+ if(W.cc||W.cocos){add("cocos");}
+ if(W.Godot){add("godot");}
+ if(W.PIXI){add("pixi");}
+ if(W.Phaser){add("phaser");}
+ if(W.THREE){add("three");}
+ if(W.BABYLON){add("babylon");}
+ if(W.WebAssembly&&W.Module&&(W.Module.asm||W.Module.wasmBinary||W._malloc)){add("wasm");}
+ if(W.Vue||d.querySelector&&d.querySelector("[data-v-app]")){add("vue");}
+ if(W.React||W.ReactDOM){add("react");}
+ for(var i=0;i<hit.length;i++){if(M.fw.indexOf(hit[i])<0){M.fw.push(hit[i]);}}
+}catch(e){}};
+M.kind=function(){try{
+ var cv=document.getElementsByTagName?document.getElementsByTagName("canvas"):[];
+ var engine=["unity","scratch","cocos","godot","pixi","phaser","three","babylon"];
+ var hasEngine=false;
+ for(var i=0;i<engine.length;i++){if(M.fw.indexOf(engine[i])>=0){hasEngine=true;break;}}
+ if(cv&&cv.length>0){return hasEngine?"canvas-engine":"canvas";}
+ return hasEngine?"dom-engine":"dom";
+}catch(e){return "unknown";}};
+M.collect=function(withKind){try{
+ var nav=(P.getEntriesByType("navigation")||[])[0]||{};
+ var o={toy_id:M.toyID,render_mode:M.renderMode,layer:M.layer,
+  session_id:M.sid,time_origin:M.t0};
+ var put=function(k,v){try{var x=Math.round(v||0);if(x>0){o[k]=x;}}catch(e){}};
+ put("ttfb",nav.responseStart);put("dcl",nav.domContentLoadedEventEnd);
+ put("load",nav.loadEventEnd);put("doc_bytes",nav.decodedBodySize);
+ put("head_ms",M.head);put("transfer_bytes",nav.transferSize);
+ put("encoded_bytes",nav.encodedBodySize);
+ if(withKind){M.probe();o.kind=M.kind();o.fw=M.fw.join(",");}
+ var fcp=M.readFCP();
+ if(fcp!==undefined){o.fcp=fcp;}
+ if(M.fcpEst!==undefined){o.fcp_est=M.fcpEst;}
+ if(M.selfArmed){put("ff_self",M.ffSelf);o.ff_self_src=M.ffSrc||(M.selfDone?"none":"pending");}
+ return o;
+}catch(e){return null;}};
+}catch(e){}})();(function(){try{
+var W=window;var M=W.__TOY_PERF__;if(!M){return;}
+var P=W.performance;if(!P){return;}
+M.fcpEst=undefined;
+M.armEst=function(){try{
+ if(M.estArmed){return;}M.estArmed=true;
+ if(!W.MutationObserver){return;}
+ var D=document;
+ var SKIP={SCRIPT:1,STYLE:1,LINK:1,META:1,HEAD:1,TITLE:1,NOSCRIPT:1,TEMPLATE:1};
+ var INK={IMG:1,SVG:1,VIDEO:1,INPUT:1,BUTTON:1,TEXTAREA:1,SELECT:1};
+ var vis=function(n){try{var s=W.getComputedStyle(n);
+  return !s||(s.display!=="none"&&s.visibility!=="hidden"&&s.opacity!=="0");
+ }catch(e){return true;}};
+ var scan=function(n,dep){try{
+  if(dep>14){return false;}
+  if(n.nodeType===3){return /\S/.test(n.nodeValue||"");}
+  if(n.nodeType!==1){return false;}
+  if(SKIP[n.tagName]){return false;}
+  if(!vis(n)){return false;}
+  if(INK[n.tagName]){return true;}
+  try{var s=W.getComputedStyle(n);
+   if(s&&s.backgroundImage&&s.backgroundImage!=="none"){return true;}}catch(e){}
+  var c=n.childNodes||[];
+  for(var i=0;i<c.length;i++){if(scan(c[i],dep+1)){return true;}}
+  return false;
+ }catch(e){return false;}};
+ var anc=function(n){try{var p=n.parentNode;
+  while(p&&p.nodeType===1){if(SKIP[p.tagName]||!vis(p)){return false;}p=p.parentNode;}
+  return true;
+ }catch(e){return true;}};
+ var ink=function(n){try{
+  if(!n||!D.body){return false;}
+  if(n!==D.body&&(!D.body.contains||!D.body.contains(n))){return false;}
+  if(!anc(n)){return false;}
+  return scan(n,0);
+ }catch(e){return false;}};
+ var now=function(){try{return Math.round(P.now?P.now():(Date.now()-M.t0));}catch(e){return 0;}};
+ var mark=function(){try{
+  if(M.fcpEst!==undefined){return;}
+  var set=function(){try{if(M.fcpEst===undefined){M.fcpEst=now();}}catch(e){}};
+  if(W.requestAnimationFrame){W.requestAnimationFrame(function(){try{setTimeout(set,0);}catch(e){set();}});}
+  else{setTimeout(set,16);}
+ }catch(e){}};
+ var both=function(){try{mark();if(M.selfMark){M.selfMark();}}catch(e){}};
+ var mo=new W.MutationObserver(function(rs){try{
+  for(var i=0;i<rs.length;i++){
+   var a=rs[i].addedNodes||[];
+   for(var j=0;j<a.length;j++){if(ink(a[j])){both();mo.disconnect();return;}}
+   if(rs[i].type==="characterData"&&ink(rs[i].target)){both();mo.disconnect();return;}}
+ }catch(e){}});
+ mo.observe(D,{childList:true,subtree:true,characterData:true});
+}catch(e){}};
+}catch(e){}})();(function(){try{
+var W=window;var M=W.__TOY_PERF__;if(!M){return;}
+var P=W.performance;if(!P){return;}
+M.ffSelf=undefined;M.ffSrc=undefined;M.cvs=[];
+var hit=function(src){try{
+ if(M.ffSelf!==undefined){return;}
+ M.ffSelf=Math.round(M.pnow());M.ffSrc=src;M.unhookCtx();
+ try{if(M.onSelf){M.onSelf();}}catch(e){}
+}catch(e){}};
+M.unhookCtx=function(){try{
+ var H=W.HTMLCanvasElement;
+ if(M.gcOrig&&H&&H.prototype&&H.prototype.getContext===M.gcWrap){H.prototype.getContext=M.gcOrig;}
+ M.gcOrig=null;M.gcWrap=null;M.cvs=[];
+}catch(e){}};
+M.selfMark=function(){try{
+ if(M.ffSelf!==undefined||!W.requestAnimationFrame){return;}
+ W.requestAnimationFrame(function(){try{
+  W.requestAnimationFrame(function(){try{hit("raf2");}catch(e){}});
+ }catch(e){}});
+}catch(e){}};
+M.armSelf=function(){try{
+ if(M.selfArmed){return;}M.selfArmed=true;
+ var H=W.HTMLCanvasElement;
+ if(!H||!H.prototype||typeof H.prototype.getContext!=="function"){return;}
+ var orig=H.prototype.getContext;
+ M.gcOrig=orig;
+ M.gcWrap=function(t){
+  var r=orig.apply(this,arguments);
+  try{if(r&&M.cvs.length<8){
+   var dup=false;
+   for(var i=0;i<M.cvs.length;i++){if(M.cvs[i].c===this){dup=true;break;}}
+   if(!dup){M.cvs.push({c:this,t:(""+t).toLowerCase(),x:r,bad:false});}}}catch(e){}
+  return r;};
+ H.prototype.getContext=M.gcWrap;
+}catch(e){}};
+M.probeCanvas=function(round){try{
+ if(M.ffSelf!==undefined){return;}
+ var D=document;var gl=false;var tainted=false;
+ for(var i=0;i<M.cvs.length;i++){
+  var q=M.cvs[i];var cv=q.c;var x=q.x;
+  if(q.t.indexOf("webgl")>=0||q.t.indexOf("webgpu")>=0){gl=true;continue;}
+  if(q.bad||q.t!=="2d"||!x||!x.getImageData||!cv){continue;}
+  if(D.body&&D.body.contains&&!D.body.contains(cv)){continue;}
+  if(!cv.clientWidth||!cv.clientHeight||!cv.width||!cv.height){continue;}
+  var w=cv.width,h=cv.height;
+  var pts=[[w>>1,h>>1],[0,0],[w-1,h-1],[w>>2,h>>2]];
+  var p=pts[(round||0)%pts.length];
+  try{
+   var d=x.getImageData(p[0],p[1],1,1).data;
+   if(d[3]!==0||d[0]!==0||d[1]!==0||d[2]!==0){hit("pixel");return;}
+  }catch(er){q.bad=true;if(er&&er.name==="SecurityError"){tainted=true;}}
+ }
+ if(M.ffSrc===undefined){if(gl){M.ffSrc="gl-blind";}else if(tainted){M.ffSrc="tainted";}}
+}catch(e){}};
+}catch(e){}})();(function(){try{
+var W=window;var M=W.__TOY_PERF__;if(!M){return;}
+var NS="toy-shell-ability";
+M.toyID=47455601425408;M.renderMode=2;
+M.layer="content";
+M.armEst();M.armSelf();
+try{var pn=0;var pt=M.pnow();var pdone=function(){try{clearInterval(pk);}catch(e){}
+ try{if(M.unhookCtx){M.unhookCtx();}}catch(e){}
+ M.selfDone=true;try{if(M.onSelf){M.onSelf();}}catch(e){}};
+var pk=setInterval(function(){try{
+ M.probeCanvas(pn);
+ if(M.ffSelf!==undefined||++pn>=12||
+  (M.pnow()-pt)>=3600){pdone();}
+}catch(e){pdone();}},300);}catch(e){}
+M.seq=0;
+var flush=function(rs,up){try{
+ if(up==="self"){if(M.sent3){return;}M.sent3=true;}
+ else if(up){if(M.sent2){return;}M.sent2=true;}
+ else{if(M.sent){return;}M.sent=true;}
+ var o=M.collect(true);if(!o){return;}
+ o.flush_reason=up?(up==="self"?"self":"up"):rs;o.seq=++M.seq;o.ns=NS;o.type="perf";
+ M.pendingOut=(o.ff_self_src==="pending");
+ if(W.parent&&W.parent!==W){W.parent.postMessage(o,"*");}
+}catch(e){}};
+try{var n=0;var tk=setInterval(function(){try{M.probe();if(++n>8||M.done){clearInterval(tk);}}catch(e){}},400);}catch(e){}
+var arm=function(){try{
+ var waited=0;
+ var stop=function(t){try{M.done=true;clearInterval(t);}catch(e){}};
+ var tick=setInterval(function(){try{
+  waited+=300;
+  if(M.readFCP()!==undefined){stop(tick);flush("fcp",M.sent);return;}
+  if(M.fcpEst!==undefined){flush("est",false);}
+  if(waited>=5000){stop(tick);flush("bound",false);}
+ }catch(e){stop(tick);flush("err",false);}},300);
+ M.onFCP=function(){try{
+  if(!M.sent||M.sent2){return;}
+  stop(tick);flush("fcp",true);
+ }catch(e){}};
+ M.onSelf=function(){try{
+  if(!M.sent||M.sent3||!M.pendingOut){return;}
+  flush("self","self");
+ }catch(e){}};
+}catch(e){flush("err",false);}};
+if(document.readyState==="complete"){arm();}
+else{W.addEventListener("load",arm,false);}
+}catch(e){}})();</script><!-- local-mirror: anti-hotlink top-level redirect removed -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Minecraft JS 复刻版</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000;
+    touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  #ui { pointer-events: none; }
+  #textinput { position: absolute; display: none; background: transparent; border: none; outline: none; color: transparent;
+    caret-color: transparent; font-family: monospace; padding: 0 2px; z-index: 5; }
+  #err { position: absolute; left: 10%; top: 30%; width: 80%; color: #fff; font: 18px sans-serif; white-space: pre-wrap; display: none; text-align: center; }
+  #boot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font: 16px "Microsoft YaHei", sans-serif; background: #ef323d; }
+  /* LZTX Studio 本地版：開機畫面（載入動畫，等遊戲真正就緒才淡出） */
+  #lztx { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+    background: #0b0d11; transition: opacity .6s ease; pointer-events: none; }
+  #lztx.hide { opacity: 0; }
+  #lztx .box { width: 320px; text-align: center; }
+  #lztx b { display: block; color: #ffffff; font: 600 26px/1.2 "Microsoft YaHei", sans-serif; letter-spacing: 5px; }
+  #lztx .cn { display: block; margin-top: 8px; color: #8f9aad; font: 13px/1.2 "Microsoft YaHei", sans-serif; letter-spacing: 7px; }
+  #lztx .bar { position: relative; margin: 26px auto 0; width: 260px; height: 3px; background: #1c2029; overflow: hidden; }
+  #lztx .bar i { position: absolute; left: 0; top: 0; height: 100%; width: 0; background: #7ac74f;
+    transition: width .35s ease; box-shadow: 0 0 8px rgba(122,199,79,.7); }
+  #lztx .tip { display: block; margin-top: 12px; color: #6f7a8c; font: 12px/1.4 "Microsoft YaHei", sans-serif; letter-spacing: 1px; height: 17px; }
+  #lztx .skip { position: absolute; right: 16px; bottom: 14px; color: #4a5364; font: 11px/1 "Microsoft YaHei", sans-serif;
+    letter-spacing: 1px; cursor: pointer; pointer-events: auto; }
+  #lztx .skip:hover { color: #9aa6b8; }
+  /* ═══ 嵌入班級聊天室時用的「返回小遊戲」按鈕 ═══
+     只在 iframe 內顯示（?embed=1）。
+     重要：它會被搬進 #stage 裡面（見下面那段嵌入邏輯）。
+     因為手機直向時 #stage 會被 CSS 旋轉 90 度當橫向用，按鈕如果留在 body
+     就會停在未旋轉的座標系，看起來錯位、手指點不到。
+     搬進 #stage 之後它會跟遊戲一起轉 —— 但「左上角」也跟著轉了，
+     所以要按 currentRot() 動態設定 left / bottom（見 JS 那段）。
+     這裡只給一個不會出錯的預設值。 */
+  #mcBack{ position:fixed; left:10px; top:10px; z-index:9000; display:none;
+    align-items:center; justify-content:center; gap:6px;
+    height:32px; max-height:32px; min-height:32px; box-sizing:border-box;
+    width:auto; max-width:max-content;
+    padding:0 14px 0 10px; border:0; border-radius:999px; white-space:nowrap;
+    background:rgba(18,22,28,.82); color:#e8eef7; font:600 13px/1 "Microsoft YaHei",sans-serif;
+    letter-spacing:.5px; cursor:pointer; backdrop-filter:blur(10px);
+    box-shadow:0 4px 18px rgba(0,0,0,.45); pointer-events:auto; }
+  #mcBack:hover{ background:rgba(30,36,46,.92); }
+  #mcBack:active{ filter:brightness(1.3); }
+  #mcBack svg{ width:16px; height:16px; fill:none; stroke:currentColor;
+    stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  body.embed #mcBack{ display:flex; }
+</style>
+</head>
+<body>
+<!-- 嵌入聊天室時的返回鍵：按一下叫父頁面關掉小遊戲覆蓋層（跟其他小遊戲同一個做法） -->
+<button id="mcBack" type="button" aria-label="返回小遊戲">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>返回
+</button>
+<canvas id="gl"></canvas>
+<canvas id="ui"></canvas>
+<input id="textinput" type="text" autocomplete="off" spellcheck="false">
+<div id="boot">Minecraft JS 复刻版 · 正在加载…</div>
+<div id="err"></div>
+<div id="lztx">
+  <div class="box">
+    <b>LZTX STUDIO</b>
+    <span class="cn">梁喆同学工作室</span>
+    <div class="bar"><i id="lztxbar"></i></div>
+    <span class="tip" id="lztxtip">正在载入资源…</span>
+  </div>
+  <span class="skip" id="lztxskip">点击跳过 ›</span>
+</div>
+<script>
+  // 開機畫面：進度條 + 狀態文字，等遊戲真正就緒才淡出。
+  // 離開條件：game.state !== 'boot'（跟底部 #boot 的判斷一致），或使用者點「跳過」。
+  (function () {
+    var root = document.getElementById('lztx');
+    if (!root) return;
+    var bar = document.getElementById('lztxbar');
+    var tip = document.getElementById('lztxtip');
+    var done = false;
+
+    var steps = [
+      [0,  '正在载入资源…'],
+      [15, '正在初始化引擎…'],
+      [32, '正在准备材质与音效…'],
+      [50, '正在生成地形…'],
+      [70, '正在构建世界…'],
+      [86, '正在启动界面…'],
+      [96, '即将进入…'],
+    ];
+    var p = 0, si = 0;
+
+    // 進度條自己慢慢爬，最高爬到 96%，真正完成才跳到 100%
+    var tick = setInterval(function () {
+      if (done) return;
+      // 越接近 96 越慢，避免看起来卡住
+      var step = p < 40 ? 3.2 : p < 70 ? 1.8 : p < 88 ? 0.9 : 0.35;
+      p = Math.min(96, p + step * (0.6 + Math.random() * 0.8));
+      bar.style.width = p.toFixed(1) + '%';
+      while (si < steps.length && p >= steps[si][0]) { tip.textContent = steps[si][1]; si++; }
+    }, 120);
+
+    function finish() {
+      if (done) return;
+      done = true;
+      clearInterval(tick);
+      bar.style.width = '100%';
+      tip.textContent = '准备就绪';
+      setTimeout(function () {
+        root.className = 'hide';
+        setTimeout(function () { if (root.parentNode) root.parentNode.removeChild(root); }, 700);
+      }, 320);
+    }
+
+    document.getElementById('lztxskip').addEventListener('click', finish);
+
+    // 等真正就绪；同时最多等 30 秒，防止某天卡死永远不消失
+    var started = Date.now();
+    (function wait() {
+      if (done) return;
+      if ((window.game && window.game.state !== 'boot') || Date.now() - started > 30000) return finish();
+      setTimeout(wait, 100);
+    })();
+  })();
+</script>
+<script src="js/assets.js"></script>
+<script src="js/font.js"></script>
+<script src="js/texts.js"></script>
+<script src="js/util.js"></script>
+<script src="js/worldgen_data.js"></script>
+<script src="js/worldgen.js"></script>
+<script src="js/blockdata.js"></script>
+<script src="js/itemdata.js"></script>
+<script src="js/recipedata.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/world.js"></script>
+<script src="js/mesher.js"></script>
+<script src="js/models.js"></script>
+<script src="js/vmodels.js"></script>
+<script src="js/render.js"></script>
+<script src="js/render2.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/subtitles.js"></script>
+<script src="js/entity.js"></script>
+<script src="js/mobs2.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/save.js"></script>
+<script src="js/game.js"></script>
+<script src="js/terrain2.js"></script>
+<script src="js/features.js"></script>
+<script src="js/trees.js"></script>
+<script src="js/structures_data.js"></script>
+<script src="js/structgen.js"></script>
+<script src="js/structtypes.js"></script>
+<script src="js/gen_worker.js"></script>
+<script src="js/structures.js"></script>
+<script src="js/nbt.js"></script>
+<script src="js/anvil.js"></script>
+<script src="js/export.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/commands.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/dims.js"></script>
+<script src="js/nether_mobs.js"></script>
+<script src="js/village_mobs.js"></script>
+<script src="js/merchant.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/enchant.js"></script>
+<script src="js/workstations.js"></script>
+<script src="js/equip.js"></script>
+<script src="js/vehicles.js"></script>
+<script src="js/redstone.js"></script>
+<script src="js/itemuse.js"></script>
+<script src="js/entitydata.js"></script>
+<script src="js/etex.js"></script>
+<script src="js/emodel.js"></script>
+<script src="js/vmobs.js"></script>
+<script src="js/mobs_animals.js"></script>
+<script src="js/mobs_water.js"></script>
+<script src="js/mobs_hostile.js"></script>
+<script src="js/mobitems.js"></script>
+<script src="js/spawning.js"></script>
+<script src="js/draw2.js"></script>
+<script src="js/blockents.js"></script>
+<script src="js/decor.js"></script>
+<script src="js/items3.js"></script>
+<script src="js/specials.js"></script>
+<script src="js/raids.js"></script>
+<script src="js/cmdrun.js"></script>
+<script src="js/main.js"></script>
+<script src="js/touch.js"></script>
+<script src="js/perf.js"></script>
+<script src="js/netconfig.js"></script>
+<script src="js/net.js"></script>
+<script src="js/beacon.js"></script>
+<script src="js/cmdblock.js"></script>
+<script src="js/telemetry.js"></script>
+<script src="js/toy.js"></script>
+<script src="js/account.js"></script>
+<script src="js/capes.js"></script>
+<script src="js/capes_extra.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/social.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/onboard.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/vendor/firebase-app-compat.js"></script>
+<script src="js/vendor/firebase-database-compat.js"></script>
+<script src="js/signal-firebase.js"></script>
+<script src="js/p2p.js"></script>
+<script src="js/panorama_data.js"></script>
+<script src="js/panorama.js"></script>
+<script src="js/localopts.js"></script>
+<script src="js/mtr_data.js"></script>
+<script src="js/mtr_extra.js"></script>
+<script src="js/mtr_model.js"></script>
+<script src="js/mods.js"></script>
+<script src="js/mtr.js"></script>
+<script src="js/mtr_dashboard.js"></script>
+<script src="js/verity_ai.js"></script>
+<script src="js/as_audio.js"></script>
+<script src="js/verity_visual.js"></script>
+<script src="js/as_visual.js"></script>
+<script src="js/mod_visuals.js"></script>
+<script src="js/mod_features.js"></script>
+<script src="js/mclogin.js"></script>
+<script src="js/zoomify.js"></script>
+<script src="js/appleskin.js"></script>
+<script src="js/neat.js"></script>
+<script src="js/invhud.js"></script>
+<script src="js/betterf3.js"></script>
+<script src="js/tweakeroo.js"></script>
+<script src="js/jade_themes.js"></script>
+<script src="js/jade.js"></script>
+<script src="js/xaero.js"></script>
+<script src="js/naturecompass.js"></script>
+<script src="js/dynlights.js"></script>
+<script src="js/jei.js"></script>
+<script src="js/rei.js"></script>
+<script src="js/create_models.js"></script>
+<script src="js/create_etex.js"></script>
+<script src="js/create.js"></script>
+<!-- 雲端存檔：要等 Firebase SDK 同 MCLogin 都載好，所以放最後 -->
+<script src="js/cloudsave-firebase.js"></script>
+<script src="js/cloudsave.js"></script>
+<script>
+  // hide boot splash once the title screen is up
+  (function wait() { if (window.game && window.game.state !== 'boot') document.getElementById('boot').style.display = 'none'; else setTimeout(wait, 100); })();
+</script>
+<script>
+/* ═══ 嵌入班級聊天室（2026-12-06）══════════════════════════════════════
+   這一段只在 iframe 裡生效，用 file:// 直接開檔時完全不會干擾遊戲。
+   做三件事：
+     ① 顯示「返回」鍵，按下去叫父頁面關掉小遊戲覆蓋層（跟 game.html 其他
+        小遊戲用同一個 message 協定 type:'closeGames'，聊天室已經在聽）。
+     ② 收父頁面推過來的主題（light/dark），跟著切換外框底色 —— 聊天室
+        切淺色時，這頁不應該還是一片黑邊。
+     ③ 把鍵盤焦點拉進來。跟小恐龍那次一樣：iframe 開好之後焦點仍然留在
+        父頁面，WASD／空白鍵全部收不到，要先點一下畫面才有反應。
+   另外做一個彩蛋級的細節：iframe 內重新載入會把遊戲狀態清掉，所以
+   返回鍵是按「關閉覆蓋層」，不是回到小遊戲清單再重開。 */
+(function(){
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+  var qs = '';
+  try { qs = location.search || ''; } catch (e) {}
+  if (!embedded && qs.indexOf('embed=1') < 0) return;
+
+  document.body.classList.add('embed');
+
+  var back = document.getElementById('mcBack');
+  if (back) back.addEventListener('click', function(){
+    try { parent.postMessage({ type: 'closeGames' }, '*'); } catch (e) {}
+  });
+
+  /* ═══ 返回鍵：留在 body，用 position:fixed 固定在螢幕左上角 ═══
+     一開始想過把它搬進 #stage（讓它跟遊戲一起轉），但試了幾個寫法都不穩：
+       · 搬進去 → 按鈕跟住轉 90 度，文字變豎的
+       · 再 rotate(-90deg) 轉回來 → 轉軸與 left/bottom 互相打架，位置永遠差一個按鈕高度
+       · 而 #stage 的寬高又是 JS 動態寫上去的，寫死數值換部機就爆
+     所以改用最笨但最穩的做法：留在 body、position:fixed、左上角。
+     它跟 #stage 完全獨立，旋轉與否都不影響 —— 玩家拿直機看到的永遠是
+     左上角一個水平的「返回」。z-index 夠高就不會被 canvas 蓋住。
+     pointer-events 本身是 auto，canvas 不會攔到它。 */
+  function place(){
+    if (!back) return;
+    back.style.position = 'fixed';
+    back.style.left = '10px';
+    back.style.top = '10px';
+    back.style.right = '';
+    back.style.bottom = '';
+    back.style.transform = '';
+    back.style.transformOrigin = '';
+    back.style.zIndex = '9000';
+  }
+  place();
+  /* #stage 一出現就有可能蓋住它，所以每次版面變動都再拉一次 z-index（同埋確認位置） */
+  var guard = setInterval(place, 800);
+  setTimeout(function(){ clearInterval(guard); }, 20000);
+  window.addEventListener('resize', function(){ setTimeout(place, 100); });
+  window.addEventListener('orientationchange', function(){ setTimeout(place, 320); });
+
+  /* 主題同步：父頁面開頁面時會先推一次，之後用家切換也會再推 */
+  window.addEventListener('message', function(ev){
+    var d = ev && ev.data;
+    if (!d || d.type !== 'theme') return;
+    var light = d.theme === 'light';
+    document.documentElement.setAttribute('data-mc-theme', light ? 'light' : 'dark');
+    /* 只改外框（body 底色）。遊戲畫面本身由它自己的渲染邏輯處理，
+       不要去改 #gl / #ui 的背景，否則會蓋掉遊戲。 */
+    document.body.style.background = light ? '#e8edf3' : '#000';
+    var lz = document.getElementById('lztx');
+    if (lz) lz.style.background = light ? '#f2f5f8' : '#0b0d11';
+    var boot = document.getElementById('boot');
+    if (boot) boot.style.background = light ? '#cfd6df' : '#ef323d';
+  });
+
+  /* 鍵盤焦點：載入完成後搶一次；之後用家點畫面也會自然拿回 */
+  function grab(){
+    try { window.focus(); } catch (e) {}
+    try {
+      var c = document.getElementById('gl');
+      if (c && c.focus) { c.setAttribute('tabindex', '0'); c.focus(); }
+    } catch (e) {}
+  }
+  setTimeout(grab, 60);
+  setTimeout(grab, 700);
+  window.addEventListener('load', grab);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) grab();
+  });
+})();
+</script>
+</body>
+</html>

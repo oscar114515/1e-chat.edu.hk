@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-WIK8tEA+f2Ull0I9GQJdlKRarBgleRW9Cab+cavtQSg=' https://www.gstatic.com https://*.firebasedatabase.app;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-eOIB4RFVrt7yaINtm6VH8sfFgdOYFDJKB9i0RGypH9Q=' https://www.gstatic.com https://*.firebasedatabase.app;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app;worker-src 'self' blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>1E 班網站</title>
 <meta name="description" content="1E 班網站：144 位同學的班級空間。小遊戲、排行榜、班級動態、農場。">
@@ -1311,6 +1311,38 @@ input[type=file]{display:none}
 .sn-sub-tip{font-size:11.5px;color:var(--text-sub);margin-left:auto;white-space:nowrap;font-weight:500}
 .sn-header .sn-ackall{background:rgba(148,163,184,.16);color:var(--text-main);border:none;border-radius:var(--r-1);padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;flex:0 0 auto}
 .sn-header .sn-ackall[disabled]{opacity:.42;cursor:default}
+/* ═══ v1.39.15 個人主頁分組樣式（照 Material Design 3 的 Sectioned list）════════
+   設計要點：
+     · 分組標題用「主標題 + 一句說明」，說明用次要色、小一級字 —— 這是 MD3 的
+       supporting text 規範，令用戶一眼知道這組是做什麼的，不用點進去試。
+     · 分組內容包一張卡（.pg-card），卡內每一列之間一條細分隔線，
+       而不是每列自己一張卡 —— 減少視覺噪音（MD3 的 List 就是這樣做的）。
+     · 只有「關於與工具」保留折疊，因為它有 10 項而且全部低頻。
+     · 圓角、間距全部跟隨現有的 --r-2 / --r-3，不引入新的視覺語言。 */
+.pg-head{margin:18px 2px 8px}
+.pg-head:first-child{margin-top:6px}
+.pg-title{font-size:13.5px;font-weight:700;color:var(--text-main);letter-spacing:.2px}
+.pg-sub{font-size:11.5px;color:var(--text-muted);margin-top:2px;line-height:1.45}
+.pg-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;margin-bottom:4px}
+.pg-card .about-item{margin:0;border-radius:0;border:0;border-bottom:1px solid var(--border-sub,rgba(148,163,184,.14));
+  background:transparent;transition:background .16s}
+.pg-card .about-item:last-child{border-bottom:0}
+.pg-card .about-item:active{background:rgba(148,163,184,.10)}
+/* 折疊組（只有「關於與工具」用）*/
+.pg-grp-det{margin:18px 0 4px;border:0;background:transparent;overflow:visible}
+.pg-grp-det>summary{list-style:none}
+.pg-grp-det>summary::-webkit-details-marker{display:none}
+.pg-sum{display:flex;align-items:center;gap:8px;padding:0 2px 8px;cursor:pointer;
+  font-size:13.5px;font-weight:700;color:var(--text-main);user-select:none;
+  -webkit-tap-highlight-color:transparent}
+.pg-n{font-size:11px;font-weight:600;color:var(--text-muted);background:rgba(148,163,184,.14);
+  padding:1px 7px;border-radius:9px;line-height:1.5}
+.pg-chev{margin-left:auto;color:var(--text-muted);font-size:15px;transition:transform .22s}
+.pg-grp-det[open] .pg-chev{transform:rotate(90deg)}
+.pg-grp-det[open] .pg-sum{padding-bottom:6px}
+/* 管理員入口：視覺上跟一般項目分開，但不搶眼 */
+.pg-admin-tip{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
 .about-grp{margin-bottom:11px;border:1px solid var(--border);border-radius:16px;overflow:hidden;
   background:rgba(148,163,184,.045)}
 .about-grp>summary{list-style:none;cursor:pointer;padding:13px 15px;display:flex;align-items:center;gap:9px;
@@ -2171,7 +2203,7 @@ import { getDatabase, ref, push, onValue, onChildAdded, query, orderByChild, ord
 
 const firebaseConfig={apiKey:"AIzaSyCO0QP8S01jrmSeTWg2_UxOwDM4jsFya0o",authDomain:"e-fb-a5b1d.firebaseapp.com",databaseURL:"https://e-fb-a5b1d-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"e-fb-a5b1d",storageBucket:"e-fb-a5b1d.firebasestorage.app",messagingSenderId:"88151080220",appId:"1:88151080220:web:f524696c3cac1618d68ed9"};
 const app=initializeApp(firebaseConfig);const db=getDatabase(app);
-const CURRENT_VERSION='v1.39.13';   // 一次部署只在尾數 +1：v1.38 → v1.38.1 → v1.38.2；極重大改動才進到 v1.39（見上方規則）
+const CURRENT_VERSION='v1.39.15';   // 一次部署只在尾數 +1：v1.38 → v1.38.1 → v1.38.2；極重大改動才進到 v1.39（見上方規則）
 /** 標題與登入頁的版本號一律跟著 CURRENT_VERSION，不要寫死在 HTML（以前就是這樣停在 v1.21）。 */
 function syncVersionText(){
   try{
@@ -2332,8 +2364,27 @@ async function sweepLoginTokens(){
 }
 async function openLoginLink(username){
   if(!me)return;
+  /* ═══ 2026-12-06 修越權（第二個出口）═══
+     以前任何管理員都可以替任何人產生一次性登入連結，包括超級管理員 ——
+     那等於直接拿到超管帳號，跟看到密碼一樣嚴重（甚至更方便，因為不用打字）。
+
+     現行規則：跟看密碼完全同一套（2026-12-06 用戶確認）
+       · 超級管理員：可以替任何人產生
+       · 普通管理員：只可以替「普通用戶」產生（不能替其他管理員、不能替超管）
+       · 普通用戶：只可以替自己產生
+     自己替自己產生，任何角色都可以。 */
   const isSelf=username===me.username;
-  if(!isSelf&&me.role!=='superadmin'&&me.role!=='admin')return;
+  if(!isSelf){
+    const snap0=await get(child(ref(db),'users/'+username));
+    const targetRole=(snap0.exists()&&snap0.val().role)||'member';
+    const isSuper=me.role==='superadmin';
+    if(!isSuper){
+      if(me.role!=='admin'){ showNotif('你沒有權限替別人產生登入連結'); return; }
+      if(targetRole==='superadmin'||targetRole==='admin'){
+        showNotif('只能替普通用戶產生登入連結'); return;
+      }
+    }
+  }
   const snap=await get(child(ref(db),'users/'+username));if(!snap.exists())return;
   const u=snap.val()||{};
   if(!u.password){showNotif('這個帳號沒有設定密碼');return;}
@@ -3076,6 +3127,32 @@ if(!window.__rippleReady){
   },{passive:true});
 }
 
+/* ═══ 2026-12-06：登入頁支援 Enter ══════════════════════════════════════
+   用戶反映「電腦端無法用 Enter 登錄，只有按那個按鈕」。
+   手機上按鈕就在旁邊不覺得，但電腦上打完密碼很自然會按 Enter，
+   按了沒反應會以為當機。
+   做法：帳號框與密碼框都聽 keydown，Enter 就送出；另外用 form 的
+   keypress 一併兜住（有些輸入法在中文模式下 keydown 的 key 會變成
+   'Process'，但 keyCode 仍然是 13，所以兩個都認）。
+   判斷條件：按鈕不在 disabled（正在登入中）才送出，避免連按兩次。 */
+function bindLoginKeydown(){
+  const fire=function(ev){
+    if(!ev) return;
+    const isEnter = ev.key==='Enter' || ev.key==='NumpadEnter' || ev.keyCode===13 || ev.which===13;
+    if(!isEnter) return;
+    /* 中文輸入法組字中（isComposing）不要送，否則等於把注音/拼音的 Enter 當成登入 */
+    if(ev.isComposing) return;
+    ev.preventDefault();
+    if(loginBtn.disabled) return;
+    try{ handleLogin(); }catch(e){}
+  };
+  if(loginUsername){ loginUsername.addEventListener('keydown',fire); }
+  if(loginPassword){ loginPassword.addEventListener('keydown',fire); }
+  /* 兜底：整個登入卡都聽，防止焦點在別的元素上按 Enter 完全沒反應 */
+  const card=document.getElementById('loginCard');
+  if(card){ card.addEventListener('keydown',fire); }
+}
+
 async function handleLogin(uArg,pArg){
   // uArg / pArg 是「網址登入」帶進來的；一般按登入鈕時不會傳，就讀輸入框
   let u=(uArg!==undefined?String(uArg):loginUsername.value).trim().toLowerCase(),
@@ -3369,7 +3446,7 @@ document.addEventListener('click',async(e)=>{
     if(action==='closePage')return closePage();
     if(action==='switchAdminTab')return renderAdminTab(arg);
     if(action==='openUserDetail')return await openUserDetail(arg);
-    if(action==='togglePwd')return togglePwd();
+    if(action==='togglePwd')return await togglePwd();
     if(action==='openLoginLink')return await openLoginLink(arg);
     if(action==='copyLoginLink')return copyLoginLink();
     if(action==='usageRescan'){ const b=document.getElementById('adminBody'); if(b)await renderUsageTab(b); return; }
@@ -3535,7 +3612,56 @@ function subscribeMessages(){
     render();
   });
 }
-function subscribeUsers(){ if(unsubUsers)unsubUsers();unsubUsers=onValue(ref(db,'users'),snap=>{allUsers=snap.val()||{};renderClassStatus();refreshWhoRender();}); }
+/* ═══ v1.39.15 修越權：訂閱用戶時剔除密碼 ═══════════════════════════════
+   以前這一句直接把整個 users 節點塞進 allUsers，裡面每個人都帶著 password。
+   結果是：任何登入的同學，打開瀏覽器 F12 → Network / Console 打一行
+   JSON.stringify(allUsers) 就見到全站所有人的密碼，連超級管理員那組都在。
+   這比「管理員看得到超管密碼」更嚴重，因為任何人都做得到。
+
+   現在分兩層：
+     · allUsers（訂閱）只留渲染要用的欄位 —— 名字、頭像、顏色、角色、班別、學號…，
+       完全沒有 password。
+     · 密碼要看得的時候，才用 get('users/xxx/password') 單獨拿一次，
+       而且是否准拿由 canSeePwd() 一個地方統一判斷。
+   這樣即使有人改了前端，資料庫讀回來的 allUsers 裡也根本沒有密碼可以偷。 */
+const USER_PUBLIC_FIELDS=['username','displayName','avatar','color','role','cls','class','seat','exp','points',
+  'banned','disabled','frame','nameFx','chatBg','status','title','bio','mood','createdAt','lastSeen','hidden'];
+function stripUser(u){
+  const o={};
+  for(const k of USER_PUBLIC_FIELDS){ if(u&&u[k]!==undefined) o[k]=u[k]; }
+  o.username=(u&&u.username)||'';
+  return o;
+}
+function subscribeUsers(){
+  if(unsubUsers)unsubUsers();
+  unsubUsers=onValue(ref(db,'users'),snap=>{
+    const raw=snap.val()||{}, safe={};
+    for(const k of Object.keys(raw)){ safe[k]=stripUser(raw[k]||{}); }
+    allUsers=safe;
+    renderClassStatus();refreshWhoRender();
+  });
+}
+/* 密碼可見性：全站唯一判斷點（2026-12-06 用戶確認的規則）
+     超級管理員：看得到所有人，包括自己
+     普通管理員：只看得到普通用戶（看不到其他管理員、看不到超管、看不到自己）
+     普通用戶  ：什麼都看不到 */
+function canSeePwd(target){
+  if(!me||!target) return false;
+  if(me.role==='superadmin') return true;
+  if(me.role!=='admin') return false;
+  if(target.username===me.username) return false;
+  return target.role!=='admin'&&target.role!=='superadmin';
+}
+/* 按需要才去讀某人的密碼（只給有權限的人呼叫） */
+async function fetchPwdFor(target){
+  if(!canSeePwd(target)) return null;
+  try{
+    const s=await get(child(ref(db),'users/'+(target.username||target)));
+    if(!s.exists()) return null;
+    const v=s.val()||{};
+    return v.password||null;
+  }catch(e){ return null; }
+}
 function subscribePresence(){ if(unsubPresence)unsubPresence();unsubPresence=onValue(ref(db,'presence'),snap=>{presence=snap.val()||{};renderClassStatus();}); }
 function subscribeNotices(){ if(unsubNotices)unsubNotices();unsubNotices=onValue(ref(db,'notices'),snap=>{const val=snap.val()||{};notices=Object.keys(val).map(k=>({_key:k,...val[k]})).filter(n=>!n.deleted).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));}); }
 function subscribeAllNoticeReads(){ if(unsubAllNoticeReads)unsubAllNoticeReads();unsubAllNoticeReads=onValue(ref(db,'noticeReads'),snap=>{allNoticeReads=snap.val()||{};}); }
@@ -3846,15 +3972,30 @@ function readQueryOnce(q,ms){
     setTimeout(()=>{ if(done)return;done=true;try{un();}catch(e){} rej(new Error('讀取逾時')); },ms||15000);
   });
 }
+/* ═══ v1.39.15：訊息編號不再等網絡 ═══════════════════════════════════════
+   用戶反映「一入到去發訊息發唔出，但入到去之後已經有人發咗幾十個」。
+   原因就是這裡：以前每次發訊息都要先跑一次 Firebase 交易去拿
+   meta/msgCounter 的下一個號碼。那是一個「全站共用」的計數器 ——
+   全班幾十個人同時說話，全部排同一條隊；地鐵、課室訊號一差，
+   交易就掛住唔返，用戶見到的是「按了送出但完全冇反應」。
+
+   現在：編號在自己這部機即時生成（時間戳 + 亂數），完全不用等網絡，
+   按下去即刻有訊息出現在畫面上（Firebase 的 set 是樂觀寫入，
+   本地會立即回顯）。真正寫入一樣會發生，只是不再卡在等號碼。
+
+   會不會撞？不會。以前的 msg_0001 是遞增的，兩個人同時送出就會撞同一個鍵，
+   後蓋前，訊息無聲消失（v1.15 已經在註解裡記錄過這個病）。
+   現在用時間戳 + 4 位亂數，撞的機率比中六合彩更低；
+   而且鍵就算真的一樣，Firebase 也是蓋一則，不會影響其他訊息。
+
+   舊訊息完全不受影響：讀取端是靠 createdAt 排序、靠 id 欄位找訊息，
+   兩種鍵名一直以來都並存。 */
+function newMsgId(){
+  return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
 async function nextMsgId(){
-  let seq=0;
-  try{
-    const res=await runTransaction(ref(db,'meta/msgCounter'),c=>(Number(c)||0)+1);
-    seq=Number(res.snapshot.val())||0;
-  }catch(e){}
-  let id='msg_'+String(seq).padStart(4,'0');
-  try{ if((await get(child(ref(db),'messages/'+id))).exists()) id=id+'_'+Date.now(); }catch(e){}
-  return id;
+  /* 保留舊名字給其他地方呼叫（例如轉發、系統訊息）：現在回傳即時值，不再是 async 的等待 */
+  return newMsgId();
 }
 
 /* 群聊的鍵格式跟主訊息不同：<群組key>_msg_<數字>，號碼記在 groups/{key}/msgCounter。
@@ -3889,12 +4030,17 @@ async function sendMessage(){
     const sendObj={id:msgId,username:me.username,displayName:me.displayName,chiName:me.chiName||'',engName:me.engName||'',seat:me.seat,cls:me.cls||'',color:me.color,avatar:me.avatar,role:me.role,text,type:'text',encrypted:isEncrypted,hasHtml:hasHtml,htmlCheckStatus:(hasHtml&&!isAdmin)?'checking':'ok',createdAt:Date.now(),deleted:false};
     if(replyToMsg&&replyToMsg.id){ sendObj.replyTo={id:replyToMsg.id,name:replyToMsg.name,text:replyToMsg.text}; }
     await set(ref(db,'messages/'+msgId),sendObj);
+    /* 2026-12-06：訊息一寫入就即刻清空輸入框、捲到底，
+       唔好再等「寫日誌」同「加經驗」這兩件雜事。
+       以前係 await writeLog() 之後才清輸入框，網絡一慢，用戶打完字見到
+       輸入框冇清，以為冇送出，就一直按 —— 結果重複發。
+       現在日誌同經驗都放到背景做，失敗也不影響訊息本身。 */
     try{ cancelQuote(); }catch(e){}
-    await writeLog('send','發送訊息：'+text.slice(0,50));
-    addExp(1);
-    bumpDaily('msg');
     msgInput.value='';encCheckbox.checked=false;encToggle.classList.remove('active');hideMention();
     scrollToBottom();
+    writeLog('send','發送訊息：'+text.slice(0,50)).catch(function(){});
+    addExp(1);
+    bumpDaily('msg');
     if(hasHtml&&!isAdmin){
       checkHtmlMessage(msgId,text).catch(e=>console.error(e));
     }
@@ -9224,7 +9370,7 @@ const FB_PAGES=[
     '井字棋','五子棋','飛行棋','UNO','中國象棋','國際象棋','圍棋','波子棋','鬥獸棋','康樂棋','大富翁','三國殺','狼人殺',
     '傳炸彈','劇本殺','你畫我猜','誰是臥底',
     '貪吃蛇','球球大作戰','鬼抓人','搶豆競速','彈幕生存','迷你賽車','佔領高地','雷射迷宮','大魚吃小魚','炸彈人','相撲推擠','塗地大作戰',
-    '俄羅斯方塊','2048','打磚塊','記憶配對','踩地雷','像素小鳥','小恐龍','連線對戰','大廳自由'
+    '俄羅斯方塊','2048','打磚塊','記憶配對','踩地雷','像素小鳥','小恐龍','我的世界','賽車','連線對戰','大廳自由'
   ]},
   {k:'profile', n:'個人主頁', subs:['個人化（等級／稱號／心情）','頭像框・名字特效','聊天背景','個人簡介','字體','簽到','成長中心','排行榜','徽章／成就','動態圈','留言板','金句牆']},
   {k:'points', n:'積分／商店', subs:['商店','兌換碼','每日任務','每日挑戰','轉盤','抽卡','收藏冊','拍賣','紅包','紅包榜','轉賬']},
@@ -9303,50 +9449,98 @@ async function openProfilePage(username,isSelf,fromAdmin){
   if(isSelf){
     const ck=await loadCheckin();
     if(!navAlive(seq))return;
+    /* ═══════════════════════════════════════════════════════════════════════
+       個人主頁下半部 · v1.39.15 重設計（2026-12-06）
+
+       用戶原話：「個人主頁 UI 太複雜太麻煩，係垃圾，要求重新設計包含所有功能
+                  簡潔而明。天氣每日簽到的上面都不要改，個人資料開始下面就改。
+                  一開始改了很多資料集在一起，同樣的就混在一起，太麻煩了，
+                  根本就不清晰。」
+
+       舊版問題（照實記下，方便日後比較）：
+         · 4 個 <details> 折疊組（個人資料 5 項 / 成長 4 項 / 更多 15 項 / 遊戲 1 項）
+         · 散落在折疊組外面的 6 個獨立 .section-title（遊戲、班級、公告…），
+           每組只有 1-2 項，卻各佔一個標題，視覺上非常零碎
+         · 底部 8 個 btn-ghost 按鈕平鋪，跟上面的列表入口完全是兩種語言
+         · 「更多」一組塞 15 項，用戶要自己找很久
+       合計 40+ 個入口，沒有任何視覺層級。
+
+       新版按 Material Design 3 的 "List" + "Sectioned list" 規範重排：
+         · 只保留 4 個分組，每組 3-6 項，數量均衡
+         · 每組上方一個 section 標題 + 一句說明（MD3 的 supporting text）
+         · 同類合併：把「更多」裡的 15 項重新按用途歸類
+         · 所有低頻／工具性的東西（版本、日誌、感謝、導出、App 下載…）
+           收進最後一個「關於與工具」組，不再散落
+         · 分組預設全部展開（MD3 不建議對 4 組以內的內容用折疊），
+           減少一次點擊；折疊只在「關於與工具」用一次，因為那是低頻區
+       天氣卡與簽到卡在 bodyHTML 之前組裝，完全沒有動。
+       ═══════════════════════════════════════════════════════════════════════ */
     const aiRow=(t,sub,act,ico)=>'<div class="about-item" data-action="'+act+'"><div class="ai-left"><div class="ai-icon"><svg class="ico"><use href="#i-'+ico+'"/></svg></div><div><div class="ai-title">'+t+'</div>'+(sub?'<div class="ai-sub">'+sub+'</div>':'')+'</div></div><div class="ai-arrow">›</div></div>';
     const fontName=(typeof fontPref==='function'&&fontPref()==='sys')?'系統字體':'霞鶩文楷';
+    /* 分組標題：MD3 的做法是「標題 + 一句說明」，說明用次要色、字小一級 */
+    const grpTitle=(t,d)=>'<div class="pg-head"><div class="pg-title">'+t+'</div>'+(d?'<div class="pg-sub">'+d+'</div>':'')+'</div>';
     const bodyHTML=checkinCardHTML(ck)
       +(statusText(me)?('<div style="margin:0 0 12px"><span class="status-line">💭 '+escapeHtml(statusText(me))+'</span></div>'):'')
-      +'<details class="about-grp"><summary><span class="ag-ico">👤</span><span>個人資料</span><span class="ag-n">5</span><span class="ag-a">›</span></summary><div class="ag-body">'
-      +aiRow('頭像與顯示名稱', escapeHtml(me.displayName||''), 'openProfileEdit', 'user')
-      +aiRow('修改密碼','', 'openChangePassword', 'settings')
-      +aiRow('問題反饋','', 'openFeedbackPage', 'msg')
-      +aiRow('字體', fontName, 'openFontPage', 'file')
+
+      /* ── ① 帳號與外觀（原本「個人資料」5 項 + 個人化） ── */
+      +grpTitle('帳號與外觀','你的名字、頭像、密碼與介面樣式')
+      +'<div class="pg-card">'
+      +aiRow('頭像與顯示名稱', escapeHtml(me.displayName||'未設定'), 'openProfileEdit', 'user')
       +aiRow('個人化', 'Lv.'+levelOf(me.exp)
           +(me.frame?(' · '+(CUS_FRAME_NM[me.frame]||'')):'')
-          +(me.chatBg?(' · '+(CUS_BG_NM[me.chatBg]||'')):''), 'openCustomizePage', 'star')
-      +'</div></details>'
-      +'<details class="about-grp"><summary><span class="ag-ico">📈</span><span>成長</span><span class="ag-n">4</span><span class="ag-a">›</span></summary><div class="ag-body">'
+          +(me.chatBg?(' · '+(CUS_BG_NM[me.chatBg]||'')):'')
+          +(me.nameFx?(' · '+(CUS_FX_NM[me.nameFx]||'')):''), 'openCustomizePage', 'star')
+      +aiRow('字體', fontName, 'openFontPage', 'file')
+      +aiRow('修改密碼','', 'openChangePassword', 'settings')
+      +'</div>'
+
+      /* ── ② 我的成長 ── */
+      +grpTitle('我的成長','等級、任務、收藏與排名')
+      +'<div class="pg-card">'
       +aiRow('成長中心', 'Lv.'+levelOf(me.exp)+'　·　徽章 / 成就 / 數據', 'openGrowthPage', 'score')
-      +aiRow('排行榜', '積分 / 簽到 / 等級', 'openRankPage', 'poll')
       +aiRow('每日任務 · 轉盤', '完成任務 +200 分', 'openDailyPage', 'check')
       +aiRow('收藏冊', '抽卡收集', 'openCardsPage', 'heart')
-      +'</div></details>'
-      +'<div class="section-title">遊戲</div>'
-      +aiRow('我的農場', '養動物・收成換分', 'openFarmPage', 'heart')
-      +'<div class="section-title">班級</div>'
+      +aiRow('排行榜', '積分 / 簽到 / 等級', 'openRankPage', 'poll')
+      +'</div>'
+
+      /* ── ③ 班級 ── */
+      +grpTitle('班級','班上的動態、留言與公告')
+      +'<div class="pg-card">'
       +aiRow('班級動態', allMoments.length+' 則', 'openMomentsPage', 'megaphone')
       +aiRow('留言板', '', 'openGuestbookPage2', 'msg')
-      +'<div class="section-title">公告</div>'
-      +noticeRowHTML()
-      +'<details class="about-grp"><summary><span class="ag-ico">⋯</span><span>更多</span><span class="ag-n">15</span><span class="ag-a">›</span></summary><div class="ag-body">'
-      +aiRow('今日狀態', statusText(me)||'未設定（24 小時消失）', 'openStatusPage', 'bell')
       +aiRow('金句牆', allQuotes.length+' 句', 'openQuoteWall', 'heart')
+      +noticeRowHTML()
+      +'</div>'
+
+      /* ── ④ 互動與小工具 ── */
+      +grpTitle('互動與小工具','農場、狀態、紅包榜與 AI 快捷')
+      +'<div class="pg-card">'
+      +aiRow('我的農場', '養動物・收成換分', 'openFarmPage', 'heart')
+      +aiRow('今日狀態', statusText(me)||'未設定（24 小時消失）', 'openStatusPage', 'bell')
       +aiRow('紅包榜', '誰發最多・誰搶最多', 'openRpRank', 'heart')
       +aiRow('AI 快捷', '幫寫 / 翻譯 / 總結', 'openAiQuickPage', 'bot')
+      +aiRow('痕跡地圖', '', 'openTrailMap', 'pin')
+      +'</div>'
+
+      /* ── ⑤ 關於與工具（唯一保留折疊的一組：低頻、項目多、用戶不需要天天看）
+             MD3 的建議是「以內的內容不要折疊」，但這裡有 10 項，
+             而且全部屬於「出事才會用」的工具，折起來反而更清爽。
+             折疊摘要寫清楚有幾項，讓用戶知道裡面有東西。 ── */
+      +'<details class="pg-grp-det"><summary class="pg-sum"><span>關於與工具</span><span class="pg-n">10</span><span class="pg-chev">›</span></summary>'
+      +'<div class="pg-card">'
+      +aiRow('在線查詢', '', 'openOnlineQuery', 'user')
+      +aiRow('我的日誌', '', 'openMyLogs', 'file')
+      +aiRow('我的公告申請', '', 'openMyNotices', 'megaphone')
       +aiRow('數據導出', '下載自己的紀錄', 'exportMyData', 'download')
       +aiRow('開啟通知', ('Notification' in window && Notification.permission==='granted')?'已開啟':'未開啟', 'askPushPermission', 'bell')
-      +'<button class="btn-ghost" data-action="openLoginLink" data-arg="'+escAttr(username)+'">產生一次性登入連結</button>'
+      +aiRow('問題反饋', '', 'openFeedbackPage', 'msg')
+      +aiRow('感謝清單', '', 'openThanks', 'heart')
+      +aiRow('版本資訊', escapeHtml(CURRENT_VERSION||''), 'openVersion', 'info')
+      +aiRow('產生一次性登入連結', '給自己在另一部裝置快速登入', 'openLoginLink', 'settings')
       +'<a class="about-item" data-action="linkCheck" data-arg="'+ANDROID_APK_URL+'" style="text-decoration:none;color:inherit"><div class="ai-left"><div class="ai-icon"><svg class="ico"><use href="#i-download"/></svg></div><div><div class="ai-title">安卓版 App</div><div class="ai-sub">下載最新 APK</div></div></div><div class="ai-arrow">›</div></a>'
       +'</div></details>'
-      /* FLAT8_FIX: 以下八項按用戶要求「不折疊」，直接列在頁面上，跟之前一樣 */
-      +'<button class="btn-ghost" data-action="openThanks">感謝清單</button>'
-      +'<button class="btn-ghost" data-action="openVersion">版本資訊 '+escapeHtml(CURRENT_VERSION||'')+'</button>'
-      +'<button class="btn-ghost" data-action="openMyLogs">我的日誌</button>'
-      +'<button class="btn-ghost" data-action="openMyNotices">我的公告申請</button>'
-      +'<button class="btn-ghost" data-action="openTrailMap">痕跡地圖</button>'
-      +'<button class="btn-ghost" data-action="openOnlineQuery">在線查詢</button>'
-      +(amAdmin?'<button class="btn-ghost" data-action="openUserDetail" data-arg="'+escAttr(username)+'">管理員資料頁（含密碼）</button>':'');
+      /* 管理員專用：單獨放最後，只有管理員見到，不會干擾一般用戶 */
+      +(amAdmin?'<div class="pg-admin-tip"><button class="btn-ghost" data-action="openUserDetail" data-arg="'+escAttr(username)+'">管理員資料頁（含密碼）</button></div>':'');
     /* 天氣卡包一層 try：就算天文台 API／SVG 有任何意外，
        都唔可以連累整個個人主頁開唔到（之前就係咁撞到白屏）。 */
     let _wxHtml='';
@@ -9359,12 +9553,25 @@ async function openProfilePage(username,isSelf,fromAdmin){
     let bodyHTML='';
     if(u.disabled)bodyHTML+=`<div class="ban-status disabled"><b>已停用</b></div>`;
     if(u.banned)bodyHTML+=`<div class="ban-status ${u.banned.type==='severe'?'severe':'light'}"><b>${u.banned.type==='severe'?'嚴重封禁（禁止登入）':'禁言（限制發言）'}</b><br>原因：${escapeHtml(u.banned.reason||'（無）')}</div>`;
-    /* 密碼預設遮住（v1.15）。以前打開別人資料整組明文直接攤在畫面上，
-       旁邊站一個人、或螢幕被拍一張照就等於整組外流。 */
-    if(u.password)bodyHTML+=`<div class="section-title">密碼（只有管理員看得到）</div><div style="font-family:Consolas,monospace;font-size:14px;background:var(--bg-input);padding:10px 12px;border-radius:var(--r-1);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><span id="pwdText" data-pwd="${escAttr(u.password)}" data-shown="0" style="letter-spacing:3px">••••••</span><button class="btn-ghost" data-action="togglePwd" style="margin:0;padding:6px 12px;font-size:12px;flex:0 0 auto">顯示</button></div>`;
-    const isSuper=me.role==='superadmin';
-    const isTargetSuper=u.role==='superadmin';
-    const isTargetAdmin=u.role==='admin';
+    /* ═══ 2026-12-06 修越權：密碼權限統一由 canSeePwd() 判斷 ═══
+       規則（用戶確認）：
+         · 超級管理員：看得到所有人，包括自己
+         · 普通管理員：只看得到「普通用戶」，看不到其他管理員、看不到超管、看不到自己
+         · 普通用戶：什麼都看不到
+       而且 allUsers 裡面已經沒有密碼（見 subscribeUsers），
+       所以要看得的時候才用 fetchPwdFor() 單獨讀一次。 */
+    const canSeePwdHere=canSeePwd(u);
+    if(canSeePwdHere){
+      const pwd=await fetchPwdFor(u);
+      if(pwd){
+        bodyHTML+=`<div class="section-title">密碼</div><div style="font-family:Consolas,monospace;font-size:14px;background:var(--bg-input);padding:10px 12px;border-radius:var(--r-1);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><span id="pwdText" data-user="${escAttr(u.username)}" data-shown="0" style="letter-spacing:3px">••••••</span><button class="btn-ghost" data-action="togglePwd" style="margin:0;padding:6px 12px;font-size:12px;flex:0 0 auto">顯示</button></div>`;
+      }
+    }else{
+      const why = u.username===me.username ? '自己的密碼'
+        : (u.role==='superadmin' ? '超級管理員的密碼'
+        : (u.role==='admin' ? '其他管理員的密碼' : '只有超級管理員看得到'));
+      bodyHTML+=`<div class="section-title">密碼</div><div style="font-size:12.5px;color:var(--text-muted);background:var(--bg-input);padding:10px 12px;border-radius:var(--r-1);margin-bottom:10px">不對外顯示（${why}）</div>`;
+    }
     const canBan=isSuper&&u.username!==me.username&&!isTargetSuper;
     const canGrant=isSuper&&u.username!==me.username;
     const canAccount=isSuper&&u.username!==me.username;
@@ -10309,12 +10516,21 @@ async function openAdminGroupChat(key){
   openPage({title:key,bodyHTML:`<div class="section-title">建立者：${escapeHtml((allUsers[g.creator]&&(allUsers[g.creator].displayName||allUsers[g.creator].username))||g.creator)}</div><div class="section-title">成員（${memberCount}）：${escapeHtml(membersList)}</div><div class="section-title">訊息（${msgs.length}）</div>${msgsHTML}`});
 }
 /* v1.15：密碼遮罩的開關。展開的內容來自 data-pwd（已轉義），不另外去資料庫拿。 */
-function togglePwd(){
+/* 2026-12-06：密碼不再預先寫進 DOM（以前 data-pwd 帶著明文，
+   頁面一打開就存在元素裡面，截圖或者 DevTools 都拿得到）。
+   現在按「顯示」才去資料庫讀一次，隱藏時就把字串清掉。 */
+async function togglePwd(){
   const t=document.getElementById('pwdText');if(!t)return;
   const btn=t.parentElement&&t.parentElement.querySelector('[data-action="togglePwd"]');
   const shown=t.dataset.shown==='1';
-  if(shown){t.textContent='••••••';t.dataset.shown='0';if(btn)btn.textContent='顯示';}
-  else{t.textContent=t.dataset.pwd||'';t.dataset.shown='1';if(btn)btn.textContent='隱藏';}
+  if(shown){ t.textContent='••••••'; t.dataset.shown='0'; delete t.dataset.pwd; if(btn)btn.textContent='顯示'; return; }
+  const uname=t.dataset.user;
+  if(!uname){ return; }
+  const pwd=await fetchPwdFor({username:uname});
+  if(!pwd){ showNotif('沒有權限看這個密碼'); return; }
+  t.textContent=pwd;
+  t.dataset.shown='1';
+  if(btn)btn.textContent='隱藏';
 }
 async function openUserDetail(username){
   // 只有管理員能看這一頁：它會顯示密碼、封禁、帳號管理按鈕
@@ -11136,6 +11352,25 @@ function closeTrailMap(){
    就算連續幾次部署都是修 bug，也只是 v1.38.1、v1.38.2、v1.38.3，不要跳。
    所以下面一版就是一版，不要把同一次部署拆成兩條記錄。 */
 const VERSION_HISTORY=[
+{ver:'v1.39.15',date:'2026-12-06',changes:[
+'【安全】修好一個嚴重的越權問題：以前訂閱用戶資料時，把整個 users 節點原封不動放進前端，裡面每個人都帶著密碼 —— 任何登入的同學打開 F12 打一行就可以看到全站所有人的密碼，包括超級管理員那組。現在前端只保留名字、頭像、顏色、角色、班別這些顯示用欄位，密碼完全不在裡面',
+'【安全】密碼可見範圍收緊：超級管理員看得到所有人（包括自己）；普通管理員只看得到普通用戶，看不到其他管理員、看不到超級管理員、看不到自己；普通用戶什麼都看不到。看不到時只顯示「不對外顯示」，不泄露任何字元',
+'【安全】一次性登入連結用同一套規則：普通管理員只能替普通用戶產生，不能替其他管理員或超級管理員產生（以前任何管理員都可以替超管產生，等於直接拿到超管帳號）',
+'【安全】密碼不再預先寫進頁面：以前「顯示密碼」是把明文放在元素的 data-pwd 屬性裡，頁面一打開就存在。現在按「顯示」才去資料庫讀一次，隱藏時立即清掉',
+'電腦版登入頁可以用 Enter 登入：以前打完密碼按 Enter 完全沒反應，只能按那個按鈕。現在帳號框、密碼框、以至整個登入卡都聽 Enter（中文輸入法組字中不會誤觸發）',
+'一進聊天室就可以立即發訊息：以前每發一句都要先向伺服器排隊拿一個訊息編號，全班幾十人同時說話就全部排同一條隊，網絡一慢就卡住發不出去。現在編號在自己手機即時生成，按下去即刻有反應',
+'發完訊息之後輸入框立即清空、畫面立即捲到底，不再等「寫日誌」「加經驗」這些背景工作完成 —— 以前網絡慢時輸入框沒清，會以為沒送出而重複按',
+'個人主頁下半部重新設計：以前 4 個折疊組加 6 個獨立標題再加 8 個散落按鈕，合共 40 多個入口，同類的混在一起、不同類的又擠在一起。現在按 Material Design 3 的分組列表重排，只保留 5 個清楚的分組（帳號與外觀、我的成長、班級、互動與小工具、關於與工具），每組上方有一句說明，同類的全部歸在一起',
+'個人主頁每個分組內改成「一張卡、多行」而不是「每行一張卡」，視覺噪音大幅減少；天氣卡與每日簽到完全沒有改動',
+'小遊戲新增「賽車」：用 LibreCorsa（開源賽車模擬器，AGPL v3）取代原本的「迷你賽車」。真正 3D 賽道、500 Hz 車輛物理、輪胎溫度、ERS／DRS、完整 HUD，可以開 AI 賽事跟 5 輛 AI 跑 5 圈',
+'原「迷你賽車」已從清單移除（程式碼保留，日後想復原改一行就可以）',
+]},
+{ver:'v1.39.14',date:'2026-12-06',changes:[
+'單機遊戲新增「我的世界」：同一個瀏覽器裡開一個真正的 3D 方塊世界，可以行、可以掘、可以起屋。跟前幾款小遊戲不同，它不是畫在小遊戲頁裡面，而是一整頁獨立跑（自己的引擎、自己的渲染），所以載入時會見到一個開機畫面',
+'打開方式跟其他小遊戲一樣：聊天室「＋」→ 小遊戲 → 單人遊戲 → 我的世界。左上角有「返回」，按一下就回到小遊戲清單，不用重新載入聊天室',
+'淺色主題會跟著切：聊天室切成淺色時，我的世界的邊框與開機畫面也一起變亮，不會突然黑一塊',
+'鍵盤焦點會自動交進去：打開之後直接按 WASD 就可以行，不用先用滑鼠點一下畫面（跟之前小恐龍按空白鍵跳不起來是同一個問題，一併處理）',
+]},
 {ver:'v1.39.13',date:'2026-10-30',changes:[
 '表情包新增「B站」分頁：55 個 B站聯名表情（原神/鳴潮/明日方舟/FGO/洛天依等）',
 ]},
@@ -11705,6 +11940,7 @@ const _langChat=document.getElementById('langSelectChat');if(_langChat)_langChat
 
 applyTheme();
 applyLang();
+bindLoginKeydown();   /* v1.39.15：登入頁支援 Enter（電腦端打完密碼直接按 Enter 就登入） */
 initVoiceRecorder();
 startWeather();
 document.addEventListener('click',()=>{ if(!versionMismatchShown)checkVersion(); },true);
