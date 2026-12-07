@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-2L7frGA8G6qeMCzmPT8xgmxNM+3YSrPBMBm6B+NRtk8=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-13izwgBsIwPzLjiVxibDBQGoFrG1V3woqpijEsjZeRw=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>1E 班網站</title>
 <meta name="description" content="1E 班網站：144 位同學的班級空間。小遊戲、排行榜、班級動態、農場。">
@@ -3899,6 +3899,10 @@ async function countProviders(username){
 /* 外部登入的錯誤碼 → 人話。auth/unauthorized-domain 是最常撞到的一個：
    Firebase 授權網域只認「主機名字串」，localhost 同 127.0.0.1 算兩個不同網域。
    用 127.0.0.1 開本機預覽時就會被擋，改用 localhost 即通。 */
+/* RTDB 的 key 不准含 . # $ [ ] / —— providerId 是 google.com，直接塞進路徑會拋
+   「path argument was an invalid path」。路徑段統一轉成 google_com，
+   資料裡的 providerId 欄位仍保留原值，不影響顯示。 */
+function pkey(p){ return String(p||'').replace(/[.#$\[\]\/]/g,'_')||'_'; }
 function providerErrText(e){
   const code=(e&&e.code)||'';
   if(code==='auth/unauthorized-domain'){
@@ -3930,7 +3934,7 @@ async function handleProviderLogin(kind){
   if(!providerUid){ showNotif('取不到 Google 身分，請再試一次'); return; }
   /* 1) 這個 Google 身分已綁定 → 直接登入對應班級帳號 */
   let link=null;
-  try{ const s=await get(ref(db,'providerLinks/'+providerId+'/'+providerUid)); if(s.exists())link=s.val(); }catch(e){}
+  try{ const s=await get(ref(db,'providerLinks/'+pkey(providerId)+'/'+providerUid)); if(s.exists())link=s.val(); }catch(e){}
   if(link&&link.username){
     let snap=null;
     try{ snap=await get(child(ref(db),'users/'+link.username)); }catch(e){}
@@ -4006,13 +4010,13 @@ function openProviderBindModal(ctx){
       if(data.banned&&data.banned.type==='severe'){ err.textContent='此帳號已被封禁'; return; }
       if(data.password!==p){ err.textContent='密碼錯誤'; return; }
       const cnt=await countProviders(u);
-      const provSnap=await get(ref(db,'users/'+u+'/providers/'+ctx.providerId+'/'+ctx.providerUid));
+      const provSnap=await get(ref(db,'users/'+u+'/providers/'+pkey(ctx.providerId)+'/'+ctx.providerUid));
       const already=provSnap.exists();
       if(!already&&cnt>=PROVIDER_MAX){ err.textContent='這個帳號已綁定 '+PROVIDER_MAX+' 個外部帳號，請先解除一個'; return; }
-      const chk=await get(ref(db,'providerLinks/'+ctx.providerId+'/'+ctx.providerUid));
+      const chk=await get(ref(db,'providerLinks/'+pkey(ctx.providerId)+'/'+ctx.providerUid));
       if(chk.exists()&&chk.val().username&&chk.val().username!==u){ err.textContent='這個外部帳號已綁定到另一個班級帳號'; return; }
-      await set(ref(db,'providerLinks/'+ctx.providerId+'/'+ctx.providerUid),{username:u,providerId:ctx.providerId,providerUid:ctx.providerUid,email:ctx.email||'',at:Date.now()});
-      await set(ref(db,'users/'+u+'/providers/'+ctx.providerId+'/'+ctx.providerUid),{email:ctx.email||'',at:Date.now()});
+      await set(ref(db,'providerLinks/'+pkey(ctx.providerId)+'/'+ctx.providerUid),{username:u,providerId:ctx.providerId,providerUid:ctx.providerUid,email:ctx.email||'',at:Date.now()});
+      await set(ref(db,'users/'+u+'/providers/'+pkey(ctx.providerId)+'/'+ctx.providerUid),{email:ctx.email||'',at:Date.now()});
       close();
       await finishLoginWithUser(data);
     }catch(e){ err.textContent='失敗：'+((e&&e.code)||e.message); }
@@ -4032,14 +4036,14 @@ async function bindProvider(kind){
   const pid=pd.providerId||'google.com', uid=pd.uid, email=pd.email||'';
   if(!uid){ showNotif('取不到 Google 身分'); return; }
   try{
-    const s=await get(ref(db,'providerLinks/'+pid+'/'+uid));
+    const s=await get(ref(db,'providerLinks/'+pkey(pid)+'/'+uid));
     if(s.exists()&&s.val().username&&s.val().username!==me.username){ showNotif('這個 Google 帳號已綁定到另一個班級帳號'); return; }
   }catch(e){}
   const cnt=await countProviders(me.username);
-  const mine=await get(ref(db,'users/'+me.username+'/providers/'+pid+'/'+uid));
+  const mine=await get(ref(db,'users/'+me.username+'/providers/'+pkey(pid)+'/'+uid));
   if(!mine.exists()&&cnt>=PROVIDER_MAX){ showNotif('已達 '+PROVIDER_MAX+' 個綁定上限，請先解除一個'); return; }
-  await set(ref(db,'providerLinks/'+pid+'/'+uid),{username:me.username,providerId:pid,providerUid:uid,email:email,at:Date.now()});
-  await set(ref(db,'users/'+me.username+'/providers/'+pid+'/'+uid),{email:email,at:Date.now()});
+  await set(ref(db,'providerLinks/'+pkey(pid)+'/'+uid),{username:me.username,providerId:pid,providerUid:uid,email:email,at:Date.now()});
+  await set(ref(db,'users/'+me.username+'/providers/'+pkey(pid)+'/'+uid),{email:email,at:Date.now()});
   showNotif(mine.exists()?'已更新綁定':'已綁定 Google');
   await openProvidersPage();
 }
@@ -4051,11 +4055,11 @@ async function unbindProvider(arg){
   const pid=String(arg).slice(0,i), uid=String(arg).slice(i+1);
   if(!pid||!uid)return;
   try{
-    const s=await get(ref(db,'providerLinks/'+pid+'/'+uid));
+    const s=await get(ref(db,'providerLinks/'+pkey(pid)+'/'+uid));
     if(s.exists()&&s.val().username&&s.val().username!==me.username){ showNotif('這不是你的綁定'); return; }
   }catch(e){}
-  await remove(ref(db,'providerLinks/'+pid+'/'+uid));
-  await remove(ref(db,'users/'+me.username+'/providers/'+pid+'/'+uid));
+  await remove(ref(db,'providerLinks/'+pkey(pid)+'/'+uid));
+  await remove(ref(db,'users/'+me.username+'/providers/'+pkey(pid)+'/'+uid));
   showNotif('已解除綁定');
   await openProvidersPage();
 }
@@ -4072,7 +4076,7 @@ async function openProvidersPage(){
   }else{
     html+='<div class="pg-card">';
     for(const r of rows){
-      const nm=r.pid==='google.com'?'Google':(r.pid==='apple.com'?'Apple':r.pid);
+      const nm=(r.pid==='google.com'||r.pid==='google_com')?'Google':((r.pid==='apple.com'||r.pid==='apple_com')?'Apple':r.pid);
       html+='<div class="about-item" style="display:flex;align-items:center;justify-content:space-between;gap:10px">'
         +'<div><div class="ai-title">'+nm+'</div><div class="ai-sub">'+escapeHtml(r.email||(r.uid.slice(0,12)+'…'))+'</div></div>'
         +'<button class="btn-ghost" data-action="unbindProvider" data-arg="'+escAttr(r.pid+','+r.uid)+'" style="margin:0;flex:0 0 auto">解除</button></div>';
