@@ -266,6 +266,9 @@ else{W.addEventListener("load",arm,false);}
   #mcBack svg{ width:16px; height:16px; fill:none; stroke:currentColor;
     stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   body.embed #mcBack{ display:flex; }
+  /* v1.39.16：外層 game.html 已有同款頂部條返回鍵，noback=1 時收起這個，
+     避免畫面上出現兩顆返回鍵。直接開 mc/index.html 時不受影響。 */
+  body.embed.noback #mcBack{ display:none; }
 </style>
 </head>
 <body>
@@ -486,6 +489,48 @@ else{W.addEventListener("load",arm,false);}
   if (!embedded && qs.indexOf('embed=1') < 0) return;
 
   document.body.classList.add('embed');
+  if (qs.indexOf('noback=1') >= 0) document.body.classList.add('noback');
+
+  /* ═══ v1.39.16：從班級聊天室直接進指定存檔 ═══
+     外面點了某個存檔 → ?world=世界id → 這裡等 game 初始化完成，
+     先把雲端版本拉回本機（如果有），再直接 loadWorld，
+     跳過開機畫面同世界選單。?new=1 則直接開一個新世界。
+     直接開 mc/index.html（沒有這兩個參數）時完全不影響原本流程。 */
+  var worldQ = /(?:^|[?&])world=([^&]+)/.exec(qs);
+  var wantNew = /(?:^|[?&])new=1(?:&|$)/.test(qs);
+  if (worldQ || wantNew) {
+    var wantId = worldQ ? decodeURIComponent(worldQ[1]) : '';
+    var tries = 0;
+    (function waitGame(){
+      if (!window.game || window.game.state === 'boot') {
+        if (++tries < 300) return setTimeout(waitGame, 100);
+      }
+      (async function(){
+        try {
+          if (wantId) {
+            /* 雲端如果比較新，先抓下來。失敗也照樣進（本機可能已有）。 */
+            try {
+              var local = await DB.getWorld(wantId);
+              var list = await CloudSave.list();
+              var cw = (list.worlds||[]).find(function(w){ return w.id === wantId; });
+              if (cw && (!local || !local.cloud || cw.rev > local.cloud.rev)) {
+                await CloudSave.download(wantId);
+              }
+            } catch (e) { console.warn('[embed] 雲端存檔同步略過', e); }
+            await window.game.loadWorld(wantId);
+          } else {
+            await window.game.createWorld('新的世界', '', 'survival', false);
+          }
+          var boot = document.getElementById('boot');
+          if (boot) boot.style.display = 'none';
+        } catch (e) {
+          console.error('[embed] 直接進世界失敗', e);
+          var boot2 = document.getElementById('boot');
+          if (boot2) { boot2.style.display = 'flex'; boot2.textContent = '載入存檔失敗，請返回小遊戲清單再試一次'; }
+        }
+      })();
+    })();
+  }
 
   var back = document.getElementById('mcBack');
   if (back) back.addEventListener('click', function(){

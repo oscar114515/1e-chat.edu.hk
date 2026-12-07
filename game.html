@@ -596,6 +596,138 @@ body.theme-light .specbar{background:rgba(255,255,255,.88);color:#a16207;border-
 /* 積分榜座標小字 */
 .lbpos{display:block;font-size:9.5px;color:var(--text-muted);
   font-variant-numeric:tabular-nums;letter-spacing:.2px;margin-top:1px;font-weight:500}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.40 · Material Design 3（小遊戲頁）2026-12-07
+   ───────────────────────────────────────────────────────────────────────────
+   跟聊天室用同一套規矩：新樣式全部掛在 body.ui-m3 之下，舊樣式一行不改。
+   拿掉 body 的 ui-m3 class，小遊戲頁就回到 v1.39 原本的樣子。
+   聊天室會用 iframe 的 ?ui=new|old 把目前風格帶進來（見 openGames()）。
+   ═══════════════════════════════════════════════════════════════════════════ */
+body.ui-m3{
+  --md-surface:#101418;--md-surface-1:#151a20;--md-surface-2:#1a2026;--md-surface-3:#20262d;
+  --md-on-surface:#e3e6ea;--md-on-surface-var:#a8b0b9;
+  --md-outline:#4c535b;--md-outline-var:#2a3037;
+  --md-primary:#4c8df6;--md-on-primary:#ffffff;
+  --md-secondary-container:#2b3745;--md-on-secondary-container:#d6e3f3;
+  background:var(--md-surface) !important;color:var(--md-on-surface);
+}
+body.ui-m3.theme-light{
+  --md-surface:#f8fafd;--md-surface-1:#f1f4f9;--md-surface-2:#ffffff;--md-surface-3:#eef2f8;
+  --md-on-surface:#1b1f23;--md-on-surface-var:#4a4f55;
+  --md-outline:#c2c7ce;--md-outline-var:#e2e6ec;
+  --md-primary:#0b57d0;--md-on-primary:#ffffff;
+  --md-secondary-container:#e3ebf6;--md-on-secondary-container:#0d2b52;
+  background:var(--md-surface) !important;
+}
+/* 頂欄：MD3 top app bar（單行、surface、無模糊玻璃） */
+body.ui-m3 .topbar{
+  background:var(--md-surface) !important;
+  border-bottom:1px solid var(--md-outline-var);
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  padding:8px 12px;min-height:56px;
+}
+body.ui-m3 .topbar h1{font-size:19px;font-weight:500;color:var(--md-on-surface);text-shadow:none}
+body.ui-m3 .back-btn{
+  background:transparent !important;border:0 !important;color:var(--md-on-surface) !important;
+  width:40px;height:40px;border-radius:20px;
+}
+body.ui-m3 .back-btn:hover{background:var(--md-surface-3)}
+body.ui-m3 .netbadge{
+  background:var(--md-surface-3) !important;border:1px solid var(--md-outline-var) !important;
+  color:var(--md-on-surface-var) !important;border-radius:999px;font-weight:500;
+}
+/* 分類：MD3 chips */
+body.ui-m3 .catbar{gap:8px;padding:10px 16px 12px}
+body.ui-m3 .catbar button{
+  background:transparent !important;border:1px solid var(--md-outline) !important;
+  color:var(--md-on-surface-var) !important;border-radius:999px;
+  font-size:14px;font-weight:500;padding:8px 16px;
+}
+body.ui-m3 .catbar button.sel{
+  background:var(--md-secondary-container) !important;border-color:transparent !important;
+  color:var(--md-on-secondary-container) !important;font-weight:600;
+}
+body.ui-m3 .catdesc{color:var(--md-on-surface-var);font-size:13px}
+/* 遊戲卡：MD3 elevated card（20px 圓角、無邊框、surface-container） */
+body.ui-m3 .gcard{
+  background:var(--md-surface-2) !important;
+  border:1px solid var(--md-outline-var) !important;
+  border-radius:20px;box-shadow:none;
+  padding:16px;
+}
+body.ui-m3 .gcard:hover{box-shadow:none;border-color:var(--md-outline) !important;background:var(--md-surface-3) !important}
+body.ui-m3 .gcard:active{transform:scale(.98)}
+body.ui-m3 .gcard .gname{font-size:15px;font-weight:500;color:var(--md-on-surface)}
+body.ui-m3 .gcard .gmeta{font-size:12.5px;color:var(--md-on-surface-var)}
+body.ui-m3 .gcard .gicon{border-radius:14px}
+body.ui-m3 .gcard .gtag{
+  background:var(--md-secondary-container) !important;color:var(--md-on-secondary-container) !important;
+  border-radius:999px;font-weight:500;padding:3px 9px;
+}
+body.ui-m3 .gcard .gtag.soon{background:var(--md-surface-3) !important;color:var(--md-on-surface-var) !important}
+body.ui-m3 .gcard.off{opacity:.55}
+/* 底部選擇面板：MD3 bottom sheet（28px 上圓角） */
+body.ui-m3 .sheet .inner{
+  background:var(--md-surface-2) !important;
+  border-radius:28px 28px 0 0 !important;
+  padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px)) !important;
+}
+body.ui-m3 .sheet h3{font-size:20px;font-weight:500;color:var(--md-on-surface)}
+body.ui-m3 .sheet .desc{font-size:13.5px;color:var(--md-on-surface-var)}
+/* 按鈕：MD3 filled / outlined */
+body.ui-m3 .btn{
+  background:var(--md-primary) !important;color:var(--md-on-primary) !important;
+  border:0;border-radius:20px;height:48px;padding:0 24px;
+  font-size:15px;font-weight:500;
+}
+body.ui-m3 .btn.ghost{
+  background:transparent !important;color:var(--md-primary) !important;
+  border:1px solid var(--md-outline) !important;
+}
+body.ui-m3 .btn.danger{background:var(--md-error) !important;color:#3b0907 !important}
+/* 輸入框：MD3 outlined */
+body.ui-m3 input:not([type=checkbox]):not([type=radio]):not([type=range]),
+body.ui-m3 textarea,body.ui-m3 select{
+  border-radius:10px !important;
+  border:1px solid var(--md-outline) !important;
+  background:var(--md-surface-2) !important;
+  box-shadow:none !important;
+  color:var(--md-on-surface);
+}
+body.ui-m3 input:focus,body.ui-m3 textarea:focus,body.ui-m3 select:focus{
+  border-color:var(--md-primary) !important;
+  box-shadow:inset 0 0 0 1px var(--md-primary) !important;
+}
+/* 房間列表 / 其他通用卡 */
+body.ui-m3 .card,body.ui-m3 .room,body.ui-m3 .rline{
+  background:var(--md-surface-2) !important;
+  border:1px solid var(--md-outline-var) !important;
+  border-radius:16px;
+}
+/* 房間設定列與分段開關（公開／觀戰）：MD3 segmented button */
+body.ui-m3 .row{border-top:1px solid var(--md-outline-var)}
+body.ui-m3 .row .lbl{color:var(--md-on-surface);font-size:14.5px}
+body.ui-m3 .seg{gap:8px}
+body.ui-m3 .seg button{
+  background:transparent !important;border:1px solid var(--md-outline) !important;
+  color:var(--md-on-surface-var) !important;border-radius:999px;
+  padding:8px 16px;font-size:13.5px;font-weight:500;
+}
+body.ui-m3 .seg button.sel{
+  background:var(--md-secondary-container) !important;border-color:transparent !important;
+  color:var(--md-on-secondary-container) !important;font-weight:600;
+}
+body.ui-m3 .wrap{
+  background:var(--md-surface) !important;
+  border:0 !important;box-shadow:none !important;border-radius:0;
+  margin:0;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px));
+}
+body.ui-m3 .pitem{
+  background:var(--md-surface-2) !important;
+  border:1px solid var(--md-outline-var) !important;
+  border-radius:16px;
+}
 </style>
 </head>
 <body data-page-node-id="o2XBarVikIbNEfUtNXqDJz">
@@ -976,6 +1108,17 @@ const params=new URLSearchParams(location.search);
    ?theme=light 進來時直接套用；使用者在聊天室切換主題時，外層會再 postMessage 通知，
    這裡即時跟著換，不必關掉小遊戲重開。 */
 function applyGameTheme(t){ document.body.classList.toggle('theme-light', t==='light'); }
+/* v1.40：介面風格。跟聊天室同一個規矩 —— ?ui=new|old > localStorage > 預設 new。
+   聊天室開小遊戲時會用 iframe 的 ?ui= 直接指定，所以兩邊永遠一致。 */
+var GAME_UI=(function(){
+  try{
+    var q=new URLSearchParams(location.search).get('ui');
+    if(q==='old'||q==='new'){ try{ localStorage.setItem('chat_ui',q); }catch(e){} return q; }
+  }catch(e){}
+  try{ return localStorage.getItem('chat_ui')==='old'?'old':'new'; }catch(e){ return 'new'; }
+})();
+function applyGameUi(){ try{ document.body.classList.toggle('ui-m3', GAME_UI!=='old'); }catch(e){} }
+applyGameUi();
 applyGameTheme(params.get('theme')==='light'?'light':'dark');
 window.addEventListener('message',e=>{ if(e.data&&e.data.type==='theme') applyGameTheme(e.data.theme); });
 /* 2026-12-06：我的世界的 iframe 按「返回」時會發 closeGames 過來（它自己就是
@@ -986,6 +1129,8 @@ window.addEventListener('message',e=>{
   if(ov) ov.remove();
   const rc=document.getElementById('rcOverlay');
   if(rc) rc.remove();
+  /* v1.39.16：拆掉覆蓋層後回小遊戲清單，跟頂部條返回鍵行為一致 */
+  try{ renderLobby(); }catch(e){}
 });
 let me=null;               // {username,displayName,color,avatar,role,cls,seat}
 let myStats={};
@@ -1048,14 +1193,13 @@ const GAMES=[
  {k:'memsolo',n:'記憶力',cat:'solo',min:1,max:1,ok:true,c:'#a855f7',ab:'記',ic:''},
  {k:'flappy',n:'像素小鳥',cat:'solo',min:1,max:1,ok:true,c:'#eab308',ab:'鳥'},
  {k:'dino',n:'小恐龍',cat:'solo',min:1,max:1,ok:true,c:'#5b6470',ab:'龍',ic:'i-dino'},
- /* 2026-12-06：我的世界。它不是 game.html 內建的 canvas 遊戲，而是另一頁
-    （mc/index.html）整頁嵌進來，所以下面 openMinecraft() 是獨立流程，
-    不走開房／觀戰／入場費。單人分類純粹是「點進去直接玩」的意思。 */
- {k:'minecraft',n:'我的世界',cat:'solo',min:1,max:1,ok:true,c:'#4f8a3d',ab:'MC',ic:'i-minecraft'},
- /* 2026-12-06：賽車（LibreCorsa）。跟我的世界一樣是整頁 iframe，
-    但它本身支援 AI 賽事同線上多人，所以歸在「單人遊戲」只是因為
-    點進去就直接開，不需要先開房。 */
- {k:'racing',n:'賽車',cat:'solo',min:1,max:1,ok:true,c:'#e11d48',ab:'賽',ic:'i-racing'}
+ /* 2026-12-07：我的世界搬到「連線對戰」（用戶要求），min 1 / max 0＝不設上限。
+    它不是 game.html 內建的 canvas 遊戲，而是另一頁（mc/index.html）整頁嵌進來，
+    房間流程由 openMinecraftRooms() 自己處理，不走開房／觀戰。 */
+ {k:'minecraft',n:'我的世界',cat:'multi',min:1,max:0,ok:true,c:'#4f8a3d',ab:'MC',ic:'i-minecraft'},
+ /* 2026-12-07：賽車搬到「連線對戰」，min 1 / max 0。一樣是整頁 iframe，
+    設定頁與房間由 openRacingHome() 自己處理（見下面 RC_* 那一整段）。 */
+ {k:'racing',n:'賽車',cat:'multi',min:1,max:0,ok:true,c:'#e11d48',ab:'賽',ic:'i-racing'}
 ];
 const gameDef=k=>GAMES.find(g=>g.k===k)||{k,n:k,cat:'multi',min:2,max:2,ok:false,c:'#888',ab:'?'};
 const CATS=[
@@ -1413,6 +1557,13 @@ async function loadUser(){
   }catch(e){}
   const rid=params.get('room');
   if(rid){ cameFromInvite=true; joinRoom(rid); return; }
+  /* v1.40：賽車邀請連結 ?rc=LC-XXXXXX → 直接進房（不用自己找列表） */
+  const rcode=(params.get('rc')||'').trim().toUpperCase();
+  if(rcode){
+    view='lobby'; render();
+    setTimeout(()=>{ rcJoinByCode(rcode); },260);
+    return;
+  }
   view='lobby'; render();
   // v1.24 網址引導：?game=<遊戲代號> → 直接打開那一款遊戲的開房面板
   const gk=(params.get('game')||'').trim().toLowerCase();
@@ -1466,6 +1617,8 @@ function watchLobbyCounts(){
 function catMeta(g){
   if(g.cat==='lobby') return '不限人數 · 隨時進出';
   if(g.cat==='solo')  return '單人 · 其他人可觀戰';
+  /* v1.40：max 0 = 不設上限（我的世界／賽車），不要印成「最多 0 人」 */
+  if(!g.max) return g.min>1?`滿 ${g.min} 人開局 · 人數不限`:`1 人起 · 人數不限`;
   return g.min===g.max?`${g.min} 人開局`:`滿 ${g.min} 人自動倒數 · 最多 ${g.max} 人`;
 }
 function renderLobby(){
@@ -1506,8 +1659,10 @@ function renderLobby(){
        有自己一套引擎、自己的 Firebase、自己的 canvas 全螢幕版面。
        所以不入房、不寫 games/、不參與觀戰 —— 直接開一個整頁 iframe，
        按裡面的「返回」就關掉。 */
-    if(el.dataset.g==='minecraft'){ openMinecraft(); return; }
-    if(el.dataset.g==='racing'){ openRacing(); return; }
+    /* v1.39.16：這兩款雖然是整頁 iframe，入口也要跟其他小遊戲一樣 ——
+       先彈同一個 sheet（標題＋列表＋開始／建立＋取消），選好才真正開遊戲。 */
+    if(el.dataset.g==='minecraft'){ openMinecraftRooms(); return; }
+    if(el.dataset.g==='racing'){ openRacingHome(); return; }
     openGameRooms(el.dataset.g);
   });
   const cb=appEl.querySelector('[data-act="close"]'); if(cb) cb.onclick=closeSelf;
@@ -1528,6 +1683,179 @@ function closeRoomsSheet(sheet){
   try{ if(roomsWatch){roomsWatch();roomsWatch=null;} }catch(e){}
   if(sheet&&sheet.remove)sheet.remove();
 }
+
+/* ════════════════════════════════════════════════════════════════════════
+   v1.39.16：我的世界／賽車的「統一入口」
+   以前點卡片直接蓋一層全螢幕 iframe，沒有選擇面板、沒有頂部條，跟其他
+   小遊戲完全兩個樣子。現在走同一個 sheet：標題＋說明＋列表＋開始／建立
+   ＋取消；選好之後才開遊戲，並在上面加一條跟其他遊戲一樣的 .topbar。
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* 我的世界的存檔在兩處：本機 IndexedDB（mc-js-clone）與 Firebase 雲端
+   （mcCloud/{帳號}/worlds，另一個项目 mcop-5f092）。兩邊合併、按最近玩過排序。
+   這裡讀的是「世界資料」（名字／種子／時間），不碰區塊內容，所以很快。 */
+function mcNormUser(raw){
+  let u=String(raw||'').trim().toLowerCase();
+  const m=u.match(/^1e(\d{1,2})$/i);
+  if(m) u='stu'+String(m[1]).padStart(2,'0');
+  return u;
+}
+async function mcLocalWorlds(){
+  return await new Promise(res=>{
+    try{
+      const req=indexedDB.open('mc-js-clone',1);
+      req.onsuccess=()=>{
+        const d=req.result;
+        try{
+          if(!d.objectStoreNames.contains('worlds')){ d.close(); return res([]); }
+          const tx=d.transaction('worlds','readonly');
+          const q=tx.objectStore('worlds').getAll();
+          q.onsuccess=()=>{
+            const out=(q.result||[]).map(w=>({
+              id:w.id, name:w.name||'未命名世界', at:w.lastPlayed||w.created||0,
+              mode:w.mode||'survival', seed:w.seed, source:'local', size:0
+            }));
+            d.close(); res(out);
+          };
+          q.onerror=()=>{ d.close(); res([]); };
+        }catch(e){ try{d.close();}catch(_){} res([]); }
+      };
+      req.onerror=()=>res([]);
+      req.onblocked=()=>res([]);
+    }catch(e){ res([]); }
+  });
+}
+async function mcCloudWorlds(){
+  const u=mcNormUser(me&&me.username);
+  if(!u) return [];
+  const url='https://mcop-5f092-default-rtdb.asia-southeast1.firebasedatabase.app/mcCloud/'
+    +encodeURIComponent(u)+'/worlds.json';
+  try{
+    const r=await fetch(url,{cache:'no-store'});
+    if(!r.ok) return [];
+    const all=await r.json();
+    if(!all||typeof all!=='object') return [];
+    return Object.entries(all).map(([wid,w])=>({
+      id:wid, name:(w.meta&&w.meta.name)||'未命名世界',
+      at:w.played||w.at||0, mode:(w.meta&&w.meta.mode)||'survival',
+      seed:(w.meta&&w.meta.seed), rev:w.rev||0, size:w.size||0,
+      device:w.device||'', source:'cloud'
+    }));
+  }catch(e){ return []; }
+}
+async function mcAllWorlds(){
+  const [local,cloud]=await Promise.all([mcLocalWorlds(),mcCloudWorlds()]);
+  const by=new Map();
+  local.forEach(w=>by.set(w.id,Object.assign({},w,{local:true})));
+  cloud.forEach(w=>{
+    const old=by.get(w.id);
+    by.set(w.id,Object.assign({},old||{},w,{local:!!(old&&old.local),cloud:true}));
+  });
+  return [...by.values()].sort((a,b)=>(b.at||0)-(a.at||0));
+}
+function mcWorldLabel(w){
+  const days=['日','一','二','三','四','五','六'];
+  let when='';
+  if(w.at){ const d=new Date(w.at); when=d.getMonth()+1+'/'+d.getDate()+'（'+days[d.getDay()]+'）'; }
+  const mode=w.mode==='creative'?'創造':(w.mode==='spectator'?'旁觀':'生存');
+  const where=(w.local&&w.cloud)?'本機＋雲端':(w.cloud?'雲端':'本機');
+  return mode+' · '+where+(when?' · '+when:'');
+}
+
+/* 我的世界：跟 openGameRooms 同一個 sheet 外觀 */
+async function openMinecraftRooms(){
+  const sheet=document.createElement('div');sheet.className='sheet';
+  const list=document.createElement('div');
+  list.id='mcRoomList'; list.style.cssText='max-height:44vh;overflow-y:auto;margin-bottom:6px';
+  sheet.innerHTML='<div class="inner">'
+    +'<h3>我的世界</h3>'
+    +'<div class="desc" id="mcRoomHead">正在讀取你的存檔…</div>'
+    +'</div>';
+  const inner=sheet.querySelector('.inner');
+  inner.insertBefore(list,inner.children[2]||null);
+  const addBtn=(id,label,cls)=>{
+    const b=document.createElement('button');b.className=cls||'btn';b.id=id;b.textContent=label;inner.appendChild(b);return b;
+  };
+  const go=addBtn('mcGoCreate','建立新世界');
+  const cancel=addBtn('mcCancel','取消','btn ghost');
+  document.body.appendChild(sheet);
+
+  let worlds=[];
+  const paint=()=>{
+    if(!worlds.length){
+      sheet.querySelector('#mcRoomHead').textContent='現在還沒有存檔';
+      list.innerHTML='<div class="empty" style="padding:14px">建立一個新世界，之後在同一帳號的其他裝置也可以接著玩</div>';
+      return;
+    }
+    sheet.querySelector('#mcRoomHead').textContent='你的存檔（'+worlds.length+' 個）：';
+    list.innerHTML=worlds.map(w=>'<div class="pitem" style="margin-bottom:7px">'
+      +'<div class="pav" style="'+pavStyle(safeColor('#4f8a3d'))+'">M</div>'
+      +'<div class="pname" style="flex:1">'+escapeHtml(w.name)
+      +'<div class="hint" style="margin:2px 0 0;text-align:left">'+escapeHtml(mcWorldLabel(w))+'</div></div>'
+      +'<div class="pbadge" data-open="'+escAttr(w.id)+'" style="cursor:pointer">進入</div>'
+      +'</div>').join('');
+  };
+  paint();
+  mcAllWorlds().then(all=>{ worlds=all; if(document.body.contains(sheet)) paint(); });
+
+  sheet.onclick=e=>{
+    if(e.target===sheet){ sheet.remove(); return; }
+    const row=e.target.closest('[data-open]');
+    if(row){
+      const wid=row.dataset.open;
+      sheet.remove(); openMinecraft(wid); return;
+    }
+  };
+  cancel.onclick=()=>sheet.remove();
+  go.onclick=()=>{ sheet.remove(); openMinecraft(''); };
+}
+
+/* 賽車：同一個 sheet；它的多人／AI 由 LibreCorsa 自己的選單處理，
+   這裡提供「開始／建立房間」兩個入口，進去後在同一頁選。 */
+function openRacingRooms(){
+  const sheet=document.createElement('div');sheet.className='sheet';
+  sheet.innerHTML='<div class="inner">'
+    +'<h3>賽車</h3>'
+    +'<div class="desc">一個人也可以玩：進去選「AI 賽事」就有 5 輛 AI 陪你跑。想跟同學對戰就開公開大廳。</div>'
+    +'<div class="pitem" style="margin-bottom:7px">'
+    +'<div class="pav" style="'+pavStyle(safeColor('#e2b04a'))+'">R</div>'
+    +'<div class="pname" style="flex:1">RISE Motordrome'
+    +'<div class="hint" style="margin:2px 0 0;text-align:left">LC26 Prototype · 單人計時／AI 對戰／多人連線</div></div>'
+    +'<div class="pbadge">可用</div></div>'
+    +'<button class="btn" id="rcGoCreate">開始遊戲 / 建立房間</button>'
+    +'<button class="btn ghost" id="rcCancel">取消</button>'
+    +'</div>';
+  document.body.appendChild(sheet);
+  sheet.onclick=e=>{ if(e.target===sheet) sheet.remove(); };
+  sheet.querySelector('#rcCancel').onclick=()=>sheet.remove();
+  sheet.querySelector('#rcGoCreate').onclick=()=>{ sheet.remove(); openRacing(); };
+}
+
+/* 整頁 iframe 的統一外殼：上面一條跟其他小遊戲一樣的 .topbar（返回＋標題），
+   下面才是遊戲。返回鍵直接拆掉外殼，回到小遊戲清單，跟其他遊戲的
+   data-act="home" 行為一致；不再讓遊戲自己浮一顆返回鍵在畫面上。 */
+function embedShell(ovId,frameId,title,url,allow){
+  let ov=document.getElementById(ovId);
+  if(ov) ov.remove();
+  ov=document.createElement('div');
+  ov.id=ovId;
+  ov.style.cssText='position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column';
+  ov.innerHTML='<div class="topbar" style="position:static;flex:0 0 auto">'
+    +'<button class="back-btn" data-act="embedBack" aria-label="返回小遊戲清單"><svg class="ico"><use href="#i-back"/></svg></button>'
+    +'<h1>'+escapeHtml(title)+'</h1></div>'
+    +'<div style="flex:1;min-height:0">'
+    +'<iframe id="'+frameId+'" tabindex="0" src="'+escAttr(url)+'" allow="'+escAttr(allow||'fullscreen; clipboard-write')+'"'
+    +' style="width:100%;height:100%;border:0;display:block;background:#000;outline:none"></iframe></div>';
+  document.body.appendChild(ov);
+  const back=ov.querySelector('[data-act="embedBack"]');
+  if(back) back.onclick=()=>{ ov.remove(); try{ renderLobby(); }catch(e){} };
+  const f=ov.querySelector('#'+frameId);
+  f.addEventListener('load',()=>{
+    try{ f.contentWindow.postMessage({type:'theme',theme:theme},'*'); }catch(e){}
+    try{ f.focus(); }catch(e){}
+  });
+  return f;
+}
 /* ═══ 賽車（LibreCorsa）整頁 iframe（2026-12-06）═══════════════════════
    跟我的世界一樣：不是在 game.html 裡面畫的，是一整頁。
    racing.html 是本機自架版（原程式碼 AGPL v3，作者 Alp Yayal / KhazP），
@@ -1535,25 +1863,446 @@ function closeRoomsSheet(sheet){
    它的「多人連線」走它自己的 WebRTC / 公開 broker，跟聊天室的房間系統無關，
    所以這裡不入房、不寫 games/。 */
 function openRacing(){
-  let ov=document.getElementById('rcOverlay');
-  if(ov) ov.remove();
-  ov=document.createElement('div');
-  ov.id='rcOverlay';
-  ov.style.cssText='position:fixed;inset:0;z-index:9999;background:#000';
-  /* embed=1 給裡面判斷自己在 iframe（見 racing.html 尾段那支腳本） */
+  /* v1.39.16：改用統一外殼，上面有跟其他小遊戲一樣的返回頂部條。
+     裡面那顆浮動返回鍵也關掉（noback=1），避免畫面上出現兩顆返回。 */
   const _v=(new URLSearchParams(location.search).get('v'))||String(Date.now());
-  let url='racing.html?embed=1&v='+encodeURIComponent(_v);
+  let url='racing.html?embed=1&noback=1&v='+encodeURIComponent(_v);
   if(me&&me.username){
     url+='&u='+encodeURIComponent(me.username);
     if(me.displayName) url+='&n='+encodeURIComponent(me.displayName);
   }
-  ov.innerHTML='<iframe id="rcFrame" tabindex="0" src="'+escAttr(url)+'" allow="fullscreen; clipboard-write; gamepad; autoplay" style="width:100%;height:100%;border:0;display:block;background:#000;outline:none"></iframe>';
+  return embedShell('rcOverlay','rcFrame','賽車',url,'fullscreen; clipboard-write; gamepad; autoplay');
+}
+/* 帶房號開：LibreCorsa 認 ?room=LC-XXXXXX，實測會自動進房 */
+function rcOpenRacingWithRoom(code){
+  const _v=(new URLSearchParams(location.search).get('v'))||String(Date.now());
+  let url='racing.html?embed=1&noback=1&v='+encodeURIComponent(_v)+'&room='+encodeURIComponent(code);
+  if(me&&me.username) url+='&u='+encodeURIComponent(me.username);
+  return embedShell('rcOverlay','rcFrame','賽車 · 房間 '+code,url,'fullscreen; clipboard-write; gamepad; autoplay');
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   賽車（LibreCorsa）· 我們自己的介面（v1.40 本機，2026-12-07）
+   ──────────────────────────────────────────────────────────────────────
+   已實測可用的接口（不要改成別的寫法）：
+     · 賽道      localStorage['bugesera.track'] = 'rwanda_official' / 'rwanda_official_short'
+                 實測改完再開，主頁立即顯示對應賽道
+     · 加入房間  網址參數 ?room=LC-XXXXXX，實測會自動進房（房主看到 2 人）
+     · 建立房間  遊戲內「多人連線」→「建立房間」，面板顯示 6 位碼，邀請連結前綴 LC-
+     · 圈速      localStorage['librecorsa.bestLapSummaries.v1']（同源，父頁直接讀）
+   車輛／賽事／鏡頭沒有外部接口，只能靠同源 iframe 代點（盡力而為，失敗不影響開賽）。
+   ══════════════════════════════════════════════════════════════════════ */
+const RC_TRACKS=[
+  {id:'rwanda_official',n:'Grand Prix',place:'Bugesera · 盧旺達',len:'5.89 km',turns:'17 彎',d:'大獎賽配置，長直道配高速彎'},
+  {id:'rwanda_official_short',n:'Short',place:'Bugesera · 盧旺達',len:'5.34 km',turns:'14 彎',d:'短版配置，節奏緊湊、超車位多'}
+];
+const RC_CARS=[
+  {n:'LC26 Prototype',c:'方程式 · 2026'},{n:'LC25 Prototype',c:'方程式 · 2025'},
+  {n:'F1 2007',c:'方程式 · 2007'},{n:'LC-LMDH',c:'原型車 · 2026'},
+  {n:'MTRACING 496R',c:'原型車 · 2025'},{n:'BMW M4 GT3 EVO',c:'GT3 · 2025'},
+  {n:'MERCEDES-AMG GT3 EVO',c:'GT3 · 2020'},{n:'BMW M6 GT3',c:'GT3 · 2016'},
+  {n:'NISSAN SKYLINE GT-R R33 JGTC',c:'經典 GT'},{n:'NISSAN SKYLINE GT-R R32 JTCC',c:'經典 GT'},
+  {n:'BMW M1 PROCAR',c:'經典 GT · 1979'},{n:'PORSCHE 934 TURBO RSR',c:'經典 GT'},
+  {n:'CHAPARRAL 2D 427',c:'經典 GT'},{n:'CHAPARRAL 2D',c:'經典 GT · 1966'},
+  {n:'SUZUKI LIANA 1.6',c:'市售車 · 2002'},{n:'VOLKSWAGEN SCIROCCO GTX 16V',c:'市售車'}
+];
+const RC_CAMS=['車手艙','引擎蓋','追尾','電視'];
+const RC_DIFFS=['新手','業餘','專業','外星人'];
+const RC_PREF='chat_rc_prefs';
+const RC_NODE='racingRooms';
+function rcPrefs(){ try{ return JSON.parse(localStorage.getItem(RC_PREF))||{}; }catch(e){ return {}; } }
+function rcSavePrefs(p){ try{ localStorage.setItem(RC_PREF,JSON.stringify(Object.assign(rcPrefs(),p))); }catch(e){} }
+function rcPref(k,d){ const v=rcPrefs()[k]; return (v===undefined||v===null)?d:v; }
+
+/* ── 同源 iframe 小工具 ── */
+function rcDocOf(f){ try{ return f&&f.contentDocument||null; }catch(e){ return null; } }
+/* ⚠ 一律傳 frame 而不是 doc：iframe 導航之後舊的 document 參考會失效，
+   每次操作都重新取一次，才不會「點落去冇反應」。 */
+function rcDocNow(frame){ return rcDocOf(frame); }
+function rcClickText(frame,txt){
+  const doc=rcDocNow(frame); if(!doc) return false;
+  const bs=Array.from(doc.querySelectorAll('button'));
+  const b=bs.find(x=>String(x.innerText||'').replace(/\s+/g,' ').trim().indexOf(txt)>=0);
+  if(!b) return false; b.click(); return true;
+}
+function rcHasText(frame,txt){ try{ const d=rcDocNow(frame); return !!d&&String(d.body.innerText||'').indexOf(txt)>=0; }catch(e){ return false; } }
+function rcSleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function rcStep(x){ try{ window.__rcStep=x; }catch(e){} }
+/* 送鍵盤事件進 iframe（鏡頭切換／關面板都用得到） */
+function rcKey(frame,key){
+  try{
+    const d=rcDocNow(frame); if(!d) return;
+    const code=key==='Escape'?'Escape':(key==='c'?'KeyC':'');
+    const ev=new KeyboardEvent('keydown',{key:key,code:code,keyCode:key==='Escape'?27:67,which:key==='Escape'?27:67,bubbles:true});
+    d.dispatchEvent(ev);
+    try{ d.body.dispatchEvent(ev); }catch(e){}
+  }catch(e){}
+}
+/* 點完要驗證結果：React 未 hydrate 之前點下去等於冇點，所以要重試。
+   ⚠ 不可以短間隔連點 —— 面板是 toggle，點兩下就關回去。 */
+async function rcClickUntil(frame,txt,doneFn,tries,gap){
+  tries=tries||3; gap=gap||6000;
+  for(let i=0;i<tries;i++){
+    if(doneFn()) return true;
+    rcClickText(frame,txt);
+    const r=await rcUntil(doneFn,gap,350);
+    if(r) return r;
+  }
+  return null;
+}
+async function rcUntil(fn,ms,step){
+  const t0=Date.now();
+  while(Date.now()-t0<ms){ try{ const v=fn(); if(v) return v; }catch(e){} await rcSleep(step||350); }
+  return null;
+}
+/* 從房間面板抓 6 位房號：同一個碼通常出現兩次（標題＋代碼格），用重複者優先 */
+function rcGrabCode(frame){
+  try{
+    const d=rcDocNow(frame); if(!d) return '';
+    const t=String(d.body.innerText||'');
+    const all=t.match(/\b[A-Z0-9]{6}\b/g)||[];
+    const cnt={}; all.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+    const twice=Object.keys(cnt).filter(k=>cnt[k]>=2);
+    return twice[0]||all[0]||'';
+  }catch(e){ return ''; }
+}
+
+/* ── 主頁（單人設定 + 多人房間）── */
+let rcRoomsOff=null;
+function closeRacingHome(){
+  if(rcRoomsOff){ try{ rcRoomsOff(); }catch(e){} rcRoomsOff=null; }
+  const el=document.getElementById('rcHome'); if(el) el.remove();
+}
+function openRacingHome(){
+  closeRacingHome();
+  const p=rcPrefs();
+  const trackId=p.track||'rwanda_official_short';
+  const carName=p.car||'LC26 Prototype';
+  const laps=p.laps||5, ai=p.ai||5, diff=p.diff||3, cam=p.cam||0;
+  const ov=document.createElement('div');
+  ov.id='rcHome';
+  ov.style.cssText='position:fixed;inset:0;z-index:9998;background:var(--bg);display:flex;flex-direction:column';
+  ov.innerHTML=
+    '<div class="topbar" style="position:static;flex:0 0 auto">'
+      +'<button class="back-btn" data-act="rcClose" aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>'
+      +'<h1>賽車</h1>'
+      +'<span class="netbadge ws" style="margin-left:auto">LibreCorsa</span>'
+    +'</div>'
+    +'<div class="rc-tabs">'
+      +'<button class="rc-tab on" data-tab="solo">單人</button>'
+      +'<button class="rc-tab" data-tab="multi">多人</button>'
+    +'</div>'
+    +'<div class="rc-body" id="rcBody"></div>'
+    +'<div class="rc-foot" id="rcFoot"></div>';
   document.body.appendChild(ov);
-  const f=ov.querySelector('#rcFrame');
-  f.addEventListener('load',()=>{
-    try{ f.contentWindow.postMessage({type:'theme',theme:theme},'*'); }catch(e){}
-    try{ f.focus(); }catch(e){}
+  if(!document.getElementById('rcCss')){
+    const st=document.createElement('style'); st.id='rcCss';
+    st.textContent=`
+#rcHome .rc-tabs{display:flex;gap:6px;padding:10px 14px 0;flex:0 0 auto}
+#rcHome .rc-tab{flex:1;padding:9px 0;border:1px solid var(--border);background:var(--bg-card);color:var(--text-sub);border-radius:10px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+#rcHome .rc-tab.on{background:rgba(225,29,72,.14);border-color:rgba(225,29,72,.5);color:#fb7185}
+#rcHome .rc-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px;-webkit-overflow-scrolling:touch}
+#rcHome .rc-sec{font-size:12px;font-weight:700;color:var(--text-sub);letter-spacing:.4px;margin:16px 0 8px}
+#rcHome .rc-sec:first-child{margin-top:2px}
+#rcHome .rc-cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#rcHome .rc-card{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+#rcHome .rc-card.on{border-color:#e11d48;background:rgba(225,29,72,.12)}
+#rcHome .rc-card .t{font-size:13.5px;font-weight:700;margin-bottom:3px}
+#rcHome .rc-card .s{font-size:11px;color:var(--text-sub);line-height:1.55}
+#rcHome .rc-cars{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#rcHome .rc-car{border:1px solid var(--border);background:var(--bg-card);border-radius:10px;padding:9px 10px;cursor:pointer}
+#rcHome .rc-car.on{border-color:#e11d48;background:rgba(225,29,72,.12)}
+#rcHome .rc-car .n{font-size:12px;font-weight:700;line-height:1.35}
+#rcHome .rc-car .c{font-size:10.5px;color:var(--text-sub);margin-top:2px}
+#rcHome .rc-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+#rcHome .rc-row:last-child{border-bottom:0}
+#rcHome .rc-row .lb{flex:1;font-size:13px}
+#rcHome .rc-row .lb small{display:block;font-size:10.5px;color:var(--text-sub);font-weight:400;margin-top:1px}
+#rcHome .stp{display:flex;align-items:center;gap:2px;background:var(--bg-input);border:1px solid var(--border);border-radius:9px;padding:2px}
+#rcHome .stp button{width:30px;height:28px;border:0;background:transparent;color:var(--text-main);font-size:16px;font-family:inherit;cursor:pointer;border-radius:7px}
+#rcHome .stp button:active{background:rgba(255,255,255,.08)}
+#rcHome .stp span{min-width:34px;text-align:center;font-size:13px;font-weight:700}
+#rcHome .seg{display:flex;gap:4px;background:var(--bg-input);border:1px solid var(--border);border-radius:9px;padding:3px}
+#rcHome .seg button{border:0;background:transparent;color:var(--text-sub);font:inherit;font-size:11.5px;padding:5px 9px;border-radius:6px;cursor:pointer}
+#rcHome .seg button.on{background:#e11d48;color:#fff;font-weight:700}
+#rcHome .rc-foot{flex:0 0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:rgba(11,13,20,.94);display:flex;gap:8px}
+#rcHome .rc-foot .btn{flex:1;margin:0}
+#rcHome .rc-room{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--border);background:var(--bg-card);border-radius:11px;margin-bottom:8px;cursor:pointer}
+#rcHome .rc-room .av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(225,29,72,.18);color:#fb7185;flex:0 0 auto}
+#rcHome .rc-room .info{flex:1;min-width:0}
+#rcHome .rc-room .info .n{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rcHome .rc-room .info .m{font-size:11px;color:var(--text-sub);margin-top:2px}
+#rcHome .rc-room .go{font-size:12px;font-weight:700;color:#fb7185;padding:5px 10px;border-radius:8px;background:rgba(225,29,72,.12);flex:0 0 auto}
+#rcHome .rc-empty{text-align:center;color:var(--text-sub);font-size:12.5px;line-height:1.8;padding:26px 10px}
+#rcBar{position:fixed;left:0;right:0;top:0;z-index:10001;display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(12,14,20,.96);border-bottom:1px solid #2a3040;font-size:12px}
+#rcBar .code{font-family:ui-monospace,monospace;font-weight:700;letter-spacing:1px;color:#fbbf24}
+#rcBar button{border:1px solid #333b52;background:#1c2130;color:#f2f4f9;font:inherit;font-size:11.5px;padding:5px 9px;border-radius:8px;cursor:pointer}
+`;
+    document.head.appendChild(st);
+  }
+  ov.querySelector('[data-act="rcClose"]').onclick=()=>closeRacingHome();
+  ov.querySelectorAll('.rc-tab').forEach(b=>b.onclick=()=>{
+    ov.querySelectorAll('.rc-tab').forEach(x=>x.classList.toggle('on',x===b));
+    b.dataset.tab==='multi'?rcPaintMulti():rcPaintSolo();
   });
+  rcPaintSolo();
+}
+
+function rcPaintSolo(){
+  const body=document.getElementById('rcBody'), foot=document.getElementById('rcFoot');
+  if(!body) return;
+  const p=rcPrefs();
+  const trackId=p.track||'rwanda_official_short', carName=p.car||'LC26 Prototype';
+  const laps=p.laps||5, ai=p.ai||5, diff=p.diff||3, cam=p.cam||0;
+  /* 開頁就把偏好同步給遊戲（賽道是唯一有官方外部接口的設定） */
+  try{ localStorage.setItem('bugesera.track',trackId); }catch(e){}
+  body.innerHTML=
+     '<div class="rc-sec">賽道</div><div class="rc-cards" id="rcTracks">'
+     +RC_TRACKS.map(t=>'<div class="rc-card'+(t.id===trackId?' on':'')+'" data-track="'+t.id+'">'
+        +'<div class="t">'+escapeHtml(t.n)+'</div>'
+        +'<div class="s">'+escapeHtml(t.place)+'<br>'+t.len+' · '+t.turns+'</div></div>').join('')
+     +'</div>'
+     +'<div class="rc-sec">車輛</div><div class="rc-cars" id="rcCars">'
+     +RC_CARS.map(c=>'<div class="rc-car'+(c.n===carName?' on':'')+'" data-car="'+escAttr(c.n)+'">'
+        +'<div class="n">'+escapeHtml(c.n)+'</div><div class="c">'+escapeHtml(c.c)+'</div></div>').join('')
+     +'</div>'
+     +'<div class="rc-sec">賽事</div>'
+     +'<div class="rc-row"><div class="lb">圈數<small>1 至 99 圈</small></div>'
+       +'<div class="stp"><button data-step="laps" data-d="-1">−</button><span id="rcLaps">'+laps+'</span><button data-step="laps" data-d="1">+</button></div></div>'
+     +'<div class="rc-row"><div class="lb">AI 對手<small>0 部就是獨自計時</small></div>'
+       +'<div class="stp"><button data-step="ai" data-d="-1">−</button><span id="rcAi">'+ai+'</span><button data-step="ai" data-d="1">+</button></div></div>'
+     +'<div class="rc-row"><div class="lb">AI 難度</div>'
+       +'<div class="seg" id="rcDiff">'+RC_DIFFS.map((d,i)=>'<button data-diff="'+(i+1)+'" class="'+(i+1===diff?'on':'')+'">'+d+'</button>').join('')+'</div></div>'
+     +'<div class="rc-sec">鏡頭</div>'
+     +'<div class="rc-row"><div class="lb">視角<small>開賽後按 C 也可以即時切換</small></div>'
+       +'<div class="seg" id="rcCam">'+RC_CAMS.map((c,i)=>'<button data-cam="'+i+'" class="'+(i===cam?'on':'')+'">'+c+'</button>').join('')+'</div></div>';
+  foot.innerHTML='<button class="btn" id="rcStartBtn">開始比賽</button>';
+
+  body.querySelectorAll('[data-track]').forEach(el=>el.onclick=()=>{
+    body.querySelectorAll('[data-track]').forEach(x=>x.classList.toggle('on',x===el));
+    rcSavePrefs({track:el.dataset.track});
+    /* 立即寫入遊戲真正讀的那個鍵：之後就算用其他方式開賽車，賽道也會是這一條 */
+    try{ localStorage.setItem('bugesera.track',el.dataset.track); }catch(e){}
+  });
+  body.querySelectorAll('[data-car]').forEach(el=>el.onclick=()=>{
+    body.querySelectorAll('[data-car]').forEach(x=>x.classList.toggle('on',x===el));
+    rcSavePrefs({car:el.dataset.car});
+  });
+  body.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>{
+    const k=el.dataset.step, d=parseInt(el.dataset.d,10);
+    let v=(parseInt(document.getElementById(k==='laps'?'rcLaps':'rcAi').textContent,10)||0)+d;
+    if(k==='laps') v=Math.max(1,Math.min(99,v)); else v=Math.max(0,Math.min(20,v));
+    document.getElementById(k==='laps'?'rcLaps':'rcAi').textContent=v;
+    rcSavePrefs({[k]:v});
+  });
+  body.querySelectorAll('[data-diff]').forEach(el=>el.onclick=()=>{
+    body.querySelectorAll('[data-diff]').forEach(x=>x.classList.toggle('on',x===el));
+    rcSavePrefs({diff:parseInt(el.dataset.diff,10)});
+  });
+  body.querySelectorAll('[data-cam]').forEach(el=>el.onclick=()=>{
+    body.querySelectorAll('[data-cam]').forEach(x=>x.classList.toggle('on',x===el));
+    rcSavePrefs({cam:parseInt(el.dataset.cam,10)});
+  });
+  document.getElementById('rcStartBtn').onclick=()=>rcStartSolo();
+}
+
+/* 單人：寫賽道 → 開 iframe → 自動按「開始駕駛」→ 盡力套用車輛／鏡頭 */
+async function rcStartSolo(){
+  const p=rcPrefs();
+  try{ localStorage.setItem('bugesera.track',p.track||'rwanda_official_short'); }catch(e){}
+  closeRacingHome();
+  const frame=openRacing();
+  await rcAfterFrame(frame,async()=>{
+    await rcUntil(()=>rcHasText(frame,'開始駕駛'),30000,400);
+    await rcSleep(3500);            /* 等 React hydrate 完，否則點落去冇反應 */
+    /* 車輛：代點車庫（失敗就算了，不影響開賽） */
+    const car=p.car||'';
+    if(car && car!=='LC26 Prototype'){
+      try{
+        if(rcClickText(frame,'車庫')){ await rcSleep(1400);
+          if(rcClickText(frame,'更換車輛')){ await rcSleep(1400);
+            rcClickText(frame,car); await rcSleep(1000); rcClickText(frame,'返回'); await rcSleep(600);
+          }
+          rcKey(frame,'Escape'); await rcSleep(400);
+        }
+      }catch(e){}
+    }
+    /* 鏡頭：按 C 循環（設定裡 camera 綁 KeyC） */
+    const cam=parseInt(p.cam||0,10);
+    for(let i=0;i<cam;i++){ rcKey(frame,'c'); await rcSleep(260); }
+    await rcClickUntil(frame,'開始駕駛',()=>!rcHasText(frame,'開始駕駛'),4,7000);
+  });
+}
+
+/* 賽車入場費：不能用 chargeEntry()，因為那個要 curRoomId（賽車不走 games/ 房間） */
+async function rcCharge(fee){
+  if(!me) return true;
+  try{
+    const bal=await readPoints(me.username);
+    const ok=await askPay('賽車入場費 '+fee+' 積分',
+      ['每場賽車收 '+fee+' 積分，你目前有 '+bal+' 分。'],'確定','不玩了');
+    if(!ok) return false;
+    const t=await takePoints(me.username,fee);
+    if(!t.ok){ await askPay('積分不足',['需要 '+fee+' 積分，你目前只有 '+t.bal+' 分。'],'知道了','關閉'); return false; }
+    showNotice('已扣 '+fee+' 積分');
+    return true;
+  }catch(e){ return true; }
+}
+
+/* 開房：多人連線 → 建立房間 → 抓房號 → 寫 Firebase → 顯示頂條 */
+async function rcHostRoom(){
+  const p=rcPrefs();
+  try{ const ok=await rcCharge(50); if(!ok) return; }catch(e){}
+  try{ localStorage.setItem('bugesera.track',p.track||'rwanda_official_short'); }catch(e){}
+  closeRacingHome();
+  const frame=openRacing();
+  rcStep('open');
+  await rcAfterFrame(frame,async()=>{
+    rcStep('frame');
+    await rcUntil(()=>rcHasText(frame,'開始駕駛'),30000,400);
+    rcStep('landing');
+    await rcSleep(3500);            /* 等 React hydrate 完 */
+    const opened=await rcClickUntil(frame,'多人連線',()=>rcHasText(frame,'建立房間'),4,6000);
+    rcStep(opened?'menu':'nomenu');
+    let code='';
+    if(opened){
+      code=await rcClickUntil(frame,'建立房間',()=>{ const c=rcGrabCode(frame); return c||null; },4,9000)||'';
+    }
+    rcStep(code?'code:'+code:'nocode');
+    if(!code){
+      try{ const d=rcDocNow(frame); window.__rcText=d?String(d.body.innerText||'').slice(-500):'nodoc'; }catch(e){}
+      showNotice('建立房間失敗，請再試一次'); return;
+    }
+    const full='LC-'+code;
+    const id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    const t=RC_TRACKS.find(x=>x.id===(p.track||'rwanda_official_short'))||RC_TRACKS[1];
+    try{
+      await _fbSet(_fbRef(db,RC_NODE+'/'+id),{
+        code:full, host:me?me.username:'', hostName:me?(me.displayName||me.username):'',
+        trackId:t.id, trackName:t.n+' · '+t.len, players:{ [me?me.username:'me']:{n:me?(me.displayName||me.username):'我', at:Date.now(), host:true} },
+        createdAt:Date.now(), laps:parseInt(p.laps||5,10)
+      });
+      _fbOnDisconnect(_fbRef(db,RC_NODE+'/'+id+'/players/'+(me?me.username:'me'))).remove().catch(()=>{});
+    }catch(e){}
+    rcShowBar(full,id,true);
+    rcPollMyLap(id);
+  });
+}
+
+/* 加入房間：直接帶 ?room= 開 */
+async function rcJoinRoom(id,code){
+  try{ const ok=await rcCharge(50); if(!ok) return; }catch(e){}
+  closeRacingHome();
+  const f=rcOpenRacingWithRoom(code);
+  await rcAfterFrame(f,async(doc)=>{
+    await rcUntil(()=>rcHasText(doc,'房間代碼'),22000,400);
+    try{ await _fbUpdate(_fbRef(db,RC_NODE+'/'+id+'/players/'+(me?me.username:'me')),{n:me?(me.displayName||me.username):'我',at:Date.now()}); }catch(e){}
+    try{ _fbOnDisconnect(_fbRef(db,RC_NODE+'/'+id+'/players/'+(me?me.username:'me'))).remove().catch(()=>{}); }catch(e){}
+  });
+  rcShowBar(code,id,false);
+  rcPollMyLap(id);
+}
+
+/* 邀請連結進來：用房號找回房間節點；找不到就直接帶房號開（P2P 只認房號） */
+async function rcJoinByCode(code){
+  let id='';
+  try{
+    const snap=await _fbGet(_fbRef(db,RC_NODE));
+    const o=snap.val()||{};
+    const hit=Object.keys(o).find(k=>o[k]&&String(o[k].code||'').toUpperCase()===code);
+    if(hit) id=hit;
+  }catch(e){}
+  if(id) return rcJoinRoom(id,code);
+  closeRacingHome();
+  const f=rcOpenRacingWithRoom(code);
+  await rcAfterFrame(f,async(doc)=>{ await rcUntil(()=>rcHasText(doc,'房間代碼'),22000,400); });
+  rcShowBar(code,'',false);
+}
+
+/* 頂條：房號 + 複製 + 離開 */
+function rcShowBar(code,id,isHost){
+  const old=document.getElementById('rcBar'); if(old) old.remove();
+  const bar=document.createElement('div'); bar.id='rcBar';
+  bar.innerHTML='<span style="color:#9aa2ba">'+(isHost?'房間':'已加入')+'</span>'
+    +'<span class="code">'+escapeHtml(code)+'</span>'
+    +'<button id="rcBarCopy">複製</button>'
+    +'<button id="rcBarLeave" style="margin-left:auto">離開</button>';
+  document.body.appendChild(bar);
+  bar.querySelector('#rcBarCopy').onclick=()=>{
+    const link=location.origin+location.pathname.replace(/game\.html.*$/,'game.html')+'?rc='+encodeURIComponent(code);
+    try{ navigator.clipboard.writeText(link); showNotice('已複製邀請連結'); }catch(e){ showNotice(code); }
+  };
+  bar.querySelector('#rcBarLeave').onclick=()=>{
+    if(id){ try{ _fbRemove(_fbRef(db,RC_NODE+'/'+id+'/players/'+(me?me.username:'me'))); }catch(e){}
+      if(isHost){ try{ _fbRemove(_fbRef(db,RC_NODE+'/'+id)); }catch(e){} } }
+    if(rcLapTimer){ clearInterval(rcLapTimer); rcLapTimer=null; }
+    bar.remove();
+    const ov=document.getElementById('rcOverlay'); if(ov) ov.remove();
+    try{ renderLobby(); }catch(e){}
+  };
+}
+
+/* 自己的最佳圈速：讀同源 localStorage，變化就上報 */
+let rcLapTimer=null;
+function rcPollMyLap(id){
+  if(rcLapTimer){ clearInterval(rcLapTimer); rcLapTimer=null; }
+  let last='';
+  rcLapTimer=setInterval(()=>{
+    let raw='';
+    try{ raw=localStorage.getItem('librecorsa.bestLapSummaries.v1')||''; }catch(e){}
+    if(!raw||raw===last) return;
+    last=raw;
+    let best=null;
+    try{
+      const o=JSON.parse(raw)||{};
+      const vals=[];
+      Object.keys(o).forEach(k=>{ const v=o[k]; if(typeof v==='number'&&v>0) vals.push(v); else if(v&&typeof v==='object'){ const t=v.lap||v.best||v.time||v.ms; if(typeof t==='number'&&t>0) vals.push(t); } });
+      if(vals.length) best=Math.min.apply(null,vals);
+    }catch(e){}
+    if(best&&id){ try{ _fbUpdate(_fbRef(db,RC_NODE+'/'+id+'/laps/'+(me?me.username:'me')),{ms:best,at:Date.now()}); }catch(e){} }
+  },5000);
+}
+
+/* 多人 tab：房間列表 */
+function rcPaintMulti(){
+  const body=document.getElementById('rcBody'), foot=document.getElementById('rcFoot');
+  if(!body) return;
+  body.innerHTML='<div class="rc-sec">現在有幾間房</div><div id="rcRoomList"><div class="rc-empty">正在讀取房間…</div></div>';
+  foot.innerHTML='<button class="btn" id="rcCreateBtn">建立房間</button>';
+  document.getElementById('rcCreateBtn').onclick=()=>rcHostRoom();
+  if(rcRoomsOff){ try{ rcRoomsOff(); }catch(e){} rcRoomsOff=null; }
+  try{
+    rcRoomsOff=_fbOnValue(_fbRef(db,RC_NODE),snap=>{
+      const o=snap.val()||{};
+      const now=Date.now();
+      const list=Object.keys(o).map(id=>Object.assign({id},o[id]))
+        .filter(r=>r&&r.code&&(now-(r.createdAt||0)<7200000))
+        .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+      const box=document.getElementById('rcRoomList');
+      if(!box) return;
+      if(!list.length){ box.innerHTML='<div class="rc-empty">暫時沒有人開房<br>按下面「建立房間」，把房號傳給同學就可以一起跑</div>'; return; }
+      box.innerHTML=list.map(r=>{
+        const pc=Object.keys(r.players||{}).length;
+        return '<div class="rc-room" data-join="'+escAttr(r.id)+'" data-code="'+escAttr(r.code)+'">'
+          +'<div class="av">'+(pc>1?pc+'人':'1人')+'</div>'
+          +'<div class="info"><div class="n">'+escapeHtml(r.hostName||r.host||'未知')+' 的房間</div>'
+          +'<div class="m">'+escapeHtml(r.trackName||'')+' · '+pc+' 人在房</div></div>'
+          +'<div class="go">加入</div></div>';
+      }).join('');
+      box.querySelectorAll('[data-join]').forEach(el=>el.onclick=()=>rcJoinRoom(el.dataset.join,el.dataset.code));
+    });
+  }catch(e){}
+}
+
+/* 測試鉤子（跟 chat.html 的 __dmTest 同一個做法） */
+try{ window.__rcTest={openHome:openRacingHome,hostRoom:rcHostRoom,join:rcJoinRoom,charge:rcCharge,prefs:rcPrefs,setPref:rcSavePrefs,closeHome:closeRacingHome}; }catch(e){}
+
+/* 等 iframe 載入完成後執行；同源才做得到，失敗就靜靜收手 */
+async function rcAfterFrame(frame,fn){
+  if(!frame) return;
+  const doc=await rcUntil(()=>{ const d=rcDocOf(frame); return (d&&d.readyState==='complete'&&d.body)?d:null; },30000,300);
+  if(!doc) return;
+  try{ await fn(doc); }catch(e){}
 }
 
 /* ═══ 我的世界：整頁 iframe（2026-12-06）═══════════════════════════════
@@ -1562,34 +2311,23 @@ function openRacing(){
    postMessage({type:'closeGames'})，game.html 收到就把覆蓋層拆掉
    （跟 closeSelf() 用同一個協定，聊天室那層不需要改）。
    另外把目前主題推進去，聊天室淺色時裡面的外框也跟著亮。 */
-function openMinecraft(){
-  let ov=document.getElementById('mcOverlay');
-  if(ov) ov.remove();
-  ov=document.createElement('div');
-  ov.id='mcOverlay';
-  ov.style.cssText='position:fixed;inset:0;z-index:9999;background:#000';
-  /* v= 斷快取：用聊天室傳進來的版本號（openGames() 會加 &v=，跟其他頁面一致）。
-     拿不到就退回時間戳，寧可每次都重新抓，也不要拿到舊的 mc/index.html。
-     embed=1 讓它知道自己在 iframe 裡（顯示返回鍵、收主題）。 */
+function openMinecraft(wid){
+  /* v1.39.16：
+     · wid 有值 → 從列表點了某個存檔，帶 world= 進去，MC 會直接 loadWorld，
+       跳過開機畫面同世界選單（見 mc/index.html 尾段）。
+     · wid 空值 → 建立新世界，帶 new=1，MC 直接 createWorld 進去。
+     兩種情況上面都有一樣的返回頂部條。 */
   const _v=(new URLSearchParams(location.search).get('v'))||String(Date.now());
-  /* 2026-12-06：帳號與顯示名稱一齊帶入。
-     以前只有帳號，裡面認到之後仍然會停在登入畫面；現在外面已經知道你是誰，
-     直接帶 u（帳號）同 n（顯示名稱），登入閘門自動放行，
-     名牌上寫的是你自己設的名字，不是 stu14 這種帳號。 */
-  let url='mc/index.html?embed=1&v='+encodeURIComponent(_v);
+  let url='mc/index.html?embed=1&noback=1&v='+encodeURIComponent(_v);
+  if(wid) url+='&world='+encodeURIComponent(wid);
+  else url+='&new=1';
   if(me&&me.username){
     url+='&u='+encodeURIComponent(me.username);
     if(me.displayName) url+='&n='+encodeURIComponent(me.displayName);
   }
-  ov.innerHTML='<iframe id="mcFrame" tabindex="0" src="'+escAttr(url)+'" allow="fullscreen; clipboard-write" style="width:100%;height:100%;border:0;display:block;background:#000;outline:none"></iframe>';
-  document.body.appendChild(ov);
-  const f=ov.querySelector('#mcFrame');
-  /* 載入後推主題 + 搶鍵盤焦點。不搶焦點的話 WASD／空白鍵會留在父頁面，
-     跟當初小恐龍那次一模一樣的坑。 */
-  f.addEventListener('load',()=>{
-    try{ f.contentWindow.postMessage({type:'theme',theme:theme},'*'); }catch(e){}
-    try{ f.focus(); }catch(e){}
-  });
+  const f=embedShell('mcOverlay','mcFrame',wid?'我的世界 · 載入存檔':'我的世界 · 建立新世界',url,'fullscreen; clipboard-write');
+  /* 載入後搶鍵盤焦點：不搶的話 WASD／空白鍵會留在父頁面 */
+  if(f) f.addEventListener('load',()=>{ try{ f.focus(); }catch(e){} });
   /* 主題日後再切換也要同步進去 */
   if(!window._mcThemeHook){
     window._mcThemeHook=setInterval(()=>{
@@ -1601,7 +2339,8 @@ function openMinecraft(){
 }
 function openGameRooms(gk){
   const g=gameDef(gk);
-  if(g&&g.k==='minecraft'){ openMinecraft(); return; }
+  if(g&&g.k==='minecraft'){ openMinecraftRooms(); return; }
+  if(g&&g.k==='racing'){ openRacingHome(); return; }
   if(!g.ok){ showNotice('「'+g.n+'」即將推出，敬請期待'); return; }
   // v1.40 大廳自由：沒有「房間」這回事，點一下就直接進同一個大廳
   if(isLobby(gk)){ enterLobbyGame(gk); return; }

@@ -68,6 +68,7 @@ cursor:pointer;backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(0,0,0,.5);p
 #rcBack:hover{background:rgba(28,32,40,.9)}
 #rcBack svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 body.embed #rcBack{display:flex}
+body.embed.noback #rcBack{display:none}
 </style>
 <button id="rcBack" type="button" aria-label="返回小遊戲"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>返回</button>
 <script>
@@ -79,12 +80,34 @@ body.embed #rcBack{display:flex}
   var qs=''; try{ qs = location.search||''; }catch(e){}
   if(!embedded && qs.indexOf('embed=1')<0) return;
   document.body.classList.add('embed');
+  /* v1.39.16：外層 game.html 已有同款頂部條返回鍵，noback=1 時收起這個 */
+  if(qs.indexOf('noback=1')>=0) document.body.classList.add('noback');
   var b=document.getElementById('rcBack');
   if(b) b.addEventListener('click',function(){ try{ parent.postMessage({type:'closeGames'},'*'); }catch(e){} });
   function grab(){ try{ window.focus(); }catch(e){} }
   setTimeout(grab,80); setTimeout(grab,900);
   window.addEventListener('load',grab);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) grab(); });
+})();
+</script>
+<script>
+/* 本機測試提示（2026-12-07）：賽車這份 Next.js 靜態輸出，所有 chunk／字體／賽道
+   路徑都寫死成 /1e-chat.edu.hk/...。如果喺專案根目錄開（例如
+   http://127.0.0.1:8899/racing.html），那些路徑全部 404，JS 載唔入，
+   畫面就只剩靜態介紹文字（Play LibreCorsa: free open-source...）。
+   正式站本身係 /1e-chat.edu.hk/ 之下，所以完全不受影響。
+   這裡只在本機、又唔係 /1e-chat.edu.hk/ 開、4 秒內冇 canvas 的情況下，顯示一句提示。 */
+(function(){
+  var h=location.hostname||'';
+  if(!(h==='127.0.0.1'||h==='localhost'||h==='')) return;
+  if(location.pathname.indexOf('/1e-chat.edu.hk/')===0) return;
+  setTimeout(function(){
+    if(document.querySelector('canvas')) return;
+    var d=document.createElement('div');
+    d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483600;max-width:88vw;background:rgba(12,14,18,.94);color:#eef2f7;font:600 13px/1.65 system-ui,-apple-system,"Microsoft YaHei",sans-serif;padding:13px 17px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.55);text-align:center';
+    d.innerHTML='本機測試：賽車要經 <b style="color:#7dd3fc">/1e-chat.edu.hk/</b> 開<br><span style="font-weight:400;opacity:.85">http://127.0.0.1:8899/1e-chat.edu.hk/chat.html</span>';
+    document.body.appendChild(d);
+  },4000);
 })();
 </script>
 </body></html>
