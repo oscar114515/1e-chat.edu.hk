@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-13izwgBsIwPzLjiVxibDBQGoFrG1V3woqpijEsjZeRw=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-WnD5bxo0UcazG883hEYcCJ3dHKEaFSlmMRAIazlXE00=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>1E 班網站</title>
 <meta name="description" content="1E 班網站：144 位同學的班級空間。小遊戲、排行榜、班級動態、農場。">
@@ -81,6 +81,49 @@ input::placeholder,textarea::placeholder{color:var(--text-sub);opacity:.8}
 .farm-cell .fc-s{font-size:9.5px;color:var(--text-muted);margin-top:2px}
 .farm-cell.ready{border-color:rgba(74,222,128,.6);background:rgba(74,222,128,.10)}
 .farm-cell.hungry{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08)}
+
+/* ═══ v1.40 一鍵全收（2026-12-07）═══════════════════════════════════════════
+   用戶原話：「下邊有一個一次過收齊的按鈕，不過不可以讓他那麼便宜，
+   按就當一個動物一秒鐘，點擊之後就自動幫他收，下面有個進度條。」 */
+.farm-all-btn{margin:0;padding:7px 14px;border-radius:999px;border:1px solid var(--border);
+  background:var(--bg-card);color:var(--text-main);font-family:inherit;font-size:12px;
+  font-weight:700;cursor:pointer;white-space:nowrap;flex:none}
+.farm-all-btn:disabled{opacity:.5;cursor:default}
+.farm-prog{display:none;margin:0 0 12px}
+.farm-prog.show{display:block}
+.farm-prog-bar{height:6px;border-radius:999px;background:var(--bg-input);overflow:hidden}
+.farm-prog-bar>div{height:100%;width:0;border-radius:999px;background:var(--accent);
+  transition:width .35s linear}
+.farm-prog-t{font-size:11.5px;color:var(--text-muted);margin-top:6px}
+
+/* ═══ v1.40 牧場場景（2026-12-07）═══════════════════════════════════════════
+   用戶原話：「現在的動物，人點進去是會動的，他會去吃東西，那個有個食槽
+   可以去吃東西，然後動物有自己的動作，草地上面。」
+   做法：草地底 + 一個食槽，動物按 id 取固定位置在草地上走動；
+   肚餓的會走到食槽旁邊吃，比在格子裡好認得多。 */
+.farm-scene{position:relative;height:186px;border-radius:var(--r-2);overflow:hidden;
+  border:1px solid var(--border);margin-bottom:14px;
+  background:linear-gradient(180deg,#7ec850 0%,#63b53f 58%,#4c9a32 100%)}
+.farm-scene::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 12px,transparent 12px 24px)}
+.farm-scene::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.14))}
+.farm-lbl{position:absolute;left:9px;top:8px;z-index:3;font-size:10.5px;color:#fff;
+  background:rgba(0,0,0,.3);padding:3px 9px;border-radius:999px;letter-spacing:.5px}
+.farm-trough{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:1;
+  width:62px;height:26px;border-radius:5px 5px 12px 12px;
+  background:linear-gradient(180deg,#a86a30,#75441a);
+  box-shadow:inset 0 3px 0 rgba(0,0,0,.28)}
+.farm-trough::before{content:'';position:absolute;left:6px;right:6px;top:5px;height:7px;
+  border-radius:4px;background:#e8b96a}
+.farm-animal{position:absolute;z-index:2;font-size:25px;line-height:1;cursor:pointer;
+  will-change:transform;animation:fwander 6s ease-in-out infinite alternate;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.farm-animal:active{transform:scale(.9)}
+@keyframes fwander{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+/* 肚餓：走到食槽邊，邊吃邊上下動 */
+.farm-animal.eating{animation:feat 1.5s ease-in-out infinite;z-index:2}
+@keyframes feat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(4px) rotate(3deg)}}
 .mg-box{padding:22px 16px;text-align:center;border-radius:18px;background:var(--bg-input);
   border:1px solid var(--border);margin:10px 0;min-height:190px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:12px;transition:background .25s}
@@ -2100,6 +2143,33 @@ body.fx-blink .bubble{animation:1s step-end infinite fx-blink-kf}
   border-top-color:var(--accent,#3b82f6);border-radius:50%;
   animation:btnspin .7s linear infinite}
 .pf-loading-t{font-size:13px;color:var(--text-muted);line-height:1.6;text-align:center}
+
+/* ═══ v1.40 個人主頁骨架屏（2026-12-07）═══════════════════════════════════
+   用戶原話：「它本身就是 HTML，只是未有加載數據出來，你可以放個框架在那裡，
+   然後數據是正在加載不可以嗎？怎麼要整個那麼大的載入圖標。」
+   做法：頂欄、頭像圈、名字條、分區卡片先畫出來，數據回來再整頁換掉。
+   所以這一頁從頭到尾都是一個「長得像主頁」的東西，不會出現大圖轉圈。 */
+.sk{position:relative;overflow:hidden;background:var(--bg-input);border-radius:8px}
+.sk::after{content:'';position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+  animation:skShine 1.25s linear infinite}
+@keyframes skShine{100%{transform:translateX(100%)}}
+.sk-hero{display:flex;gap:14px;align-items:center;padding:14px 2px 20px}
+.sk-av{width:64px;height:64px;border-radius:50%;flex:0 0 auto}
+.sk-l{height:11px;border-radius:6px;margin-bottom:9px}
+.sk-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2);
+  padding:5px 0;margin-bottom:12px}
+.sk-row{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.sk-ic{width:26px;height:26px;border-radius:8px;flex:0 0 auto}
+.sk-cap{height:10px;border-radius:5px;opacity:.6;margin:2px 14px 9px}
+
+/* ═══ v1.40 訊息逐條入場 ═══════════════════════════════════════════════════
+   用戶原話：「信息不是可以一條一條跳、從最下面向上加載嗎？不需要一次過全部
+   加載晒，至少先有得用。」
+   做法：首屏那一次 render 之後，給最新的一批訊息逐條加 animation-delay，
+   由下往上冒出來；之後新訊息進來不會再播，免得整屏亂跳。 */
+@keyframes msgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.msg.in-enter{animation:msgIn .28s var(--ease-out) both}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    v1.40 · Material Design 3 全站樣式層（2026-12-07）
@@ -4311,6 +4381,7 @@ document.addEventListener('click',async(e)=>{
     if(action==='openFontPage')return openFontPage();
     if(action==='openCustomizePage')return openCustomizePage();
     if(action==='openFarmPage')return openFarmPage();
+    if(action==='farmHarvestAll')return farmHarvestAll();
     if(action==='farmBuy')return farmBuy(arg);
     if(action==='farmTap')return farmTap(arg);
     if(action==='openFishingPage')return openFishingPage();
@@ -6215,6 +6286,20 @@ function maybeAutoLoadEarlier(){
   lastAutoHist=now;
   loadEarlier();
 }
+/* v1.40 首屏逐條入場：只做一次。最新的一批由下往上依序冒出，
+   上面的更早訊息不加延遲（避免要等太久才看得到）。
+   chatBox 上的 dataset 當旗標，重畫 innerHTML 不會清掉它。 */
+function msgEnterAnim(box){
+  if(!box||box.dataset.animDone)return;
+  box.dataset.animDone='1';
+  const els=box.querySelectorAll('.msg');
+  const n=Math.min(els.length,24);
+  for(let i=0;i<n;i++){
+    const el=els[els.length-n+i];
+    el.style.animationDelay=(i*24)+'ms';
+    el.classList.add('in-enter');
+  }
+}
 function render(){
   renderPoints();
   const suppress=suppressScrollToBottom;suppressScrollToBottom=false;
@@ -6366,6 +6451,7 @@ function render(){
       render();
     };
   });
+  msgEnterAnim(chatBox);
 }
 function isChatAtBottom(){ return chatBox.scrollHeight-chatBox.scrollTop-chatBox.clientHeight<80; }
 function updateScrollToBottomBtn(){
@@ -7268,9 +7354,39 @@ function loadingPage(title, hint, key){
     + '<button class="fp-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button>'
     + '<div class="fp-title">' + escapeHtml(title) + '</div></div>'
     + '<div class="fp-body"><div class="pf-loading">'
-    + '<img class="pf-loadimg" src="stk/107.webp" alt="">'
+    + '<div class="pf-spin"></div>'
     + '<div class="pf-loading-t">' + escapeHtml(hint) + '</div>'
     + '</div></div></div>');
+}
+/* v1.40 個人主頁骨架屏：先畫形狀，數據到齊再換真頁。
+   跟 loadingPage 一樣走 beginPage + setPageHTML，返回鍵與導航序號行為完全一致。 */
+function profileSkeletonPage(title, key){
+  const row=function(i){
+    const w1=48+(i*17)%34, w2=22+(i*9)%22;
+    return '<div class="sk-row"><div class="sk sk-ic"></div>'
+      +'<div style="flex:1;min-width:0">'
+      +'<div class="sk sk-l" style="width:'+w1+'%"></div>'
+      +'<div class="sk sk-l" style="width:'+w2+'%;height:9px;margin:0"></div>'
+      +'</div></div>';
+  };
+  const card=function(n){
+    let s='<div class="sk sk-cap" style="width:'+(30+n*5)+'%"></div><div class="sk-card">';
+    for(let i=0;i<n;i++) s+=row(i);
+    return s+'</div>';
+  };
+  beginPage(key);
+  setPageHTML('<div class="fullPage"><div class="fp-header">'
+    +'<button class="fp-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button>'
+    +'<div class="fp-title">'+escapeHtml(title)+'</div></div>'
+    +'<div class="fp-body">'
+    +'<div class="sk-hero"><div class="sk sk-av"></div>'
+    +'<div style="flex:1;min-width:0">'
+    +'<div class="sk sk-l" style="width:42%;height:16px"></div>'
+    +'<div class="sk sk-l" style="width:64%"></div>'
+    +'<div class="sk sk-l" style="width:30%;height:9px;margin:0"></div>'
+    +'</div></div>'
+    +card(4)+card(3)+card(4)+card(2)
+    +'</div></div>');
 }
 function netFailPage(title, act, arg, key){
   openPage({
@@ -7287,6 +7403,7 @@ function netFailPage(title, act, arg, key){
 
 /* 弱網測試用唯讀鉤子（跟 __okra、__fxEgg 一樣，只讀不改狀態） */
 window.__netTest={pGet:pGet,openProfilePage:openProfilePage,openGroupChat:openGroupChat,netFailPage:netFailPage,loadingPage:loadingPage,
+  profileSkeletonPage:profileSkeletonPage,
   state:()=>({bar:(document.getElementById('netBar')||{}).textContent||'',groupMsgsReady:groupMsgsReady})};
 /* 私人對話（DM）的自測鉤子：跟 __netTest 一樣只在 console 用，
    _st 只改記憶體裡的假資料（myGroups／me／allUsers），不會寫資料庫。 */
@@ -8962,6 +9079,39 @@ function fmtLeft(ms){
   if(m<60) return m+' 分鐘';
   return Math.floor(m/60)+' 小時 '+(m%60)+' 分';
 }
+/* v1.40 牧場場景：動物位置用 id 算，每次開頁都停在同一個位置，不會亂跳。
+   肚餓的放在食槽兩側低處，看起來就是走去吃了。 */
+function farmHash(s){
+  let h=0; const t=String(s||'');
+  for(let i=0;i<t.length;i++){ h=(h*31+t.charCodeAt(i))|0; }
+  return Math.abs(h);
+}
+function farmSceneHTML(list){
+  if(!list.length) return '';
+  const items=list.map(function(a){
+    const st=farmState(a);
+    const h=farmHash(a._id);
+    let left, bottom, cls='', dur;
+    if(st.hungry){
+      /* 食槽在中下：放在左右兩邊，稍微高一點，加上吃東西的動作 */
+      left=38+((h%20));                 /* 38–58% */
+      bottom=26+((h>>4)%10);            /* 26–36% */
+      cls=' eating';
+      dur='1.5s';
+    }else{
+      left=7+(h%78);                    /* 7–85% */
+      bottom=8+((h>>3)%32);             /* 8–40% */
+      dur=(5+(h>>5)%5)+'s';
+    }
+    return '<div class="farm-animal'+cls+'" data-action="farmTap" data-arg="'+escAttr(a._id)+'"'
+      +' style="left:'+left+'%;bottom:'+bottom+'%;animation-duration:'+dur+'"'
+      +' title="'+escapeHtml(st.def.n)+'">'+st.def.ico+'</div>';
+  }).join('');
+  return '<div class="farm-scene"><div class="farm-lbl">牧場</div>'
+    +'<div class="farm-trough"></div>'+items+'</div>';
+}
+/* 農場自測鉤子：只讀，不寫資料庫 */
+try{ window.__farmTest={scene:farmSceneHTML,state:farmState,hash:farmHash,harvestAll:farmHarvestAll}; }catch(e){}
 async function openFarmPage(){
   if(!me) return;
   const v=await loadFarm(true);
@@ -8982,11 +9132,17 @@ async function openFarmPage(){
       + '<div class="fc-i">'+d.ico+'</div><div class="fc-n">'+escapeHtml(d.n)+'</div>'
       + '<div class="fc-s">'+d.price+' 分</div></div>';
   }).join('');
+  const readyCount=list.filter(function(a){ return farmState(a).ready; }).length;
   openPage({title:'我的農場', key:'farm', bodyHTML:
-    '<div class="card" style="padding:13px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">'
+    farmSceneHTML(list)
+    + '<div class="card" style="padding:13px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">'
     + '<div style="font-size:12.5px;color:var(--text-sub)">積分</div>'
     + '<div style="font-size:19px;font-weight:800;color:var(--text-main)">'+Number(me.points||0)+'</div></div>'
-    + '<div class="section-title">我的動物（'+list.length+'）</div>'
+    + '<div class="section-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px">'
+    + '<span>我的動物（'+list.length+'）</span>'
+    + (readyCount ? '<button class="farm-all-btn" data-action="farmHarvestAll">一鍵全收 '+readyCount+' 隻</button>' : '')
+    + '</div>'
+    + '<div class="farm-prog" id="farmProg"><div class="farm-prog-bar"><div id="farmProgFill"></div></div><div class="farm-prog-t" id="farmProgT"></div></div>'
     + (list.length ? '<div class="farm-grid">'+mine+'</div>' : '<div class="empty">還沒有動物，去下面買一隻<div style="font-size:30px;margin-top:10px">🐣</div></div>')
     + '<div class="section-title">買動物</div><div class="farm-grid">'+shop+'</div>'
     + '<div class="card" style="padding:12px 15px;margin-top:12px;font-size:11.5px;color:var(--text-muted);line-height:1.7">'
@@ -9024,6 +9180,40 @@ async function farmTap(id){
       openFarmPage();
     }catch(e){ showNotif('餵食失敗'); }
   }
+}
+
+/* v1.40 一鍵全收：每隻隔 1 秒（這是「代價」，不是動畫長度），進度條同步走。
+   收的過程不重繪頁面，最後一次過刷新，免得每收一隻就閃一下。 */
+let farmHarvestBusy=false;
+async function farmHarvestAll(){
+  if(!me||farmHarvestBusy)return;
+  const v=await loadFarm(true);
+  const ready=Object.keys(v.animals||{}).map(function(id){ return Object.assign({_id:id}, v.animals[id]); })
+    .filter(function(a){ return farmState(a).ready; });
+  if(!ready.length){ showNotif('現在沒有可以收成的動物'); return; }
+  farmHarvestBusy=true;
+  const btn=document.querySelector('[data-action="farmHarvestAll"]');
+  if(btn){ btn.disabled=true; btn.textContent='收成中…'; }
+  const box=document.getElementById('farmProg');
+  const fill=document.getElementById('farmProgFill');
+  const tt=document.getElementById('farmProgT');
+  if(box)box.classList.add('show');
+  let total=0, got=0;
+  for(let i=0;i<ready.length;i++){
+    const a=ready[i], st=farmState(a);
+    const amount=Math.round(st.def.yield*(st.hungry?0.5:1));
+    try{
+      await update(ref(db,'farm/'+me.username+'/animals/'+a._id),{born:Date.now(),lastFed:Date.now()});
+      await changePoints(me.username, amount, '農場收成');
+      total+=amount; got++;
+    }catch(e){}
+    if(fill)fill.style.width=Math.round((i+1)/ready.length*100)+'%';
+    if(tt)tt.textContent='已收 '+(i+1)+' / '+ready.length+' 隻　+'+total+' 分';
+    if(i<ready.length-1)await new Promise(function(r){ setTimeout(r,1000); });
+  }
+  farmHarvestBusy=false;
+  showNCard({title:'一鍵收成', html:'<div style="text-align:center;font-size:15px;line-height:1.9;padding:8px 0">收了 <b>'+got+'</b> 隻<br>共 <b>+'+total+' 分</b></div>', btn:'收下'});
+  openFarmPage();
 }
 
 /* ═══════════════ 釣魚 ═══════════════ */
@@ -10461,8 +10651,9 @@ async function openProfilePage(username,isSelf,fromAdmin){
      「我明明退了出去，介面自己又刷新回來」。所以先領一個導航序號，
      回來驗票，彈過頁就直接放棄。 */
   const seq=navStart();
-  /* v1.39.6：一進去就顯示「載入中」，唔好等網絡慢嗰陣畫面完全冇反應 */
-  loadingPage(isSelf?'我的主頁':'個人主頁','正在載入…<br>網絡慢的話會久一點','profile:'+username);
+  /* v1.40：一進去先畫骨架（頂欄＋頭像圈＋分區卡片），數據回來才整頁換掉。
+     以前是 loadingPage 一張大圖轉圈，用戶原話「怎麼要整個那麼大的載入圖標」。 */
+  profileSkeletonPage(isSelf?'我的主頁':'個人主頁','profile:'+username);
   let snap;
   try{
     snap=await pGet('users/'+username,10000);
@@ -11818,11 +12009,14 @@ async function submitCreateGroup(){
 /* 群聊訊息是否已經成功同步過一次 —— 用來分開「仲喺度載入」同「真係冇訊息」。
    以前兩者都顯示「還沒有訊息，說點什麼吧！」，弱網時會誤導。 */
 let groupMsgsReady=false;
+/* v1.40：群聊／私人對話的首屏逐條入場只做一次，換群要重新計 */
+let gcAnimDone=false;
 
 async function openGroupChat(groupKey){
   if(!me)return;
   const seq=navStart();
   groupMsgsReady=false;
+  gcAnimDone=false;
   loadingPage(isDmKey(groupKey)?'私人對話':'群聊','正在載入…<br>網絡慢的話會久一點','groupChat:'+groupKey);
   let snap;
   try{
@@ -11952,6 +12146,8 @@ function renderGroupChat(groupKey,g){
       else{ const pb=document.getElementById('pcBody'); if(pb)pb.insertAdjacentHTML('beforebegin',newBar); }
     }
   }
+  /* v1.40：群聊／私人對話首屏逐條入場（由下往上冒） */
+  if(!gcAnimDone){ gcAnimDone=true; msgEnterAnim(document.getElementById('pcBody')); }
   /* 投票選項的點擊（群聊以前沒有投票，這一段是新的） */
   const pbody=document.getElementById('pcBody');
   if(pbody){
