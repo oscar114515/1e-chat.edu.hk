@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-B8gN85y1wZZ2maHGeO7ZdRVWHCEt8DRIXy7QhU9t8zI=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-p5HA8mmFgSnSru8Wq9/J77FrI6oEX0FKUG5SumrV1DU=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
 <!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
 <link rel="stylesheet" href="fa/fa.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -3031,23 +3031,6 @@ body.ui-neo.theme-light .farm-sheet-in{background:#fff !important}
 body.ui-neo .farm-hud .fh-btn{background:rgba(255,255,255,.1);border:1px solid var(--border);border-radius:14px}
 
 
-/* ═══ v1.40.1 登入頁：還原 123 種登入方式（短條按鈕）、瘦身、Android 校徽避讓 ═══ */
-#providersToggle{display:block;width:100%;margin-top:12px;padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--text-sub);font-family:inherit;font-size:12px;cursor:pointer;transition:border-color .14s,color .14s}
-#providersToggle:hover{border-color:var(--border-strong);color:var(--text-main)}
-#providersToggle span{display:inline-block;transition:transform .18s}
-#providersToggle[aria-expanded="true"] span{transform:rotate(180deg)}
-#allProviders{margin-top:10px;text-align:left}
-.prov-g{font-size:11px;color:var(--text-muted);letter-spacing:.4px;margin:13px 0 6px;
-  padding-bottom:4px;border-bottom:1px solid var(--border)}
-.prov-item{display:inline-flex;align-items:center;gap:6px;min-height:30px;
-  padding:5px 9px;margin:0 5px 5px 0;border:1px solid var(--border);border-radius:9px;
-  background:var(--bg-input);color:var(--text-sub);font-family:inherit;font-size:11.5px;
-  cursor:pointer;line-height:1.2;transition:transform .14s,border-color .14s,color .14s}
-.prov-item:active{transform:scale(.95)}
-.prov-item:hover{border-color:var(--border-strong);color:var(--text-main)}
-.prov-item i{font-size:14px;width:16px;text-align:center;color:var(--text-main)}
-.prov-item.real{border-color:rgba(59,130,246,.45);color:var(--text-main)}
-.prov-item.real i{color:inherit}
 /* 瘦身：原本 56px 輸入框和 48px 登入鍵在手機上太肥 */
 #loginCard{padding:24px 20px;max-width:360px}
 #loginBtn{padding:10px}
@@ -3149,8 +3132,6 @@ body.ui-m3 .prov-btn{height:42px;margin-top:8px}
       <div class="prov-sep"><span>或使用</span></div>
       <button class="prov-btn" data-action="loginGoogle" id="googleLoginBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google 登入</button>
       <button class="prov-btn hidden" data-action="loginApple" id="appleLoginBtn">Apple 登入</button>
-      <button type="button" id="providersToggle" aria-expanded="false">其他登入方式 <span>▾</span></button>
-      <div id="allProviders" class="hidden"></div>
       <div class="prov-note" id="provNote"></div>
     </div>
     <button id="feedbackToggle">問題反饋</button>
@@ -4245,43 +4226,12 @@ function bindLoginKeydown(){
      沒有第 2 樣，就算 Google 登入成功，也不知道他是哪個班級帳號。
    兩樣都未配置之前保持 false：區塊隱藏，不會誤導同學，也不會「按了沒反應」。
    配置好之後改成 true，並在這裡接上 signInWithPopup。 */
-/* v1.40.1：從 yjtai.cc.cd（時光機 2026-02-03）還原嘅 87 種登入方式。
-   只有 Google 是真的；其他按下去會顯示「騙你的，梁喆根本沒有這樣的實力」。
-   圖標沿用原站 Font Awesome 品牌圖標，按鈕尺寸按我們自己的 UI 做短條。 */
-const ALL_PROVIDERS=[{"g":"主流社交平台","n":"Google","i":"fab fa-google"},{"g":"主流社交平台","n":"Facebook","i":"fab fa-facebook"},{"g":"主流社交平台","n":"Apple","i":"fab fa-apple"},{"g":"主流社交平台","n":"X (Twitter)","i":"fab fa-x-twitter"},{"g":"主流社交平台","n":"Instagram","i":"fab fa-instagram"},{"g":"主流社交平台","n":"TikTok","i":"fab fa-tiktok"},{"g":"主流社交平台","n":"WhatsApp","i":"fab fa-whatsapp"},{"g":"主流社交平台","n":"Telegram","i":"fab fa-telegram"},{"g":"主流社交平台","n":"微信","i":"fab fa-weixin"},{"g":"主流社交平台","n":"微博","i":"fab fa-weibo"},{"g":"主流社交平台","n":"QQ","i":"fab fa-qq"},{"g":"主流社交平台","n":"LINE","i":"fab fa-line"},{"g":"主流社交平台","n":"KakaoTalk","i":"fas fa-comment"},{"g":"主流社交平台","n":"Snapchat","i":"fab fa-snapchat"},{"g":"视频平台","n":"YouTube","i":"fab fa-youtube"},{"g":"视频平台","n":"Bilibili","i":"fab fa-bilibili"},{"g":"视频平台","n":"Twitch","i":"fab fa-twitch"},{"g":"视频平台","n":"Vimeo","i":"fab fa-vimeo"},{"g":"视频平台","n":"抖音","i":"fas fa-video"},{"g":"视频平台","n":"快手","i":"fas fa-fire"},{"g":"流媒体平台","n":"Netflix","i":"fas fa-film"},{"g":"流媒体平台","n":"Spotify","i":"fab fa-spotify"},{"g":"流媒体平台","n":"Disney+","i":"fas fa-play"},{"g":"流媒体平台","n":"Prime Video","i":"fas fa-tv"},{"g":"流媒体平台","n":"HBO Max","i":"fas fa-play-circle"},{"g":"流媒体平台","n":"Hulu","i":"fas fa-tv"},{"g":"流媒体平台","n":"Crunchyroll","i":"fas fa-dragon"},{"g":"流媒体平台","n":"SoundCloud","i":"fab fa-soundcloud"},{"g":"流媒体平台","n":"Apple Music","i":"fab fa-apple"},{"g":"流媒体平台","n":"Tidal","i":"fas fa-water"},{"g":"开发者平台","n":"GitHub","i":"fab fa-github"},{"g":"开发者平台","n":"GitLab","i":"fab fa-gitlab"},{"g":"开发者平台","n":"Bitbucket","i":"fab fa-bitbucket"},{"g":"开发者平台","n":"Stack Overflow","i":"fab fa-stack-overflow"},{"g":"开发者平台","n":"Vercel","i":"fas fa-code"},{"g":"开发者平台","n":"AWS","i":"fas fa-cloud"},{"g":"开发者平台","n":"Google Cloud","i":"fab fa-google"},{"g":"开发者平台","n":"Azure","i":"fab fa-microsoft"},{"g":"企业办公","n":"Microsoft","i":"fab fa-microsoft"},{"g":"企业办公","n":"LinkedIn","i":"fab fa-linkedin"},{"g":"企业办公","n":"Slack","i":"fab fa-slack"},{"g":"企业办公","n":"Zoom","i":"fas fa-video"},{"g":"企业办公","n":"Skype","i":"fab fa-skype"},{"g":"企业办公","n":"Discord","i":"fab fa-discord"},{"g":"企业办公","n":"Trello","i":"fab fa-trello"},{"g":"企业办公","n":"Notion","i":"fas fa-book"},{"g":"企业办公","n":"Jira","i":"fab fa-jira"},{"g":"企业办公","n":"Confluence","i":"fab fa-confluence"},{"g":"企业办公","n":"Dropbox","i":"fab fa-dropbox"},{"g":"设计工具","n":"Figma","i":"fab fa-figma"},{"g":"设计工具","n":"Dribbble","i":"fab fa-dribbble"},{"g":"设计工具","n":"Behance","i":"fab fa-behance"},{"g":"设计工具","n":"Adobe","i":"fab fa-adobe"},{"g":"设计工具","n":"Sketch","i":"fab fa-sketch"},{"g":"设计工具","n":"Canva","i":"fas fa-wand-magic-sparkles"},{"g":"電商 / 支付","n":"PayPal","i":"fab fa-paypal"},{"g":"電商 / 支付","n":"Amazon","i":"fab fa-amazon"},{"g":"電商 / 支付","n":"eBay","i":"fab fa-ebay"},{"g":"電商 / 支付","n":"Shopify","i":"fab fa-shopify"},{"g":"電商 / 支付","n":"支付宝","i":"fab fa-alipay"},{"g":"電商 / 支付","n":"Stripe","i":"fab fa-stripe"},{"g":"電商 / 支付","n":"Cash App","i":"fas fa-dollar-sign"},{"g":"電商 / 支付","n":"Venmo","i":"fas fa-wallet"},{"g":"游戏平台","n":"Steam","i":"fab fa-steam"},{"g":"游戏平台","n":"Epic Games","i":"fas fa-gamepad"},{"g":"游戏平台","n":"PlayStation","i":"fab fa-playstation"},{"g":"游戏平台","n":"Xbox","i":"fab fa-xbox"},{"g":"游戏平台","n":"Nintendo","i":"fas fa-gamepad"},{"g":"游戏平台","n":"Blizzard","i":"fas fa-ghost"},{"g":"游戏平台","n":"EA","i":"fas fa-dice"},{"g":"游戏平台","n":"育碧","i":"fas fa-gamepad"},{"g":"游戏平台","n":"GOG","i":"fas fa-headset"},{"g":"游戏平台","n":"Roblox","i":"fas fa-cube"},{"g":"游戏平台","n":"Minecraft","i":"fas fa-cubes"},{"g":"生活服务","n":"Uber","i":"fab fa-uber"},{"g":"生活服务","n":"Uber Eats","i":"fas fa-pizza-slice"},{"g":"生活服务","n":"Airbnb","i":"fab fa-airbnb"},{"g":"生活服务","n":"Booking.com","i":"fas fa-bed"},{"g":"生活服务","n":"TripAdvisor","i":"fas fa-leaf"},{"g":"生活服务","n":"DoorDash","i":"fas fa-motorcycle"},{"g":"生活服务","n":"Grubhub","i":"fas fa-hamburger"},{"g":"生活服务","n":"美团","i":"fas fa-utensils"},{"g":"生活服务","n":"饿了么","i":"fas fa-bowl-food"},{"g":"生活服务","n":"滴滴","i":"fas fa-car"},{"g":"社区平台","n":"Reddit","i":"fab fa-reddit"},{"g":"社区平台","n":"Pinterest","i":"fab fa-pinterest"},{"g":"社区平台","n":"Tumblr","i":"fab fa-tumblr"},{"g":"社区平台","n":"Medium","i":"fab fa-medium"},{"g":"社区平台","n":"WordPress","i":"fab fa-wordpress"},{"g":"社区平台","n":"知乎","i":"fas fa-rss"},{"g":"社区平台","n":"小红书","i":"fas fa-book-open"},{"g":"社区平台","n":"LOFTER","i":"fas fa-feather"},{"g":"加密货币","n":"Bitcoin 钱包","i":"fab fa-bitcoin"},{"g":"加密货币","n":"MetaMask","i":"fab fa-ethereum"},{"g":"加密货币","n":"Coinbase","i":"fas fa-coins"},{"g":"加密货币","n":"Binance","i":"fas fa-chart-line"},{"g":"特别登录方式","n":"OnlyFans","i":"fas fa-baby"},{"g":"特别登录方式","n":"Pornhub","i":"fas fa-fire"},{"g":"特别登录方式","n":"Tinder","i":"fas fa-fire"},{"g":"特别登录方式","n":"Grindr","i":"fas fa-crown"},{"g":"特别登录方式","n":"肯德基会员","i":"fas fa-pepper-hot"},{"g":"特别登录方式","n":"麦当劳会员","i":"fas fa-hamburger"},{"g":"特别登录方式","n":"星巴克会员","i":"fas fa-mug-hot"},{"g":"特别登录方式","n":"喜茶会员","i":"fas fa-ice-cream"},{"g":"特别登录方式","n":"海底捞会员","i":"fas fa-bowl-rice"},{"g":"特别登录方式","n":"三星账号","i":"fas fa-tv"},{"g":"特别登录方式","n":"淘宝","i":"fas fa-shopping-bag"},{"g":"特别登录方式","n":"京东","i":"fas fa-shopping-cart"},{"g":"特别登录方式","n":"拼多多","i":"fas fa-store"},{"g":"特别登录方式","n":"携程","i":"fas fa-plane"},{"g":"特别登录方式","n":"社保账号","i":"fas fa-id-card"},{"g":"特别登录方式","n":"12306","i":"fas fa-train"},{"g":"特别登录方式","n":"Excel 文件","i":"fas fa-file-excel"},{"g":"特别登录方式","n":"Google Sheets","i":"fas fa-table"},{"g":"特别登录方式","n":"猫脸识别","i":"fas fa-cat"},{"g":"特别登录方式","n":"脑电波","i":"fas fa-brain"},{"g":"特别登录方式","n":"DNA 验证","i":"fas fa-dna"},{"g":"特别登录方式","n":"脚纹识别","i":"fas fa-fingerprint"},{"g":"特别登录方式","n":"看太阳眨眼次数","i":"fas fa-sun"},{"g":"特别登录方式","n":"蚂蚁森林能量","i":"fas fa-tree"},{"g":"特别登录方式","n":"你前任的账号","i":"fas fa-user-secret"},{"g":"特别登录方式","n":"鬼魂验证","i":"fas fa-ghost"},{"g":"特别登录方式","n":"sudo login --force","i":"fas fa-terminal"}];
-function renderAllProviders(){
-  const box=document.getElementById('allProviders'); if(!box||!ALL_PROVIDERS.length)return;
-  let html='',last='';
-  ALL_PROVIDERS.forEach(function(p){
-    if(p.g!==last){ last=p.g; html+='<div class="prov-g">'+escapeHtml(p.g)+'</div>'; }
-    const real=(p.n==='Google');
-    html+='<button class="prov-item'+(real?' real':'')+'" data-action="'+(real?'loginGoogle':'fakeProvider')+'"'+(real?' id="googleAltBtn"':'')+'>'
-      +'<i class="'+p.i+'"></i><span>'+escapeHtml(p.n)+'</span></button>';
-  });
-  box.innerHTML=html;
-}
-function fakeProvider(){
-  showNCard({title:'登入失敗',html:'<div style="text-align:center;padding:14px 6px;line-height:1.9">'
-    +'<div style="font-size:26px;font-weight:900;color:var(--danger);line-height:1">!</div>'
-    +'<div style="font-size:16px;font-weight:800;margin-top:6px">騙你的</div>'
-    +'<div style="font-size:13px;color:var(--text-sub)">梁喆根本沒有這樣的實力</div></div>',btn:'知道了'});
-}
-
 const PROVIDER_LOGIN_ON=true;   // v1.40：Google provider 已啟用、授權網域已加
 const PROVIDER_MAX=5;           // 所有 provider 合計上限（用戶 2026-12-07 確認）
 function renderProviderLogin(){
   const box=document.getElementById('providerLogin'); if(!box)return;
   if(PROVIDER_LOGIN_ON) box.classList.remove('hidden');
   else box.classList.add('hidden');
-  try{ renderAllProviders(); }catch(e){}
-  const tog=document.getElementById('providersToggle'),all=document.getElementById('allProviders');
-  if(tog&&all&&!tog.dataset.bound){
-    tog.dataset.bound='1';
-    tog.addEventListener('click',function(){
-      const open=all.classList.toggle('hidden')===false;
-      tog.setAttribute('aria-expanded',open?'true':'false');
-    });
-  }
 }
 /* 用班級帳號資料完成登入（同 handleLogin 後半段一致） */
 async function finishLoginWithUser(data){
