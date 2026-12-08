@@ -2,7 +2,9 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-CVNzeJh9MUCgq5v40xV+A8n8mFgZEDG5vtovVEsn1uo=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-NMWBW4sTKu42UxKBi8Oj//5y+YQSDGwELy0WM6kSPyE=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
+<link rel="stylesheet" href="fa/fa.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>1E 班網站</title>
 <meta name="description" content="1E 班網站：144 位同學的班級空間。小遊戲、排行榜、班級動態、農場。">
@@ -1474,6 +1476,10 @@ input[type=file]{display:none}
 #privateChatScreen .pc-title{font-size:16px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #privateChatScreen .pc-info{font-size:11.5px;color:var(--text-sub)}
 #privateChatScreen .pc-body{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+/* v1.40.1：訊息由下往上長。訊息少的時候貼住底部（同公共聊天室一樣），
+   多的時候照正常捲動。以前沒有這條，幾條訊息就浮在畫面中間像一張小卡。 */
+#privateChatScreen .pc-body::before{content:'';display:block;margin-top:auto}
+#privateChatScreen .pc-body>.msg{flex:0 0 auto}
 #privateChatScreen .pc-input-bar{padding:10px 12px;background:var(--bg-card);border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;flex-shrink:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 #privateChatScreen .pc-input-bar input{flex:1;padding:11px 14px;border-radius:var(--r-3);border:1px solid var(--border-strong);background:var(--bg-input);color:var(--text-main);font-size:14px;outline:none;font-family:inherit;min-width:0}
 #privateChatScreen .pc-input-bar button{width:42px;height:42px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
@@ -1487,6 +1493,15 @@ input[type=file]{display:none}
 .group-item .gi-del{width:30px;height:30px;border-radius:50%;border:none;background:rgba(148,163,184,.18);color:var(--text-main);opacity:.72;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-family:inherit;padding:0}
 .group-item .gi-del:hover{background:rgba(239,68,68,.16);color:#ef4444;opacity:1}
 #privateChatScreen .pc-title.dm-title{cursor:pointer}
+/* v1.40.1 個人主頁「發私人訊息」：圓形圖示按鈕（用戶指定要有訊息標誌、圓形） */
+.dm-cta-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 4px 16px}
+.dm-cta{width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  box-shadow:0 6px 18px rgba(59,130,246,.35);font-family:inherit;transition:transform .16s}
+.dm-cta:active{transform:scale(.93)}
+.dm-cta-t{font-size:13.5px;font-weight:700;color:var(--text-main)}
+.dm-cta-s{font-size:12px;color:var(--text-sub);text-align:center;line-height:1.7;max-width:270px}
 .group-item .gi-info{flex:1;min-width:0}
 .group-item .gi-name{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .group-item .gi-sub{font-size:12px;color:var(--text-sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2858,6 +2873,193 @@ body.ui-m3 #feedbackBox{background:var(--md-surface-2) !important;border:1px sol
 body.ui-m3 .prov-sep{color:var(--md-on-surface-var)}
 body.ui-m3 .prov-sep::before,body.ui-m3 .prov-sep::after{background:var(--md-outline-var)}
 
+/* v1.40.1 外觀頁 */
+.ap-list{display:flex;flex-direction:column;gap:9px}
+.ap-opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;cursor:pointer;
+  background:var(--bg-card);border:1px solid var(--border);border-radius:16px;color:var(--text-main);
+  font-family:inherit;text-align:left;transition:border-color .16s,transform .16s}
+.ap-opt:active{transform:scale(.985)}
+.ap-opt.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.ap-dot{width:32px;height:32px;border-radius:10px;flex-shrink:0;border:1px solid var(--border)}
+.ap-old{background:linear-gradient(135deg,#1e293b,#334155)}
+.ap-new{background:linear-gradient(135deg,#3b82f6,#8b5cf6)}
+.ap-neo{background:linear-gradient(135deg,#7c3aed,#06b6d4)}
+.ap-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.ap-txt b{font-size:14px;font-weight:700}
+.ap-txt small{font-size:11.5px;color:var(--text-sub)}
+.ap-chk{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:#fff;background:var(--primary);flex-shrink:0}
+.ap-opt:not(.on) .ap-chk{background:transparent;border:1px solid var(--border-strong);color:transparent}
+.ap-themes{display:flex;gap:9px}
+.ap-theme{flex:1;padding:12px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:600;
+  background:var(--bg-card);border:1px solid var(--border);border-radius:14px;color:var(--text-main)}
+.ap-theme.on{border-color:var(--primary);color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v1.40.1 · 第三種介面風格「玻璃霓虹」（body.ui-neo）
+   用戶要求：除了經典（v1.39）與 Google 風（ui-m3）之外，再新增一種，
+   而且要重寫，不是換顏色。做法：先整組換掉主題變數（等於全站換皮），
+   再把主要表面改成半透明玻璃＋光暈、按鈕改紫青漸層、圓角加大。
+   拿掉 body.ui-neo 就完全回到原樣，不影響另外兩種。
+   ═══════════════════════════════════════════════════════════════════════ */
+body.ui-neo{
+  --bg-app:#080b14;
+  --bg-header:linear-gradient(90deg,rgba(20,24,42,.7),rgba(8,11,20,.5));
+  --bg-card:rgba(30,35,58,.55);
+  --bg-input:rgba(14,19,34,.6);
+  --text-main:#e9edf7;--text-sub:#a3aec7;--text-muted:#6f7b95;
+  --border:rgba(140,160,220,.16);--border-strong:rgba(140,160,220,.32);
+  --primary:#8b5cf6;--primary-2:#06b6d4;
+  background:
+    radial-gradient(1100px 560px at 6% -12%,rgba(124,58,237,.38),transparent 62%),
+    radial-gradient(900px 480px at 102% -4%,rgba(6,182,212,.3),transparent 58%),
+    radial-gradient(760px 420px at 50% 112%,rgba(244,114,182,.18),transparent 62%),
+    #080b14 !important;
+  background-attachment:fixed !important;
+  color:var(--text-main);
+}
+body.ui-neo.theme-light{
+  --bg-app:#eef1fa;
+  --bg-header:linear-gradient(90deg,rgba(255,255,255,.82),rgba(243,245,252,.66));
+  --bg-card:rgba(255,255,255,.72);
+  --bg-input:rgba(255,255,255,.8);
+  --text-main:#171b26;--text-sub:#5b6479;--text-muted:#8b93a7;
+  --border:rgba(24,32,56,.1);--border-strong:rgba(24,32,56,.2);
+  --primary:#7c3aed;--primary-2:#0891b2;
+  background:
+    radial-gradient(1100px 560px at 6% -12%,rgba(124,58,237,.2),transparent 62%),
+    radial-gradient(900px 480px at 102% -4%,rgba(6,182,212,.16),transparent 58%),
+    #eef1fa !important;
+  background-attachment:fixed !important;
+}
+/* 頂欄／卡片：玻璃 */
+body.ui-neo header{
+  background:var(--bg-header);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  border-bottom:1px solid var(--border);
+}
+body.ui-neo .hbtn{
+  background:rgba(255,255,255,.07);border:1px solid var(--border);
+  border-radius:12px;transition:transform .16s,background .16s;
+}
+body.ui-neo .hbtn:active{transform:scale(.94)}
+body.ui-neo .card,body.ui-neo .realname-card,body.ui-neo .ban-block,
+body.ui-neo .profile-card,body.ui-neo .sn-card{
+  background:var(--bg-card);
+  -webkit-backdrop-filter:blur(16px) saturate(145%);backdrop-filter:blur(16px) saturate(145%);
+  border:1px solid var(--border);border-radius:18px;
+  box-shadow:0 10px 28px rgba(4,8,20,.35);
+}
+body.ui-neo.theme-light .card,body.ui-neo.theme-light .realname-card,
+body.ui-neo.theme-light .profile-card,body.ui-neo.theme-light .sn-card{box-shadow:0 10px 26px rgba(30,40,80,.1)}
+/* 訊息氣泡：加大圓角、輕微發光 */
+body.ui-neo .bubble{border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+body.ui-neo .msg.me .bubble{border-bottom-right-radius:6px}
+body.ui-neo .msg:not(.me) .bubble{border-bottom-left-radius:6px}
+/* 全頁子頁 */
+body.ui-neo .fullPage{background:transparent !important;backdrop-filter:none}
+body.ui-neo .fp-header{
+  background:var(--bg-header);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+body.ui-neo .fp-back{background:rgba(255,255,255,.08);border:1px solid var(--border)}
+body.ui-neo .fp-title{font-weight:700;letter-spacing:.2px}
+/* 按鈕：紫青漸層 */
+body.ui-neo .btn-primary,body.ui-neo .btn-ok{
+  background:linear-gradient(135deg,#8b5cf6,#06b6d4) !important;
+  border:none !important;color:#fff !important;border-radius:14px;
+  box-shadow:0 8px 22px rgba(124,58,237,.34);
+}
+body.ui-neo .btn-ghost,body.ui-neo .btn-warn{
+  background:rgba(255,255,255,.06) !important;border:1px solid var(--border) !important;
+  color:var(--text-main) !important;border-radius:14px;
+}
+body.ui-neo.theme-light .btn-ghost{background:rgba(255,255,255,.72) !important}
+body.ui-neo .btn-danger{background:linear-gradient(135deg,#f43f5e,#b91c1c) !important;border:none !important;border-radius:14px}
+/* 輸入框 */
+body.ui-neo input[type=text],body.ui-neo input[type=password],body.ui-neo textarea,body.ui-neo select{
+  background:var(--bg-input) !important;border:1px solid var(--border) !important;
+  border-radius:14px !important;color:var(--text-main) !important;
+}
+body.ui-neo input:focus,body.ui-neo textarea:focus,body.ui-neo select:focus{
+  border-color:rgba(139,92,246,.75) !important;
+  box-shadow:0 0 0 3px rgba(139,92,246,.22) !important;outline:none !important;
+}
+/* 群聊／私聊全螢幕 */
+body.ui-neo #privateChatScreen{background:transparent !important}
+body.ui-neo #privateChatScreen .pc-header{
+  background:var(--bg-header);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+body.ui-neo #privateChatScreen .pc-input-bar{
+  background:rgba(12,17,32,.72);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);
+}
+body.ui-neo.theme-light #privateChatScreen .pc-input-bar{background:rgba(255,255,255,.82)}
+body.ui-neo #privateChatScreen .pc-input-bar input{border-radius:16px !important}
+body.ui-neo #privateChatScreen .pc-input-bar>button[data-action="submitGroupMessage"],
+body.ui-neo #privateChatScreen .pc-input-bar>button[data-action="submitAIPrivateMessage"]{
+  background:linear-gradient(135deg,#8b5cf6,#06b6d4) !important;border-radius:50% !important;
+  box-shadow:0 6px 16px rgba(124,58,237,.4);
+}
+/* 選單／彈層 */
+body.ui-neo #moreMenu{
+  background:rgba(24,29,48,.92);border:1px solid var(--border);border-radius:16px;
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+}
+body.ui-neo.theme-light #moreMenu{background:rgba(255,255,255,.95)}
+body.ui-neo .sheet-in,body.ui-neo .sn-card{background:rgba(24,29,48,.96) !important}
+body.ui-neo.theme-light .sheet-in,body.ui-neo.theme-light .sn-card{background:#fff !important}
+/* 登入頁 */
+body.ui-neo #loginCard,body.ui-neo .login-card{
+  background:rgba(22,27,46,.7) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid rgba(139,92,246,.32) !important;border-radius:26px !important;
+  box-shadow:0 24px 60px rgba(4,8,20,.55),0 0 0 1px rgba(6,182,212,.1) inset !important;
+}
+body.ui-neo.theme-light #loginCard,body.ui-neo.theme-light .login-card{
+  background:rgba(255,255,255,.82) !important;border-color:rgba(124,58,237,.22) !important;
+  box-shadow:0 24px 60px rgba(40,50,90,.16) !important;
+}
+/* 農場商城 */
+body.ui-neo .farm-sheet-in{background:#151a2e !important;border:1px solid var(--border)}
+body.ui-neo.theme-light .farm-sheet-in{background:#fff !important}
+body.ui-neo .farm-hud .fh-btn{background:rgba(255,255,255,.1);border:1px solid var(--border);border-radius:14px}
+
+
+/* ═══ v1.40.1 登入頁：還原 123 種登入方式（短條按鈕）、瘦身、Android 校徽避讓 ═══ */
+#allProviders{margin-top:10px;text-align:left}
+.prov-g{font-size:11px;color:var(--text-muted);letter-spacing:.4px;margin:13px 0 6px;
+  padding-bottom:4px;border-bottom:1px solid var(--border)}
+.prov-item{display:inline-flex;align-items:center;gap:6px;min-height:30px;
+  padding:5px 9px;margin:0 5px 5px 0;border:1px solid var(--border);border-radius:9px;
+  background:var(--bg-input);color:var(--text-sub);font-family:inherit;font-size:11.5px;
+  cursor:pointer;line-height:1.2;transition:transform .14s,border-color .14s,color .14s}
+.prov-item:active{transform:scale(.95)}
+.prov-item:hover{border-color:var(--border-strong);color:var(--text-main)}
+.prov-item i{font-size:14px;width:16px;text-align:center;color:var(--text-main)}
+.prov-item.real{border-color:rgba(59,130,246,.45);color:var(--text-main)}
+.prov-item.real i{color:inherit}
+/* 瘦身：原本 56px 輸入框和 48px 登入鍵在手機上太肥 */
+#loginCard{padding:24px 20px;max-width:360px}
+#loginBtn{padding:10px}
+body.ui-m3 #loginScreen .lg-input{height:44px;font-size:14px}
+body.ui-m3 .lg-field{margin-bottom:12px}
+body.ui-m3 #loginCard .sub{margin-bottom:16px}
+body.ui-m3 #loginBtn{height:42px;margin-top:6px}
+body.ui-m3 #loginLogo{width:62px;height:62px;margin:0 auto 12px}
+body.ui-m3 .prov-btn{height:42px;margin-top:8px}
+/* 安卓窄畫面：黑白開關是 position:fixed，會壓到校徽。預留頂部空間 */
+@media(max-width:520px){
+  body.ui-m3 #loginCard{padding-top:56px}
+  body.ui-m3 #loginLogo{margin-top:0}
+  body.ui-m3 .top-controls{top:10px;right:10px}
+  #loginScreen{align-items:flex-start;padding-top:max(18px,env(safe-area-inset-top))}
+}
 </style>
 </head>
 <body>
@@ -2943,6 +3145,7 @@ body.ui-m3 .prov-sep::before,body.ui-m3 .prov-sep::after{background:var(--md-out
       <div class="prov-sep"><span>或使用</span></div>
       <button class="prov-btn" data-action="loginGoogle" id="googleLoginBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google 登入</button>
       <button class="prov-btn hidden" data-action="loginApple" id="appleLoginBtn">Apple 登入</button>
+      <div id="allProviders"></div>
       <div class="prov-note" id="provNote"></div>
     </div>
     <button id="feedbackToggle">問題反饋</button>
@@ -2988,8 +3191,9 @@ body.ui-m3 .prov-sep::before,body.ui-m3 .prov-sep::after{background:var(--md-out
   </header>
 
   <div id="moreMenu" class="hidden">
-    <button data-action="openSettings">設定</button>
+    <button data-action="openAppearance">外觀</button>
     <button data-action="openVersion">版本資訊</button>
+    <button data-action="logout">登出</button>
   </div>
 
   <div id="todayBar">
@@ -3371,18 +3575,19 @@ let feedbackMode='login';
 let uiMode=(function(){
   try{
     const q=new URLSearchParams(location.search).get('ui');
-    if(q==='old'||q==='new'){ localStorage.setItem('chat_ui',q); return q; }
+    if(q==='old'||q==='new'||q==='neo'){ localStorage.setItem('chat_ui',q); return q; }
   }catch(e){}
-  try{ return localStorage.getItem('chat_ui')==='old'?'old':'new'; }catch(e){ return 'new'; }
+  try{ const v=localStorage.getItem('chat_ui'); return (v==='old'||v==='neo')?v:'new'; }catch(e){ return 'new'; }
 })();
 function applyUiMode(){
   try{
     document.body.classList.toggle('ui-m3',uiMode==='new');
+    document.body.classList.toggle('ui-neo',uiMode==='neo');
     document.documentElement.setAttribute('data-ui',uiMode);
   }catch(e){}
 }
 function setUiMode(m){
-  uiMode=(m==='old')?'old':'new';
+  uiMode=(m==='old'||m==='neo')?m:'new';
   try{ localStorage.setItem('chat_ui',uiMode); }catch(e){}
   applyUiMode();
 }
@@ -4035,12 +4240,35 @@ function bindLoginKeydown(){
      沒有第 2 樣，就算 Google 登入成功，也不知道他是哪個班級帳號。
    兩樣都未配置之前保持 false：區塊隱藏，不會誤導同學，也不會「按了沒反應」。
    配置好之後改成 true，並在這裡接上 signInWithPopup。 */
+/* v1.40.1：從 yjtai.cc.cd（時光機 2026-02-03）還原嘅 87 種登入方式。
+   只有 Google 是真的；其他按下去會顯示「騙你的，梁喆根本沒有這樣的實力」。
+   圖標沿用原站 Font Awesome 品牌圖標，按鈕尺寸按我們自己的 UI 做短條。 */
+const ALL_PROVIDERS=[{"g":"主流社交平台","n":"Google","i":"fab fa-google"},{"g":"主流社交平台","n":"Facebook","i":"fab fa-facebook"},{"g":"主流社交平台","n":"Apple","i":"fab fa-apple"},{"g":"主流社交平台","n":"X (Twitter)","i":"fab fa-x-twitter"},{"g":"主流社交平台","n":"Instagram","i":"fab fa-instagram"},{"g":"主流社交平台","n":"TikTok","i":"fab fa-tiktok"},{"g":"主流社交平台","n":"WhatsApp","i":"fab fa-whatsapp"},{"g":"主流社交平台","n":"Telegram","i":"fab fa-telegram"},{"g":"主流社交平台","n":"微信","i":"fab fa-weixin"},{"g":"主流社交平台","n":"微博","i":"fab fa-weibo"},{"g":"主流社交平台","n":"QQ","i":"fab fa-qq"},{"g":"主流社交平台","n":"LINE","i":"fab fa-line"},{"g":"主流社交平台","n":"KakaoTalk","i":"fas fa-comment"},{"g":"主流社交平台","n":"Snapchat","i":"fab fa-snapchat"},{"g":"视频平台","n":"YouTube","i":"fab fa-youtube"},{"g":"视频平台","n":"Bilibili","i":"fab fa-bilibili"},{"g":"视频平台","n":"Twitch","i":"fab fa-twitch"},{"g":"视频平台","n":"Vimeo","i":"fab fa-vimeo"},{"g":"视频平台","n":"抖音","i":"fas fa-video"},{"g":"视频平台","n":"快手","i":"fas fa-fire"},{"g":"流媒体平台","n":"Netflix","i":"fas fa-film"},{"g":"流媒体平台","n":"Spotify","i":"fab fa-spotify"},{"g":"流媒体平台","n":"Disney+","i":"fas fa-play"},{"g":"流媒体平台","n":"Prime Video","i":"fas fa-tv"},{"g":"流媒体平台","n":"HBO Max","i":"fas fa-play-circle"},{"g":"流媒体平台","n":"Hulu","i":"fas fa-tv"},{"g":"流媒体平台","n":"Crunchyroll","i":"fas fa-dragon"},{"g":"流媒体平台","n":"SoundCloud","i":"fab fa-soundcloud"},{"g":"流媒体平台","n":"Apple Music","i":"fab fa-apple"},{"g":"流媒体平台","n":"Tidal","i":"fas fa-water"},{"g":"开发者平台","n":"GitHub","i":"fab fa-github"},{"g":"开发者平台","n":"GitLab","i":"fab fa-gitlab"},{"g":"开发者平台","n":"Bitbucket","i":"fab fa-bitbucket"},{"g":"开发者平台","n":"Stack Overflow","i":"fab fa-stack-overflow"},{"g":"开发者平台","n":"Vercel","i":"fas fa-code"},{"g":"开发者平台","n":"AWS","i":"fas fa-cloud"},{"g":"开发者平台","n":"Google Cloud","i":"fab fa-google"},{"g":"开发者平台","n":"Azure","i":"fab fa-microsoft"},{"g":"企业办公","n":"Microsoft","i":"fab fa-microsoft"},{"g":"企业办公","n":"LinkedIn","i":"fab fa-linkedin"},{"g":"企业办公","n":"Slack","i":"fab fa-slack"},{"g":"企业办公","n":"Zoom","i":"fas fa-video"},{"g":"企业办公","n":"Skype","i":"fab fa-skype"},{"g":"企业办公","n":"Discord","i":"fab fa-discord"},{"g":"企业办公","n":"Trello","i":"fab fa-trello"},{"g":"企业办公","n":"Notion","i":"fas fa-book"},{"g":"企业办公","n":"Jira","i":"fab fa-jira"},{"g":"企业办公","n":"Confluence","i":"fab fa-confluence"},{"g":"企业办公","n":"Dropbox","i":"fab fa-dropbox"},{"g":"设计工具","n":"Figma","i":"fab fa-figma"},{"g":"设计工具","n":"Dribbble","i":"fab fa-dribbble"},{"g":"设计工具","n":"Behance","i":"fab fa-behance"},{"g":"设计工具","n":"Adobe","i":"fab fa-adobe"},{"g":"设计工具","n":"Sketch","i":"fab fa-sketch"},{"g":"设计工具","n":"Canva","i":"fas fa-wand-magic-sparkles"},{"g":"電商 / 支付","n":"PayPal","i":"fab fa-paypal"},{"g":"電商 / 支付","n":"Amazon","i":"fab fa-amazon"},{"g":"電商 / 支付","n":"eBay","i":"fab fa-ebay"},{"g":"電商 / 支付","n":"Shopify","i":"fab fa-shopify"},{"g":"電商 / 支付","n":"支付宝","i":"fab fa-alipay"},{"g":"電商 / 支付","n":"Stripe","i":"fab fa-stripe"},{"g":"電商 / 支付","n":"Cash App","i":"fas fa-dollar-sign"},{"g":"電商 / 支付","n":"Venmo","i":"fas fa-wallet"},{"g":"游戏平台","n":"Steam","i":"fab fa-steam"},{"g":"游戏平台","n":"Epic Games","i":"fas fa-gamepad"},{"g":"游戏平台","n":"PlayStation","i":"fab fa-playstation"},{"g":"游戏平台","n":"Xbox","i":"fab fa-xbox"},{"g":"游戏平台","n":"Nintendo","i":"fas fa-gamepad"},{"g":"游戏平台","n":"Blizzard","i":"fas fa-ghost"},{"g":"游戏平台","n":"EA","i":"fas fa-dice"},{"g":"游戏平台","n":"育碧","i":"fas fa-gamepad"},{"g":"游戏平台","n":"GOG","i":"fas fa-headset"},{"g":"游戏平台","n":"Roblox","i":"fas fa-cube"},{"g":"游戏平台","n":"Minecraft","i":"fas fa-cubes"},{"g":"生活服务","n":"Uber","i":"fab fa-uber"},{"g":"生活服务","n":"Uber Eats","i":"fas fa-pizza-slice"},{"g":"生活服务","n":"Airbnb","i":"fab fa-airbnb"},{"g":"生活服务","n":"Booking.com","i":"fas fa-bed"},{"g":"生活服务","n":"TripAdvisor","i":"fas fa-leaf"},{"g":"生活服务","n":"DoorDash","i":"fas fa-motorcycle"},{"g":"生活服务","n":"Grubhub","i":"fas fa-hamburger"},{"g":"生活服务","n":"美团","i":"fas fa-utensils"},{"g":"生活服务","n":"饿了么","i":"fas fa-bowl-food"},{"g":"生活服务","n":"滴滴","i":"fas fa-car"},{"g":"社区平台","n":"Reddit","i":"fab fa-reddit"},{"g":"社区平台","n":"Pinterest","i":"fab fa-pinterest"},{"g":"社区平台","n":"Tumblr","i":"fab fa-tumblr"},{"g":"社区平台","n":"Medium","i":"fab fa-medium"},{"g":"社区平台","n":"WordPress","i":"fab fa-wordpress"},{"g":"社区平台","n":"知乎","i":"fas fa-rss"},{"g":"社区平台","n":"小红书","i":"fas fa-book-open"},{"g":"社区平台","n":"LOFTER","i":"fas fa-feather"},{"g":"加密货币","n":"Bitcoin 钱包","i":"fab fa-bitcoin"},{"g":"加密货币","n":"MetaMask","i":"fab fa-ethereum"},{"g":"加密货币","n":"Coinbase","i":"fas fa-coins"},{"g":"加密货币","n":"Binance","i":"fas fa-chart-line"},{"g":"特别登录方式","n":"OnlyFans","i":"fas fa-baby"},{"g":"特别登录方式","n":"Pornhub","i":"fas fa-fire"},{"g":"特别登录方式","n":"Tinder","i":"fas fa-fire"},{"g":"特别登录方式","n":"Grindr","i":"fas fa-crown"},{"g":"特别登录方式","n":"肯德基会员","i":"fas fa-pepper-hot"},{"g":"特别登录方式","n":"麦当劳会员","i":"fas fa-hamburger"},{"g":"特别登录方式","n":"星巴克会员","i":"fas fa-mug-hot"},{"g":"特别登录方式","n":"喜茶会员","i":"fas fa-ice-cream"},{"g":"特别登录方式","n":"海底捞会员","i":"fas fa-bowl-rice"},{"g":"特别登录方式","n":"三星账号","i":"fas fa-tv"},{"g":"特别登录方式","n":"淘宝","i":"fas fa-shopping-bag"},{"g":"特别登录方式","n":"京东","i":"fas fa-shopping-cart"},{"g":"特别登录方式","n":"拼多多","i":"fas fa-store"},{"g":"特别登录方式","n":"携程","i":"fas fa-plane"},{"g":"特别登录方式","n":"社保账号","i":"fas fa-id-card"},{"g":"特别登录方式","n":"12306","i":"fas fa-train"},{"g":"特别登录方式","n":"Excel 文件","i":"fas fa-file-excel"},{"g":"特别登录方式","n":"Google Sheets","i":"fas fa-table"},{"g":"特别登录方式","n":"猫脸识别","i":"fas fa-cat"},{"g":"特别登录方式","n":"脑电波","i":"fas fa-brain"},{"g":"特别登录方式","n":"DNA 验证","i":"fas fa-dna"},{"g":"特别登录方式","n":"脚纹识别","i":"fas fa-fingerprint"},{"g":"特别登录方式","n":"看太阳眨眼次数","i":"fas fa-sun"},{"g":"特别登录方式","n":"蚂蚁森林能量","i":"fas fa-tree"},{"g":"特别登录方式","n":"你前任的账号","i":"fas fa-user-secret"},{"g":"特别登录方式","n":"鬼魂验证","i":"fas fa-ghost"},{"g":"特别登录方式","n":"sudo login --force","i":"fas fa-terminal"}];
+function renderAllProviders(){
+  const box=document.getElementById('allProviders'); if(!box||!ALL_PROVIDERS.length)return;
+  let html='',last='';
+  ALL_PROVIDERS.forEach(function(p){
+    if(p.g!==last){ last=p.g; html+='<div class="prov-g">'+escapeHtml(p.g)+'</div>'; }
+    const real=(p.n==='Google');
+    html+='<button class="prov-item'+(real?' real':'')+'" data-action="'+(real?'loginGoogle':'fakeProvider')+'"'+(real?' id="googleAltBtn"':'')+'>'
+      +'<i class="'+p.i+'"></i><span>'+escapeHtml(p.n)+'</span></button>';
+  });
+  box.innerHTML=html;
+}
+function fakeProvider(){
+  showNCard({title:'登入失敗',html:'<div style="text-align:center;padding:14px 6px;line-height:1.9">'
+    +'<div style="font-size:26px;font-weight:900;color:var(--danger);line-height:1">!</div>'
+    +'<div style="font-size:16px;font-weight:800;margin-top:6px">騙你的</div>'
+    +'<div style="font-size:13px;color:var(--text-sub)">梁喆根本沒有這樣的實力</div></div>',btn:'知道了'});
+}
+
 const PROVIDER_LOGIN_ON=true;   // v1.40：Google provider 已啟用、授權網域已加
 const PROVIDER_MAX=5;           // 所有 provider 合計上限（用戶 2026-12-07 確認）
 function renderProviderLogin(){
   const box=document.getElementById('providerLogin'); if(!box)return;
   if(PROVIDER_LOGIN_ON) box.classList.remove('hidden');
   else box.classList.add('hidden');
+  try{ renderAllProviders(); }catch(e){}
 }
 /* 用班級帳號資料完成登入（同 handleLogin 後半段一致） */
 async function finishLoginWithUser(data){
@@ -4431,6 +4659,7 @@ document.addEventListener('click',async(e)=>{
     if(action==='toggleSearch')return toggleSearchBar();
     if(action==='toggleMoreMenu')return toggleMoreMenu();
     if(action==='openSettings'){ closeMoreMenu(); if(me)return await openProfilePage(me.username,true); return; }
+    if(action==='openAppearance'){ closeMoreMenu(); if(moreMenuLocked())return; return await openAppearancePage(); }
     if(action==='openProvidersPage')return await openProvidersPage();
     if(action==='toggleUiMode'){
       setUiMode(uiMode==='new'?'old':'new');
@@ -4438,6 +4667,8 @@ document.addEventListener('click',async(e)=>{
       if(me)return await openProfilePage(me.username,true);
       return;
     }
+    if(action==='setUiStyle'){ setUiMode(arg); showNotif('介面風格：'+uiStyleName(uiMode)); return await openAppearancePage(); }
+    if(action==='setThemeMode'){ await setTheme(arg==='light'?'light':'dark'); return await openAppearancePage(); }
     if(action==='bindProvider')return await bindProvider(arg);
     if(action==='unbindProvider')return await unbindProvider(arg);
     if(action==='openTools')return openToolsPage();
@@ -4609,7 +4840,7 @@ document.addEventListener('click',async(e)=>{
     if(action==='pickLocation')return pickLocation();
     if(action==='submitNotice')return await submitNotice(arg);
     if(action==='viewImage')return viewImage(arg);
-    if(action==='openVersion')return openVersionPage();
+    if(action==='openVersion'){ closeMoreMenu(); if(moreMenuLocked())return; return openVersionPage(); }
     if(action==='toggleFont')return toggleFont();
     if(action==='verTab')return verTab(arg);
     if(action==='verToggle')return verToggle(arg);
@@ -4648,6 +4879,10 @@ document.addEventListener('click',async(e)=>{
     if(action==='clearAIPrivateImage')return clearAIPrivateImage();
     if(action==='viewAIPrivateImage')return viewImage(arg);
     if(action==='openAIPrivate')return openAIPrivate();
+    if(action==='aiChatHistory'){ closePage(); setTimeout(function(){ openAIChatHistory(); },360); return; }
+    if(action==='aiSaveSession')return await aiSaveSession();
+    if(action==='aiOpenSession')return await aiOpenSession(arg);
+    if(action==='aiDeleteSession')return await aiDeleteSession(arg);
     if(action==='submitAIPrivateMessage')return await submitAIPrivateMessage();
     if(action==='openAdminGroupChat')return await openAdminGroupChat(arg);
     if(action==='playVoice')return playVoice(arg);
@@ -4726,11 +4961,18 @@ function toggleSearchBar(){
     render();
   }
 }
-/* v1.40：頂欄三點（⋮）更多選單 */
+/* v1.40：頂欄三點（⋮）更多選單
+   v1.40.1：用戶反映「一點三點就直接跳去我的主頁」。原因是選單貼在按鈕下面，
+   同一隻手指的 click 落到剛彈出的第一項上。這裡加 500ms 開場鎖，並且不再把
+   「設定」指去個人主頁——現在三點只給外觀／版本資訊／登出。 */
+let moreMenuOpenedAt=0;
 function toggleMoreMenu(){
   const m=document.getElementById('moreMenu'); if(!m)return;
+  const willOpen=m.classList.contains('hidden');
   m.classList.toggle('hidden');
+  if(willOpen)moreMenuOpenedAt=Date.now();
 }
+function moreMenuLocked(){ return Date.now()-moreMenuOpenedAt<500; }
 function closeMoreMenu(){ const m=document.getElementById('moreMenu'); if(m)m.classList.add('hidden'); }
 /* 點選單以外任何地方 → 收起選單 */
 document.addEventListener('click',function(e){
@@ -11091,8 +11333,11 @@ async function openProfilePage(username,isSelf,fromAdmin){
     const bio=String(u.bio||'').trim();
     if(bio)otherBody+='<div class="section-title">簡介</div><div class="realname-card"><div class="rn-row" style="align-items:flex-start"><span class="rn-val" style="font-weight:500;line-height:1.7;white-space:pre-wrap">'+escapeHtml(bio)+'</span></div></div>';
     otherBody+='<div class="section-title">私人對話</div><div class="profile-content">'
-      +'<button class="btn-primary" data-action="openDmChat" data-arg="'+escAttr(u.username)+'">發私人訊息</button>'
-      +'<div style="text-align:center;color:var(--text-sub);font-size:12.5px;line-height:1.7;padding:2px 4px 14px">只有你們兩人看得到。<br>發過第一句之後，對話會出現在「我的群聊」。</div>'
+      +'<div class="dm-cta-wrap"><button class="dm-cta" data-action="openDmChat" data-arg="'+escAttr(u.username)+'" title="發私人訊息" aria-label="發私人訊息">'
+      +'<svg class="ico" style="width:26px;height:26px"><use href="#i-msg"/></svg></button>'
+      +'<div class="dm-cta-t">發私人訊息</div>'
+      +'<div class="dm-cta-s">只有你們兩人看得到。<br>發過第一句之後，對話會出現在「我的群聊」。</div>'
+      +'</div>'
       +'</div>';
     openPage({title:(u.displayName||u.username)+' 的主頁',heroHTML,bodyHTML:otherBody,key:'profile:'+username});
   }
@@ -12107,7 +12352,9 @@ async function openDmChat(username){
   if(!allUsers[username]){ await openProfilePage(username,false); return; }
   const key=dmKeyFor(me.username,username);
   const pair=[me.username,username].sort();
-  loadingPage('私人對話','正在載入…','dm:'+key);
+  /* v1.40.1：這裡以前會先推一層「私人對話 正在載入」的頁，
+     openGroupChat() 之後又推一層，結果返回鍵要按三次才回到群聊列表，
+     中間還會見到一張正在載入的殼。現在直接交給 openGroupChat() 顯示載入。 */
   let snap;
   try{
     snap=await pGet('groups/'+key,10000);
@@ -12360,7 +12607,7 @@ function renderGroupChat(groupKey,g){
     const gReal=(gChi&&gChi!==String(m.displayName||m.username))?`<span class="meta-realname">${escapeHtml(gChi)}</span>`:'';
     /* v1.40：群聊／私人對話裡面點頭像，同樣即刻開私人對話 */
     const avAct=isMe?'':` data-action="openUserProfile" data-arg="${escAttr(m.username)}"`;
-    return `<div class="msg ${isMe?'me':''}"><div class="avatar" style="background:${color}"${avAct}>${av}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)}${gReal} · ${time}</div><div class="bubble" style="background:${color}">${inner}</div></div></div>`;
+    return `<div class="msg ${isMe?'me':''}" data-msgid="${escAttr(m.id)}"><div class="avatar" style="background:${color}"${avAct}>${av}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)}${gReal} · ${time}</div><div class="bubble" style="background:${color}">${inner}</div></div></div>`;
   }).join('');
   /* 由群聊跳去私人對話時，同一個 #privateChatScreen 會被重用，
      但頂欄按鈕（通話／退出 vs 資料／刪除）同 + 面板內容都唔同，
@@ -12372,7 +12619,9 @@ function renderGroupChat(groupKey,g){
     : `<button class="hbtn" data-action="callGroup" title="視訊通話" style="display:inline-flex;align-items:center;gap:5px"><svg class="ico"><use href="#i-video"/></svg>通話</button><button class="hbtn" data-action="leaveGroup" data-arg="${escAttr(groupKey)}">退出</button>`;
   const titleAttrs=dm?` class="pc-title dm-title" data-action="openUserProfile" data-arg="${escAttr(dmPeer.username)}"`:' class="pc-title"';
   if(!document.getElementById('privateChatScreen')){
-    beginPage('groupChat');
+    /* v1.40.1：openGroupChat() 已經推過一層 'groupChat:xxx'，
+       這裡以前再推一層 'groupChat'，所以返回要按兩次。只在真的沒有那一層時才推。 */
+    if(!(typeof currentPageKey==='string'&&currentPageKey.indexOf('groupChat')===0))beginPage('groupChat');
     const div=document.createElement('div');
     div.id='privateChatScreen';
     div.dataset.gk=groupKey;
@@ -12421,10 +12670,41 @@ function renderGroupChat(groupKey,g){
       };
     });
   }
+  /* v1.40.1：點訊息可以刪除。私人對話、群聊都適用（自己的訊息；管理員可刪任何人的）。
+     以前私人對話裡發出去的訊息完全刪不掉，用戶明確反映這是嚴重問題。 */
+  if(pbody){
+    pbody.querySelectorAll('.msg[data-msgid]').forEach(el=>{
+      el.addEventListener('click',ev=>{
+        if(ev.target.closest('[data-action]'))return;  // 圖片／檔案／投票／語音各有自己的行為
+        deleteGroupMsg(el.dataset.msgid);
+      });
+    });
+  }
   const body=document.getElementById('pcBody');
   if(body)body.scrollTop=body.scrollHeight;
 }
-/* 群聊發訊息（純文字） */
+/* 刪除一則群聊／私人對話訊息 */
+async function deleteGroupMsg(msgId){
+  if(!me||!currentGroupKey||!msgId)return;
+  const gk=currentGroupKey;
+  const m=currentGroupMsgs.find(x=>String(x.id)===String(msgId));
+  if(!m)return;
+  const mine=m.username===me.username;
+  const canAny=(me.role==='superadmin'||me.role==='admin');
+  if(!mine&&!canAny){ showNotif('只可以刪除自己的訊息'); return; }
+  const dm=isDmKey(gk);
+  const ok=await askConfirm({title:'刪除訊息',html:dm?'這則訊息會從你們兩人的對話中消失，無法復原。':'這則訊息會從群組中消失，無法復原。',danger:true,okText:'刪除'});
+  if(!ok)return;
+  try{
+    await remove(ref(db,'groupMessages/'+gk+'/'+m._key));
+    const rest=currentGroupMsgs.filter(x=>x._key!==m._key);
+    const last=rest[rest.length-1];
+    if(!last||(last.createdAt||0)<=(m.createdAt||0)){
+      await update(ref(db,'groups/'+gk),{lastMsg:last?(last.type==='text'?String(last.text||'').slice(0,40):'（訊息）'):'',lastAt:last?(last.createdAt||0):0});
+    }
+    showNotif('已刪除訊息');
+  }catch(e){ showNotif('刪除失敗'); }
+}
 async function submitGroupMessage(){
   if(!me||!currentGroupKey)return;
   const inp=document.getElementById('pcInput');if(!inp)return;
@@ -12615,7 +12895,7 @@ function renderAIPrivate(){
       const av=isAI?'AI':escapeHtml((me.displayName||me.username).charAt(0).toUpperCase());
       const iu=String(m.imageUrl==null?'':m.imageUrl);
       const bodyInner=(m.type==='image'&&iu)?`<img class="msg-img" src="${escAttr(iu)}" data-action="viewAIPrivateImage" data-arg="${escAttr(iu)}">${m.text?escapeHtml(m.text).replace(/\n/g,'<br>'):''}`:escapeHtml(m.text||'').replace(/\n/g,'<br>');
-      return `<div class="msg ${isMe?'me':''}"><div class="avatar" style="background:${color}">${av}</div><div class="bubble-wrap"><div class="meta">${isAI?'小喆AI':escapeHtml(m.displayName||m.username)} · ${time}</div><div class="bubble" style="background:${color}">${bodyInner}${isAI&&m.sponsor?'<span class="ai-sponsor">'+AI_SPONSOR+'</span>':''}</div></div></div>`;
+      return `<div class="msg ${isMe?'me':''}" ${isMe?`data-aikey="${escAttr(m._key)}"`:''}><div class="avatar" style="background:${color}">${av}</div><div class="bubble-wrap"><div class="meta">${isAI?'小喆AI':escapeHtml(m.displayName||m.username)} · ${time}</div><div class="bubble" style="background:${color}">${bodyInner}${isAI&&m.sponsor?'<span class="ai-sponsor">'+AI_SPONSOR+'</span>':''}</div></div></div>`;
     }).join('');
   }
   if(!document.getElementById('privateChatScreen')){
@@ -12623,7 +12903,7 @@ function renderAIPrivate(){
     const div=document.createElement('div');
     div.id='privateChatScreen';
     div.classList.add('anim-in-page');
-    div.innerHTML=`<div class="pc-header"><button class="pc-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button><div style="flex:1;min-width:0"><div class="pc-title">AI 私人聊天</div><div class="pc-info">只有你看到</div></div></div><div class="pc-body" id="pcBody">${msgsHTML}</div><div id="aiPrivateImgPreview"><img id="aiPrivateImgThumb" alt="" data-action="viewAIPrivateImage"><div class="aip-text">這張圖會一起給小喆AI 看（不會貼到公共聊天室）</div><button class="aip-clear" data-action="clearAIPrivateImage">移除</button></div><div class="pc-input-bar"><button class="gp-btn" id="aiPrivateImgBtn" data-action="pickAIPrivateImage" title="傳圖片給 AI 看"><svg class="ico" style="width:20px;height:20px"><use href="#i-image"/></svg></button><input type="text" id="pcInput" placeholder="跟小喆AI聊天..." maxlength="5000"><button class="aibtn" data-action="submitAIPrivateMessage"><svg class="aibtn-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg><span class="aibtn-l">S</span><span class="aibtn-l">E</span><span class="aibtn-l">N</span><span class="aibtn-l">D</span></button></div>`;
+    div.innerHTML=`<div class="pc-header"><button class="pc-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button><div style="flex:1;min-width:0"><div class="pc-title">AI 私人聊天</div><div class="pc-info">只有你看到</div></div><button class="hbtn" data-action="aiChatHistory">記錄</button><button class="hbtn" data-action="aiSaveSession">存檔</button></div><div class="pc-body" id="pcBody">${msgsHTML}</div><div id="aiPrivateImgPreview"><img id="aiPrivateImgThumb" alt="" data-action="viewAIPrivateImage"><div class="aip-text">這張圖會一起給小喆AI 看（不會貼到公共聊天室）</div><button class="aip-clear" data-action="clearAIPrivateImage">移除</button></div><div class="pc-input-bar"><button class="gp-btn" id="aiPrivateImgBtn" data-action="pickAIPrivateImage" title="傳圖片給 AI 看"><svg class="ico" style="width:20px;height:20px"><use href="#i-image"/></svg></button><input type="text" id="pcInput" placeholder="跟小喆AI聊天..." maxlength="5000"><button class="aibtn" data-action="submitAIPrivateMessage"><svg class="aibtn-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg><span class="aibtn-l">S</span><span class="aibtn-l">E</span><span class="aibtn-l">N</span><span class="aibtn-l">D</span></button></div>`;
     document.body.appendChild(div);
     const inp=document.getElementById('pcInput');
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitAIPrivateMessage();}});
@@ -12633,8 +12913,70 @@ function renderAIPrivate(){
     document.querySelector('#privateChatScreen .pc-info').textContent='只有你看到';
   }
   renderAIPrivatePending();
+  /* v1.40.1：點自己發的訊息可以刪除 */
   const body=document.getElementById('pcBody');
-  if(body)body.scrollTop=body.scrollHeight;
+  if(body){
+    body.querySelectorAll('.msg[data-aikey]').forEach(function(el){
+      el.addEventListener('click',function(ev){
+        if(ev.target.closest('[data-action]'))return;
+        deleteAIPrivateMsg(el.dataset.aikey);
+      });
+    });
+    body.scrollTop=body.scrollHeight;
+  }
+}
+/* v1.40.1 AI 私聊：刪除自己發的訊息 */
+async function deleteAIPrivateMsg(msgKey){
+  if(!me||!msgKey)return;
+  const m=aiPrivateMsgs.find(function(x){return x._key===msgKey;});
+  if(!m||m.username!==me.username){ showNotif('只可以刪除自己發出的訊息'); return; }
+  if(!(await askConfirm({title:'刪除訊息',html:'這則訊息會從你和小喆AI的對話中消失，無法復原。',danger:true,okText:'刪除'})))return;
+  try{ await remove(ref(db,'aiPrivateChat/'+me.username+'/'+msgKey)); showNotif('已刪除訊息'); }
+  catch(e){ showNotif('刪除失敗'); }
+}
+/* v1.40.1 AI 私聊：把目前對話存成一場會話，之後可以從「記錄」再開啟 */
+async function aiSaveSession(){
+  if(!me||!aiPrivateMsgs.length){ showNotif('目前沒有對話可以存檔'); return; }
+  const first=aiPrivateMsgs.find(function(x){return x.username===me.username;})||aiPrivateMsgs[0];
+  const title=(String(first.text||'新對話').replace(/\s+/g,' ').slice(0,24))||'新對話';
+  const messages={};
+  aiPrivateMsgs.forEach(function(m){ const o=Object.assign({},m); delete o._key; messages[m._key]=o; });
+  try{
+    await push(ref(db,'aiChatHistory/'+me.username),{title:title,at:Date.now(),count:aiPrivateMsgs.length,messages:messages});
+    await remove(ref(db,'aiPrivateChat/'+me.username));
+    aiPrivateMsgs=[];
+    renderAIPrivate();
+    showNotif('已存檔，可以開始新對話');
+  }catch(e){ showNotif('存檔失敗'); }
+}
+async function openAIChatHistory(){
+  if(!me)return;
+  let val={};
+  try{ const sn=await pGet('aiChatHistory/'+me.username,10000); val=sn.val()||{}; }catch(e){}
+  const keys=Object.keys(val).sort(function(a,b){return (val[b].at||0)-(val[a].at||0);});
+  const list=keys.length?keys.map(function(k){
+    const v=val[k], d=new Date(v.at||0).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+    return '<div class="group-item" data-action="aiOpenSession" data-arg="'+escAttr(k)+'"><div class="gi-avatar ai">AI</div><div class="gi-info"><div class="gi-name">'+escapeHtml(v.title||'未命名對話')+'</div><div class="gi-sub">'+d+' · '+(v.count||0)+' 則訊息</div></div><button class="gi-del" data-action="aiDeleteSession" data-arg="'+escAttr(k)+'" title="刪除這場會話">×</button></div>';
+  }).join(''):'<div class="empty">還沒有存檔的對話。<br>在 AI 對話右上角按「存檔」即可。</div>';
+  openPage({title:'AI 對話記錄',key:'aiHistory',bodyHTML:list});
+}
+async function aiOpenSession(k){
+  if(!me||!k)return;
+  let v=null;
+  try{ const sn=await pGet('aiChatHistory/'+me.username+'/'+k,10000); v=sn.val(); }catch(e){}
+  if(!v||!v.messages){ showNotif('找不到這場對話'); return; }
+  try{
+    await remove(ref(db,'aiPrivateChat/'+me.username));
+    await set(ref(db,'aiPrivateChat/'+me.username),v.messages);
+    closePage();
+    setTimeout(function(){ openAIPrivate(); },360);
+  }catch(e){ showNotif('開啟失敗'); }
+}
+async function aiDeleteSession(k){
+  if(!me||!k)return;
+  if(!(await askConfirm({title:'刪除對話記錄',html:'這場存檔的對話會被刪除，無法復原。',danger:true,okText:'刪除'})))return;
+  try{ await remove(ref(db,'aiChatHistory/'+me.username+'/'+k)); showNotif('已刪除'); openAIChatHistory(); }
+  catch(e){ showNotif('刪除失敗'); }
 }
 /* v1.37 AI 私人聊天：待送出的圖片（只給 AI 看，不進公共頻道） */
 let _aiPrivateImg=null;
@@ -13462,6 +13804,28 @@ function verPaint(){
     <div class="verhint"><span>共 <b>${list.length}</b> 個版本${verKind==='android'?'（與 App 內的「更新日誌」同一份資料）':'（與安卓共用同一個資料庫節點）'}</span>
       ${list.length?`<button class="vlink" data-action="verAll">${allOpen?'全部收起':'全部展開'}</button>`:''}</div>
     <div class="verlist">${list.length?list.map((v,i)=>verRow(v,i===0)).join(''):'<div class="empty">暫時沒有記錄</div>'}</div>`;
+}
+function uiStyleName(m){ return m==='old'?'經典':(m==='neo'?'玻璃霓虹':'Google 風'); }
+/* v1.40.1 外觀頁：頂欄三點直接打開。以前三點第一項是「設定」，一點就跳去個人主頁，
+   用戶覺得沒有道理；現在三點給的是真正的外觀設定（風格＋深淺色），不再亂跳。 */
+async function openAppearancePage(){
+  const styles=[
+    ['old','經典','原來的 v1.39 樣式'],
+    ['new','Google 風','Material Design 3'],
+    ['neo','玻璃霓虹','半透明玻璃＋紫青光暈（新增）']
+  ];
+  const list=styles.map(s=>'<button class="ap-opt'+(uiMode===s[0]?' on':'')+'" data-action="setUiStyle" data-arg="'+s[0]+'">'
+    +'<span class="ap-dot ap-'+s[0]+'"></span>'
+    +'<span class="ap-txt"><b>'+s[1]+'</b><small>'+s[2]+'</small></span>'
+    +'<span class="ap-chk">'+(uiMode===s[0]?'✓':'')+'</span></button>').join('');
+  const themes=[['dark','深色'],['light','淺色']];
+  const tlist=themes.map(t=>'<button class="ap-theme'+(theme===t[0]?' on':'')+'" data-action="setThemeMode" data-arg="'+t[0]+'">'+t[1]+'</button>').join('');
+  openPage({title:'外觀',key:'appearance',bodyHTML:
+    '<div class="section-title">介面風格</div><div class="ap-list">'+list+'</div>'
+    +'<div class="section-title">主題</div><div class="ap-themes">'+tlist+'</div>'
+    +'<div class="card" style="padding:12px 15px;margin-top:14px;font-size:11.5px;color:var(--text-muted);line-height:1.7">'
+    +'切換即時生效，不會影響訊息、積分或帳號。想隨時切回，也可以用網址結尾加 <b>?ui=old</b>。</div>'
+  });
 }
 async function openVersionPage(){
   if(verKind!=='web'&&verKind!=='android') verKind='web';
