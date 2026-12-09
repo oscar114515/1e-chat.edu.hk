@@ -2,9 +2,18 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-9AA7nByd+31Eb6DQe4rp1VAH6nN11S0NRHTlXAmRmHY=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-1RcHNnT+wYv9b7AfRSKHFg9+pwhev1ZY/wzwwfZmlUo=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
 <!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
 <link rel="stylesheet" href="fa/fa.css">
+<!-- PWA：加到主畫面後全屏運行，離線可開 -->
+<link rel="manifest" href="chat.manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="1E 班">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>1E 班網站</title>
 <meta name="description" content="1E 班網站：144 位同學的班級空間。小遊戲、排行榜、班級動態、農場。">
@@ -2251,6 +2260,21 @@ body.fx-blink .bubble{animation:1s step-end infinite fx-blink-kf}
 #netBar.ok{background:rgba(22,101,52,.96)}
 
 
+/* ═══ PWA：加到主畫面提示（iOS 用；Android 用瀏覽器原生提示條）═══ */
+#iosInstallBar{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));
+  z-index:2147483000;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;
+  background:var(--bg-card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--border-strong);box-shadow:0 8px 30px rgba(0,0,0,.25);color:var(--text-main)}
+#iosInstallBar.hidden{display:none}
+#iosInstallBar .iib-ic{width:38px;height:38px;border-radius:10px;flex:none;color:#fff;
+  background:linear-gradient(145deg,#4f46e5,#0ea5e9);display:grid;place-items:center;font-weight:800;font-size:13px}
+#iosInstallBar .iib-tx{flex:1;min-width:0;font-size:12px;line-height:1.45}
+#iosInstallBar .iib-tx b{display:block;font-size:13px;margin-bottom:2px}
+#iosInstallBar .iib-tx span{color:var(--text-sub)}
+#iosInstallBar .iib-go{flex:none;border:0;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;background:#2563eb;color:#fff}
+#iosInstallBar .iib-x{flex:none;border:0;background:transparent;color:var(--text-muted);font-size:18px;line-height:1;padding:4px 6px}
+
+
 /* ═══ v1.39.6 頁面載入中（弱網時唔好白等）═══ */
 .pf-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:52px 20px;gap:14px}
@@ -3237,6 +3261,12 @@ body.ui-m3 .prov-btn{height:42px;margin-top:8px}
 </style>
 </head>
 <body>
+<div id="iosInstallBar" class="hidden" role="status">
+  <div class="iib-ic">1E</div>
+  <div class="iib-tx"><b>加到主畫面</b><span>點底部「分享」→「加到主畫面」，之後可當 App 全屏使用</span></div>
+  <button type="button" class="iib-go" id="iibGo">開啟</button>
+  <button type="button" class="iib-x" id="iibClose" aria-label="關閉">×</button>
+</div>
 <svg id="icoSprite" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
   <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
@@ -13975,7 +14005,9 @@ async function openAppearancePage(){
   openPage({title:'外觀',key:'appearance',bodyHTML:
     '<div class="section-title">介面風格</div><div class="ap-list">'+list+'</div>'
     +'<div class="section-title">主題</div><div class="ap-themes">'+tlist+'</div>'
-    +'<div class="card" style="padding:12px 15px;margin-top:14px;font-size:11.5px;color:var(--text-muted);line-height:1.7">'
+    +'<div class="section-title">應用程式</div>'
+    +'<button type="button" class="btn-primary" data-action="pwaInstall" style="width:100%;margin-bottom:8px">加到主畫面 · 當 App 用</button>'
+    +'<div class="card" style="padding:12px 15px;margin-top:6px;font-size:11.5px;color:var(--text-muted);line-height:1.7">'
     +'切換即時生效，不會影響訊息、積分或帳號。想隨時切回，也可以用網址結尾加 <b>?ui=old</b>。</div>'
   });
 }
@@ -15053,6 +15085,69 @@ try{ window.askConfirm=askConfirm; }catch(e){}
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
   else boot();
+})();
+
+/* ═══════════ PWA：加到主畫面（Android 用瀏覽器原生提示條，iOS 用引導） ═══════════ */
+(function(){
+  let deferred=null, installed=false;
+  try{
+    installed = (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)
+      || window.navigator.standalone===true
+      || localStorage.getItem('pwa_installed')==='1';
+  }catch(e){}
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)
+    ||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const bar=()=>document.getElementById('iosInstallBar');
+
+  // 不解 preventDefault：讓 Chrome / Edge 自己的「加到主畫面」提示條正常彈出
+  window.addEventListener('beforeinstallprompt',function(e){ if(!installed) deferred=e; });
+  window.addEventListener('appinstalled',function(){
+    installed=true; deferred=null;
+    const b=bar(); if(b)b.classList.add('hidden');
+    try{ localStorage.setItem('pwa_installed','1'); }catch(e){}
+  });
+
+  function showIosBar(){
+    if(!isIOS||installed) return;
+    let dismissed=false;
+    try{ dismissed=localStorage.getItem('pwa_ios_dismissed')==='1'; }catch(e){}
+    if(dismissed) return;
+    const b=bar(); if(!b) return;
+    b.classList.remove('hidden');
+    const x=document.getElementById('iibClose');
+    if(x&&!x.dataset.bound){
+      x.dataset.bound='1';
+      x.onclick=function(){ b.classList.add('hidden'); try{localStorage.setItem('pwa_ios_dismissed','1');}catch(e){} };
+    }
+  }
+  window.__pwaShowIosBar=showIosBar;
+  setTimeout(showIosBar,2600);
+
+  async function doInstall(){
+    if(installed){ if(typeof showNotif==='function') showNotif('已經在主畫面了'); return; }
+    if(deferred){
+      try{
+        await deferred.prompt();
+        const r=await deferred.userChoice;
+        deferred=null;
+        if(r&&r.outcome==='accepted') return;
+      }catch(e){ deferred=null; }
+    }
+    if(isIOS){ showIosBar(); return; }
+    if(typeof showNotif==='function') showNotif('請用瀏覽器選單選「加到主畫面」或「安裝應用程式」');
+  }
+  window.__pwaInstall=doInstall;
+  document.addEventListener('click',function(e){
+    const b=e.target.closest&&e.target.closest('[data-action="pwaInstall"]');
+    if(b){ e.preventDefault(); doInstall(); }
+  });
+
+  // Service Worker：只快取靜態資源，離線可開，不影響Firebase即時訊息
+  if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});
+    });
+  }
 })();
 
 initRemote();

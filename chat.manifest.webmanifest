@@ -1,0 +1,32 @@
+{
+  "id": "/1e-chat.edu.hk/",
+  "name": "1E 班網站 · 班級聊天室",
+  "short_name": "1E 班",
+  "description": "1E 班網站：聊天室、小遊戲、排行榜、班級動態、農場。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./chat.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "categories": ["social", "education", "games"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "小遊戲",
+      "short_name": "小遊戲",
+      "description": "開啟班級小遊戲大廳",
+      "url": "./game.html",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
