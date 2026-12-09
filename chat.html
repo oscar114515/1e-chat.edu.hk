@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-1RcHNnT+wYv9b7AfRSKHFg9+pwhev1ZY/wzwwfZmlUo=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-Xm8eHmNTZc+XBFGGlub9It8TuL/YrWIFDQkfjUnqpQQ=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
 <!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
 <link rel="stylesheet" href="fa/fa.css">
 <!-- PWA：加到主畫面後全屏運行，離線可開 -->
@@ -9852,7 +9852,7 @@ async function farmTap(arg){
   }
 }
 
-/* v1.40 一鍵全收：每隻隔 1 秒（這是「代價」，不是動畫長度），進度條同步走。
+/* v1.40 一鍵全收：不再人為等 1 秒，進度按每隻實際寫入完成的時間推進。
    收的過程不重繪頁面，最後一次過刷新，免得每收一隻就閃一下。 */
 let farmHarvestBusy=false;
 async function farmHarvestAll(){
@@ -9882,7 +9882,6 @@ async function farmHarvestAll(){
     }catch(e){}
     if(fill)fill.style.width=Math.round((i+1)/ready.length*100)+'%';
     if(tt)tt.textContent='已收 '+(i+1)+' / '+ready.length+' 個　+'+total+' 分';
-    if(i<ready.length-1)await new Promise(function(r){ setTimeout(r,1000); });
   }
   farmHarvestBusy=false;
   showNCard({title:'一鍵收成', html:'<div style="text-align:center;font-size:15px;line-height:1.9;padding:8px 0">收了 <b>'+got+'</b> 個<br>共 <b>+'+total+' 分</b></div>', btn:'收下'});
