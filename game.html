@@ -728,6 +728,107 @@ body.ui-m3 .pitem{
   border:1px solid var(--md-outline-var) !important;
   border-radius:16px;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.40 · 第四種介面風格「蘋果玻璃」（body.ui-apple）— 小遊戲頁
+   仿 Lenso UI／iOS Liquid Glass：多彩漸層、毛玻璃、iOS 藍、大圓角、彈性回饋。
+   全部掛在 body.ui-apple 之下，拿掉就回到原本，不影響另外三種。
+   ═══════════════════════════════════════════════════════════════════════════ */
+body.ui-apple{
+  --ap-bg:#f2f2f7;--ap-card:rgba(255,255,255,.78);--ap-input:rgba(255,255,255,.9);
+  --ap-text:#1c1c1e;--ap-sub:#6e6e73;--ap-line:rgba(60,60,67,.1);
+  --ap-primary:#007aff;--ap-glass:rgba(255,255,255,.72);
+  background:
+    radial-gradient(900px 520px at 8% -8%,rgba(0,122,255,.22),transparent 60%),
+    radial-gradient(820px 480px at 100% 0%,rgba(175,82,222,.2),transparent 58%),
+    radial-gradient(760px 460px at 50% 108%,rgba(90,200,250,.22),transparent 62%),
+    #f2f2f7 !important;
+  background-attachment:fixed !important;color:var(--ap-text);
+}
+body.ui-apple:not(.theme-light){
+  --ap-bg:#1c1c1e;--ap-card:rgba(44,44,46,.76);--ap-input:rgba(58,58,60,.86);
+  --ap-text:#f2f2f7;--ap-sub:#aeaeb2;--ap-line:rgba(255,255,255,.1);
+  --ap-primary:#0a84ff;--ap-glass:rgba(44,44,46,.72);
+  background:
+    radial-gradient(900px 520px at 8% -8%,rgba(10,132,255,.26),transparent 60%),
+    radial-gradient(820px 480px at 100% 0%,rgba(175,82,222,.22),transparent 58%),
+    radial-gradient(760px 460px at 50% 108%,rgba(100,210,255,.2),transparent 62%),
+    #1c1c1e !important;
+  background-attachment:fixed !important;
+}
+body.ui-apple .wrap{background:transparent !important;border:0 !important}
+body.ui-apple .topbar{
+  background:var(--ap-glass) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border-bottom:1px solid var(--ap-line);border-radius:0 0 20px 20px;
+}
+body.ui-apple .topbar h1{color:var(--ap-text);font-weight:600;text-shadow:none}
+body.ui-apple .back-btn{
+  background:var(--ap-input) !important;border:1px solid var(--ap-line) !important;
+  color:var(--ap-primary) !important;border-radius:12px;
+  transition:transform .18s cubic-bezier(.2,.8,.3,1);
+}
+body.ui-apple .back-btn:active{transform:scale(.92)}
+body.ui-apple .netbadge{background:var(--ap-input) !important;border:1px solid var(--ap-line) !important;color:var(--ap-sub) !important;border-radius:999px}
+body.ui-apple .catbar button{
+  background:var(--ap-card) !important;border:1px solid var(--ap-line) !important;
+  color:var(--ap-sub) !important;border-radius:12px;
+  transition:transform .18s cubic-bezier(.2,.8,.3,1);
+}
+body.ui-apple .catbar button:active{transform:scale(.95)}
+body.ui-apple .catbar button.sel{
+  background:linear-gradient(135deg,#0a84ff,#007aff) !important;
+  color:#fff !important;border-color:transparent !important;
+  box-shadow:0 6px 16px rgba(0,122,255,.3);
+}
+body.ui-apple .catdesc{color:var(--ap-sub)}
+body.ui-apple .gcard,body.ui-apple .pitem,body.ui-apple .card,body.ui-apple .room,body.ui-apple .rline{
+  background:var(--ap-card) !important;border:1px solid var(--ap-line) !important;
+  border-radius:22px;
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:0 8px 26px rgba(0,0,0,.08);
+  transition:transform .18s cubic-bezier(.2,.8,.3,1);
+}
+body.ui-apple .gcard:active,body.ui-apple .pitem:active{transform:scale(.97)}
+body.ui-apple .gcard .gname{color:var(--ap-text)}
+body.ui-apple .gcard .gmeta{color:var(--ap-sub)}
+body.ui-apple .btn{
+  background:linear-gradient(135deg,#0a84ff,#007aff) !important;border:none !important;
+  color:#fff !important;border-radius:14px;font-weight:600;
+  box-shadow:0 8px 20px rgba(0,122,255,.3);
+  transition:transform .18s cubic-bezier(.2,.8,.3,1);
+}
+body.ui-apple .btn:active{transform:scale(.96)}
+body.ui-apple .btn.ghost{
+  background:var(--ap-input) !important;border:1px solid var(--ap-line) !important;
+  color:var(--ap-primary) !important;box-shadow:none;
+}
+body.ui-apple .btn.danger{background:#ff3b30 !important;box-shadow:none}
+body.ui-apple input:not([type=checkbox]):not([type=radio]):not([type=range]),
+body.ui-apple textarea,body.ui-apple select{
+  background:var(--ap-input) !important;border:1px solid var(--ap-line) !important;
+  border-radius:12px !important;box-shadow:none !important;color:var(--ap-text) !important;
+}
+body.ui-apple input:focus,body.ui-apple textarea:focus,body.ui-apple select:focus{
+  border-color:rgba(0,122,255,.7) !important;box-shadow:0 0 0 4px rgba(0,122,255,.16) !important;
+}
+body.ui-apple .sheet .inner{
+  background:var(--ap-card) !important;border-radius:26px;
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--ap-line);
+}
+body.ui-apple .sheet h3{color:var(--ap-text);font-weight:600}
+body.ui-apple .sheet .desc{color:var(--ap-sub)}
+body.ui-apple .row{border-top:1px solid var(--ap-line)}
+body.ui-apple .row .lbl{color:var(--ap-text)}
+body.ui-apple .seg button{
+  background:var(--ap-input) !important;border:1px solid var(--ap-line) !important;
+  color:var(--ap-sub) !important;border-radius:999px;
+}
+body.ui-apple .seg button.sel{
+  background:linear-gradient(135deg,#0a84ff,#007aff) !important;
+  color:#fff !important;border-color:transparent !important;
+}
 </style>
 </head>
 <body data-page-node-id="o2XBarVikIbNEfUtNXqDJz">
@@ -1113,11 +1214,14 @@ function applyGameTheme(t){ document.body.classList.toggle('theme-light', t==='l
 var GAME_UI=(function(){
   try{
     var q=new URLSearchParams(location.search).get('ui');
-    if(q==='old'||q==='new'){ try{ localStorage.setItem('chat_ui',q); }catch(e){} return q; }
+    if(q==='old'||q==='new'||q==='neo'||q==='apple'){ try{ localStorage.setItem('chat_ui',q); }catch(e){} return q; }
   }catch(e){}
-  try{ return localStorage.getItem('chat_ui')==='old'?'old':'new'; }catch(e){ return 'new'; }
+  try{ var v=localStorage.getItem('chat_ui'); return (v==='old'||v==='neo'||v==='apple')?v:'new'; }catch(e){ return 'new'; }
 })();
-function applyGameUi(){ try{ document.body.classList.toggle('ui-m3', GAME_UI!=='old'); }catch(e){} }
+function applyGameUi(){ try{
+  document.body.classList.toggle('ui-m3', GAME_UI==='new');
+  document.body.classList.toggle('ui-apple', GAME_UI==='apple');
+}catch(e){} }
 applyGameUi();
 applyGameTheme(params.get('theme')==='light'?'light':'dark');
 window.addEventListener('message',e=>{ if(e.data&&e.data.type==='theme') applyGameTheme(e.data.theme); });

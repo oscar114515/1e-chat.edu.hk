@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-p5HA8mmFgSnSru8Wq9/J77FrI6oEX0FKUG5SumrV1DU=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';form-action 'none';script-src 'self' 'sha256-9AA7nByd+31Eb6DQe4rp1VAH6nN11S0NRHTlXAmRmHY=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
 <!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
 <link rel="stylesheet" href="fa/fa.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -3031,6 +3031,193 @@ body.ui-neo.theme-light .farm-sheet-in{background:#fff !important}
 body.ui-neo .farm-hud .fh-btn{background:rgba(255,255,255,.1);border:1px solid var(--border);border-radius:14px}
 
 
+/* ═══════════════════════════════════════════════════════════════════════
+   v1.40 · 第四種介面風格「蘋果玻璃」（body.ui-apple）
+   仿 Lenso UI／iOS Liquid Glass：柔和多彩漸層背景、毛玻璃懸浮表面、
+   iOS 系統藍主色、大圓角、分段控件、彈性按壓回饋。
+   全部掛在 body.ui-apple 之下；拿掉 class 就回到原本，不影響另外三種。
+   ═══════════════════════════════════════════════════════════════════════ */
+body.ui-apple{
+  --bg-app:#f2f2f7;
+  --bg-header:rgba(255,255,255,.72);
+  --bg-card:rgba(255,255,255,.78);
+  --bg-input:rgba(255,255,255,.9);
+  --text-main:#1c1c1e;--text-sub:#6e6e73;--text-muted:#8e8e93;
+  --border:rgba(60,60,67,.1);--border-strong:rgba(60,60,67,.22);
+  --primary:#007aff;--primary-2:#5ac8fa;--danger:#ff3b30;
+  background:
+    radial-gradient(900px 520px at 8% -8%,rgba(0,122,255,.22),transparent 60%),
+    radial-gradient(820px 480px at 100% 0%,rgba(175,82,222,.2),transparent 58%),
+    radial-gradient(760px 460px at 50% 108%,rgba(90,200,250,.22),transparent 62%),
+    #f2f2f7 !important;
+  background-attachment:fixed !important;
+  color:var(--text-main);
+}
+body.ui-apple.theme-light{
+  --bg-app:#f2f2f7;
+  --bg-header:rgba(255,255,255,.74);
+  --bg-card:rgba(255,255,255,.8);
+  --bg-input:rgba(255,255,255,.92);
+  --text-main:#1c1c1e;--text-sub:#6e6e73;--text-muted:#8e8e93;
+  --border:rgba(60,60,67,.1);--border-strong:rgba(60,60,67,.22);
+  background:
+    radial-gradient(900px 520px at 8% -8%,rgba(0,122,255,.22),transparent 60%),
+    radial-gradient(820px 480px at 100% 0%,rgba(175,82,222,.2),transparent 58%),
+    radial-gradient(760px 460px at 50% 108%,rgba(90,200,250,.22),transparent 62%),
+    #f2f2f7 !important;
+  background-attachment:fixed !important;
+}
+body.ui-apple:not(.theme-light){
+  --bg-app:#1c1c1e;
+  --bg-header:rgba(44,44,46,.72);
+  --bg-card:rgba(44,44,46,.76);
+  --bg-input:rgba(58,58,60,.86);
+  --text-main:#f2f2f7;--text-sub:#aeaeb2;--text-muted:#8e8e93;
+  --border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.22);
+  --primary:#0a84ff;--primary-2:#64d2ff;--danger:#ff453a;
+  background:
+    radial-gradient(900px 520px at 8% -8%,rgba(10,132,255,.26),transparent 60%),
+    radial-gradient(820px 480px at 100% 0%,rgba(175,82,222,.22),transparent 58%),
+    radial-gradient(760px 460px at 50% 108%,rgba(100,210,255,.2),transparent 62%),
+    #1c1c1e !important;
+  background-attachment:fixed !important;
+}
+/* 頂欄：毛玻璃 + 圓角底 */
+body.ui-apple header{
+  background:var(--bg-header);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border-bottom:1px solid var(--border);border-radius:0 0 20px 20px;
+}
+body.ui-apple .hbtn{
+  background:var(--bg-input);border:1px solid var(--border);border-radius:12px;
+  transition:transform .18s cubic-bezier(.2,.8,.3,1),background .18s;
+}
+body.ui-apple .hbtn:active{transform:scale(.92)}
+/* 卡片：懸浮毛玻璃 */
+body.ui-apple .card,body.ui-apple .realname-card,body.ui-apple .ban-block,
+body.ui-apple .profile-card,body.ui-apple .sn-card{
+  background:var(--bg-card);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  border:1px solid var(--border);border-radius:22px;
+  box-shadow:0 10px 34px rgba(0,0,0,.1);
+}
+body.ui-apple:not(.theme-light) .card,body.ui-apple:not(.theme-light) .realname-card,
+body.ui-apple:not(.theme-light) .profile-card,body.ui-apple:not(.theme-light) .sn-card{
+  box-shadow:0 12px 36px rgba(0,0,0,.4);
+}
+/* 訊息氣泡 */
+body.ui-apple .bubble{border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+body.ui-apple .msg.me .bubble{
+  border-bottom-right-radius:7px;
+  background:linear-gradient(135deg,#0a84ff,#007aff) !important;color:#fff !important;
+  box-shadow:0 4px 14px rgba(0,122,255,.28);
+}
+body.ui-apple.theme-light .msg.me .bubble{background:linear-gradient(135deg,#0a84ff,#007aff) !important}
+body.ui-apple .msg:not(.me) .bubble{border-bottom-left-radius:7px;background:var(--bg-card) !important}
+/* 全頁子頁 */
+body.ui-apple .fullPage{background:var(--bg-app) !important;backdrop-filter:none}
+body.ui-apple .fp-header{
+  background:var(--bg-header);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border-bottom:1px solid var(--border);
+}
+body.ui-apple .fp-back{background:var(--bg-input);border:1px solid var(--border);border-radius:12px}
+body.ui-apple .fp-title{font-weight:600;letter-spacing:.2px}
+/* 按鈕：iOS 藍 + 彈性 */
+body.ui-apple .btn-primary,body.ui-apple .btn-ok{
+  background:linear-gradient(135deg,#0a84ff,#007aff) !important;
+  border:none !important;color:#fff !important;border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,122,255,.3);
+  transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .18s;
+}
+body.ui-apple .btn-primary:active,body.ui-apple .btn-ok:active{transform:scale(.96);box-shadow:0 4px 12px rgba(0,122,255,.3)}
+body.ui-apple .btn-ghost,body.ui-apple .btn-warn{
+  background:var(--bg-input) !important;border:1px solid var(--border) !important;
+  color:var(--primary) !important;border-radius:14px;
+  transition:transform .18s cubic-bezier(.2,.8,.3,1);
+}
+body.ui-apple .btn-ghost:active,body.ui-apple .btn-warn:active{transform:scale(.96)}
+body.ui-apple .btn-danger{background:#ff3b30 !important;border:none !important;border-radius:14px;color:#fff !important}
+/* 輸入框 */
+body.ui-apple input[type=text],body.ui-apple input[type=password],body.ui-apple textarea,body.ui-apple select{
+  background:var(--bg-input) !important;border:1px solid var(--border) !important;
+  border-radius:12px !important;color:var(--text-main) !important;
+}
+body.ui-apple input:focus,body.ui-apple textarea:focus,body.ui-apple select:focus{
+  border-color:rgba(0,122,255,.7) !important;
+  box-shadow:0 0 0 4px rgba(0,122,255,.16) !important;outline:none !important;
+}
+/* 分段控件（外觀頁深淺色）：iOS Segmented Control */
+body.ui-apple .ap-themes{background:var(--bg-input);border-radius:12px;padding:4px;gap:4px;border:1px solid var(--border)}
+body.ui-apple .ap-theme{border:none;border-radius:9px;box-shadow:none;background:transparent;color:var(--text-sub);transition:all .2s}
+body.ui-apple .ap-theme.on{background:var(--bg-card);color:var(--text-main);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+/* 群聊／私聊全螢幕 */
+body.ui-apple #privateChatScreen{background:var(--bg-app) !important}
+body.ui-apple #privateChatScreen .pc-header{
+  background:var(--bg-header);
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border);
+}
+body.ui-apple #privateChatScreen .pc-input-bar{
+  background:var(--bg-header);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+}
+body.ui-apple #privateChatScreen .pc-input-bar input{border-radius:20px !important}
+body.ui-apple #privateChatScreen .pc-input-bar>button[data-action="submitGroupMessage"],
+body.ui-apple #privateChatScreen .pc-input-bar>button[data-action="submitAIPrivateMessage"]{
+  background:linear-gradient(135deg,#0a84ff,#007aff) !important;border-radius:50% !important;
+  box-shadow:0 6px 16px rgba(0,122,255,.38);
+}
+/* 選單／彈層 */
+body.ui-apple #moreMenu{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:18px;
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:0 18px 44px rgba(0,0,0,.22);
+}
+body.ui-apple .sheet-in,body.ui-apple .sn-card{background:var(--bg-card) !important}
+/* 登入頁 */
+body.ui-apple #loginCard,body.ui-apple .login-card{
+  background:var(--bg-card) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  border:1px solid var(--border) !important;border-radius:28px !important;
+  box-shadow:0 26px 70px rgba(0,0,0,.16),0 0 0 1px rgba(255,255,255,.3) inset !important;
+}
+body.ui-apple:not(.theme-light) #loginCard,body.ui-apple:not(.theme-light) .login-card{
+  box-shadow:0 26px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08) inset !important;
+}
+body.ui-apple .lg-label{display:block;font-size:12px;font-weight:600;color:var(--text-sub);margin:0 0 6px 2px}
+body.ui-apple #loginScreen .lg-input{
+  display:block;width:100%;box-sizing:border-box;height:50px;padding:0 16px;
+  border-radius:12px !important;border:1px solid var(--border) !important;
+  background:rgba(120,120,128,.08) !important;box-shadow:none !important;
+  color:var(--text-main);font-size:15px;font-family:inherit;outline:none;
+}
+body.ui-apple #loginScreen .lg-input::placeholder{color:var(--text-muted)}
+body.ui-apple #loginScreen .lg-input:focus{border-color:rgba(0,122,255,.7) !important;box-shadow:0 0 0 4px rgba(0,122,255,.14) !important}
+body.ui-apple #loginBtn{
+  background:linear-gradient(135deg,#0a84ff,#007aff) !important;border:none !important;
+  border-radius:14px !important;color:#fff !important;font-weight:600 !important;
+  box-shadow:0 10px 24px rgba(0,122,255,.32);
+  transition:transform .18s cubic-bezier(.2,.8,.3,1);
+}
+body.ui-apple #loginBtn:active{transform:scale(.97)}
+body.ui-apple #feedbackToggle{color:var(--primary);border-radius:12px;font-weight:500}
+/* 農場 */
+body.ui-apple .farm-sheet-in{background:var(--bg-card) !important;border:1px solid var(--border)}
+body.ui-apple .farm-hud .fh-btn{background:var(--bg-input);border:1px solid var(--border);border-radius:14px}
+/* 底欄：毛玻璃 */
+body.ui-apple #bottomNav{
+  background:var(--bg-header);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border-top:1px solid var(--border);
+}
+body.ui-apple #bottomNav .nav-item.on{color:var(--primary)}
+body.ui-apple #bottomNav .nav-item:active{transform:scale(.94)}
+/* 設定頁風格色塊 */
+body.ui-apple .ap-dot.ap-apple{background:linear-gradient(135deg,#0a84ff,#af52de,#5ac8fa)}
+
+
 /* 瘦身：原本 56px 輸入框和 48px 登入鍵在手機上太肥 */
 #loginCard{padding:24px 20px;max-width:360px}
 #loginBtn{padding:10px}
@@ -3561,19 +3748,20 @@ let feedbackMode='login';
 let uiMode=(function(){
   try{
     const q=new URLSearchParams(location.search).get('ui');
-    if(q==='old'||q==='new'||q==='neo'){ localStorage.setItem('chat_ui',q); return q; }
+    if(q==='old'||q==='new'||q==='neo'||q==='apple'){ localStorage.setItem('chat_ui',q); return q; }
   }catch(e){}
-  try{ const v=localStorage.getItem('chat_ui'); return (v==='old'||v==='neo')?v:'new'; }catch(e){ return 'new'; }
+  try{ const v=localStorage.getItem('chat_ui'); return (v==='old'||v==='neo'||v==='apple')?v:'new'; }catch(e){ return 'new'; }
 })();
 function applyUiMode(){
   try{
     document.body.classList.toggle('ui-m3',uiMode==='new');
     document.body.classList.toggle('ui-neo',uiMode==='neo');
+    document.body.classList.toggle('ui-apple',uiMode==='apple');
     document.documentElement.setAttribute('data-ui',uiMode);
   }catch(e){}
 }
 function setUiMode(m){
-  uiMode=(m==='old'||m==='neo')?m:'new';
+  uiMode=(m==='old'||m==='neo'||m==='apple')?m:'new';
   try{ localStorage.setItem('chat_ui',uiMode); }catch(e){}
   applyUiMode();
 }
@@ -7391,7 +7579,7 @@ function openGames(roomId,gameKey){
   ov=document.createElement('div');
   ov.id='gamesOverlay';
   let url='game.html?u='+encodeURIComponent(me.username)+'&theme='+encodeURIComponent(theme==='light'?'light':'dark')
-    +'&ui='+encodeURIComponent(uiMode==='old'?'old':'new')
+    +'&ui='+encodeURIComponent(uiMode)
     +'&v='+encodeURIComponent(CURRENT_VERSION||'');
   if(roomId)url+='&room='+encodeURIComponent(roomId);
   if(gameKey)url+='&game='+encodeURIComponent(gameKey);
@@ -13768,14 +13956,15 @@ function verPaint(){
       ${list.length?`<button class="vlink" data-action="verAll">${allOpen?'全部收起':'全部展開'}</button>`:''}</div>
     <div class="verlist">${list.length?list.map((v,i)=>verRow(v,i===0)).join(''):'<div class="empty">暫時沒有記錄</div>'}</div>`;
 }
-function uiStyleName(m){ return m==='old'?'經典':(m==='neo'?'玻璃霓虹':'Google 風'); }
+function uiStyleName(m){ return m==='old'?'經典':(m==='neo'?'玻璃霓虹':(m==='apple'?'蘋果玻璃':'Google 風')); }
 /* v1.40.1 外觀頁：頂欄三點直接打開。以前三點第一項是「設定」，一點就跳去個人主頁，
    用戶覺得沒有道理；現在三點給的是真正的外觀設定（風格＋深淺色），不再亂跳。 */
 async function openAppearancePage(){
   const styles=[
     ['old','經典','原來的 v1.39 樣式'],
     ['new','Google 風','Material Design 3'],
-    ['neo','玻璃霓虹','半透明玻璃＋紫青光暈（新增）']
+    ['neo','玻璃霓虹','半透明玻璃＋紫青光暈'],
+    ['apple','蘋果玻璃','iOS 毛玻璃＋多彩漸層（新增）']
   ];
   const list=styles.map(s=>'<button class="ap-opt'+(uiMode===s[0]?' on':'')+'" data-action="setUiStyle" data-arg="'+s[0]+'">'
     +'<span class="ap-dot ap-'+s[0]+'"></span>'
