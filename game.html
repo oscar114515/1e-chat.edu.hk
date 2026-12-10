@@ -829,6 +829,158 @@ body.ui-apple .seg button.sel{
   background:linear-gradient(135deg,#0a84ff,#007aff) !important;
   color:#fff !important;border-color:transparent !important;
 }
+/* v1.40.1 · 第五種風格「WhatsApp」— 小遊戲頁：米黃底 + 青綠主色 */
+body.ui-wa{--wa-bg:#efeae2;--wa-card:#fff;--wa-line:#e3ddd2;--wa-text:#111b21;--wa-sub:#667781;--wa-green:#00a884}
+body.ui-wa:not(.theme-light){--wa-bg:#0b141a;--wa-card:#233138;--wa-line:#33434c;--wa-text:#e9edef;--wa-sub:#aebac1}
+body.ui-wa #app{background:var(--wa-bg) !important}
+body.ui-wa .wrap{background:transparent !important;border:0 !important}
+body.ui-wa .topbar{background:#00a884 !important;border-bottom:0 !important}
+body.ui-wa .topbar h1{color:#fff !important;text-shadow:none}
+body.ui-wa .back-btn{background:rgba(255,255,255,.18) !important;color:#fff !important;border:0 !important;border-radius:10px}
+body.ui-wa .netbadge{background:rgba(255,255,255,.18) !important;color:#fff !important;border:0 !important;border-radius:999px}
+body.ui-wa .catbar button{background:var(--wa-card) !important;color:var(--wa-sub) !important;border:1px solid var(--wa-line) !important;border-radius:999px}
+body.ui-wa .catbar button.sel{background:var(--wa-green) !important;color:#fff !important;border-color:transparent !important}
+body.ui-wa .catdesc{color:var(--wa-sub)}
+body.ui-wa .gcard,body.ui-wa .pitem,body.ui-wa .card,body.ui-wa .room,body.ui-wa .rline{
+  background:var(--wa-card) !important;border:1px solid var(--wa-line) !important;border-radius:12px !important;
+}
+body.ui-wa .gcard .gname{color:var(--wa-text)}
+body.ui-wa .gcard .gmeta{color:var(--wa-sub)}
+body.ui-wa .btn{background:var(--wa-green) !important;color:#fff !important;border:0 !important;border-radius:10px !important}
+body.ui-wa .btn.ghost{background:var(--wa-card) !important;color:var(--wa-green) !important;border:1px solid var(--wa-green) !important}
+body.ui-wa .btn.danger{background:#e63946 !important;box-shadow:none}
+body.ui-wa input:not([type=checkbox]):not([type=radio]):not([type=range]),
+body.ui-wa textarea,body.ui-wa select{
+  background:var(--wa-card) !important;border:1px solid var(--wa-line) !important;color:var(--wa-text) !important;border-radius:10px;
+}
+body.ui-wa .sheet .inner{background:var(--wa-card) !important;border-radius:16px}
+body.ui-wa .sheet h3{color:var(--wa-text)}
+body.ui-wa .sheet .desc{color:var(--wa-sub)}
+body.ui-wa .row{border-top:1px solid var(--wa-line)}
+body.ui-wa .row .lbl{color:var(--wa-text)}
+body.ui-wa .seg button{background:var(--wa-card) !important;border:1px solid var(--wa-line) !important;color:var(--wa-sub) !important;border-radius:999px}
+body.ui-wa .seg button.sel{background:var(--wa-green) !important;color:#fff !important;border-color:transparent !important}
+
+/* v1.40.1 · 新增四種風格同步到小遊戲頁 */
+/* ① 點陣位圖 */
+body.ui-bmp{--x-bg:#f4f2ec;--x-card:#fff;--x-line:#1a1a1a;--x-text:#141414;--x-sub:#555;--x-pri:#e8422c;font-family:"SFMono-Regular",Consolas,monospace}
+body.ui-bmp:not(.theme-light){--x-bg:#16181c;--x-card:#202329;--x-line:#e8e6df;--x-text:#f2f0e9;--x-sub:#b9bcc4}
+body.ui-bmp #app{background:var(--x-bg) !important;background-image:radial-gradient(rgba(128,128,128,.25) 1px,transparent 1px) !important;background-size:16px 16px !important}
+body.ui-bmp .wrap{background:transparent !important;border:0}
+body.ui-bmp .topbar{background:var(--x-card) !important;border-bottom:2px solid var(--x-line) !important}
+body.ui-bmp .topbar h1{color:var(--x-text) !important;text-shadow:none;letter-spacing:.06em}
+body.ui-bmp .back-btn{background:var(--x-card) !important;color:var(--x-text) !important;border:1.5px solid var(--x-line) !important;border-radius:2px}
+body.ui-bmp .netbadge{background:var(--x-card) !important;color:var(--x-text) !important;border:1.5px solid var(--x-line) !important;border-radius:2px}
+body.ui-bmp .catbar button{background:var(--x-card) !important;color:var(--x-sub) !important;border:1.5px solid var(--x-line) !important;border-radius:2px}
+body.ui-bmp .catbar button.sel{background:var(--x-text) !important;color:var(--x-bg) !important}
+body.ui-bmp .catdesc{color:var(--x-sub)}
+body.ui-bmp .gcard,body.ui-bmp .pitem,body.ui-bmp .card,body.ui-bmp .room,body.ui-bmp .rline{background:var(--x-card) !important;border:1.5px solid var(--x-line) !important;border-radius:2px !important;box-shadow:3px 3px 0 var(--x-pri) !important}
+body.ui-bmp .gcard .gname{color:var(--x-text)}
+body.ui-bmp .gcard .gmeta{color:var(--x-sub)}
+body.ui-bmp .btn{background:var(--x-text) !important;color:var(--x-bg) !important;border:1.5px solid var(--x-line) !important;border-radius:2px !important;box-shadow:3px 3px 0 var(--x-pri) !important}
+body.ui-bmp .btn.ghost{background:var(--x-card) !important;color:var(--x-text) !important;box-shadow:none}
+body.ui-bmp .btn.danger{background:#e8422c !important;color:#fff !important;box-shadow:none}
+body.ui-bmp input:not([type=checkbox]):not([type=radio]):not([type=range]),body.ui-bmp textarea,body.ui-bmp select{background:var(--x-card) !important;border:1.5px solid var(--x-line) !important;color:var(--x-text) !important;border-radius:2px}
+body.ui-bmp .sheet .inner{background:var(--x-card) !important;border:1.5px solid var(--x-line);border-radius:2px}
+body.ui-bmp .sheet h3{color:var(--x-text)}
+body.ui-bmp .sheet .desc{color:var(--x-sub)}
+body.ui-bmp .row{border-top:1px solid var(--x-line)}
+body.ui-bmp .row .lbl{color:var(--x-text)}
+body.ui-bmp .seg button{background:var(--x-card) !important;border:1.5px solid var(--x-line) !important;color:var(--x-sub) !important;border-radius:2px}
+body.ui-bmp .seg button.sel{background:var(--x-text) !important;color:var(--x-bg) !important}
+/* ② 玻璃擬態 */
+body.ui-glass{--x-bg:#ebe4dc;--x-card:rgba(255,255,255,.5);--x-line:rgba(255,255,255,.8);--x-text:#2b2420;--x-sub:#6d6055;--x-pri:#e0763a}
+body.ui-glass:not(.theme-light){--x-bg:#1a1614;--x-card:rgba(66,55,48,.55);--x-line:rgba(255,255,255,.18);--x-text:#f8efe4;--x-sub:#cbb9a8}
+body.ui-glass #app{background:var(--x-bg) !important;background-image:radial-gradient(680px 460px at 6% -4%,rgba(246,185,140,.85),transparent 60%),radial-gradient(760px 520px at 104% 10%,rgba(237,161,115,.7),transparent 58%) !important;background-attachment:fixed !important}
+body.ui-glass .wrap{background:transparent !important;border:0}
+body.ui-glass .topbar{background:var(--x-card) !important;border-bottom:1px solid var(--x-line) !important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+body.ui-glass .topbar h1{color:var(--x-text) !important;text-shadow:none}
+body.ui-glass .back-btn{background:var(--x-card) !important;color:var(--x-text) !important;border:1px solid var(--x-line) !important;border-radius:12px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.ui-glass .netbadge{background:var(--x-card) !important;color:var(--x-text) !important;border:1px solid var(--x-line) !important;border-radius:12px}
+body.ui-glass .catbar button{background:var(--x-card) !important;color:var(--x-sub) !important;border:1px solid var(--x-line) !important;border-radius:12px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.ui-glass .catbar button.sel{background:var(--x-pri) !important;color:#fff !important;border-color:transparent !important}
+body.ui-glass .catdesc{color:var(--x-sub)}
+body.ui-glass .gcard,body.ui-glass .pitem,body.ui-glass .card,body.ui-glass .room,body.ui-glass .rline{
+  background:var(--x-card) !important;border:1px solid var(--x-line) !important;border-radius:20px !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
+  box-shadow:0 10px 28px -12px rgba(90,58,34,.4),inset 0 1px 0 rgba(255,255,255,.85) !important;
+}
+body.ui-glass .gcard .gname{color:var(--x-text)}
+body.ui-glass .gcard .gmeta{color:var(--x-sub)}
+body.ui-glass .btn{background:linear-gradient(180deg,#f3a469,#e0763a) !important;color:#fff !important;border:1px solid rgba(255,255,255,.7) !important;border-radius:14px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 18px -8px rgba(224,118,58,.8) !important}
+body.ui-glass .btn.ghost{background:var(--x-card) !important;color:var(--x-pri) !important;border:1px solid var(--x-line) !important;box-shadow:none}
+body.ui-glass .btn.danger{background:#d9534f !important;color:#fff !important;box-shadow:none}
+body.ui-glass input:not([type=checkbox]):not([type=radio]):not([type=range]),body.ui-glass textarea,body.ui-glass select{background:rgba(255,255,255,.6) !important;border:1px solid var(--x-line) !important;color:var(--x-text) !important;border-radius:13px}
+body.ui-glass .sheet .inner{background:var(--x-card) !important;border:1px solid var(--x-line);border-radius:22px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+body.ui-glass .sheet h3{color:var(--x-text)}
+body.ui-glass .sheet .desc{color:var(--x-sub)}
+body.ui-glass .row{border-top:1px solid var(--x-line)}
+body.ui-glass .row .lbl{color:var(--x-text)}
+body.ui-glass .seg button{background:var(--x-card) !important;border:1px solid var(--x-line) !important;color:var(--x-sub) !important;border-radius:12px}
+body.ui-glass .seg button.sel{background:var(--x-pri) !important;color:#fff !important;border-color:transparent !important}
+
+/* ③ 新擬物 */
+body.ui-neu{--x-bg:#ece9e3;--x-card:#f0ede7;--x-line:#dcd7cd;--x-text:#2b2823;--x-sub:#6c665c;--x-pri:#2547d0;--x-hi:rgba(255,255,255,.95);--x-sh:rgba(176,167,150,.55)}
+body.ui-neu:not(.theme-light){--x-bg:#22242a;--x-card:#262930;--x-line:#32353d;--x-text:#eceaf4;--x-sub:#a8adbb;--x-hi:rgba(255,255,255,.07);--x-sh:rgba(0,0,0,.55)}
+body.ui-neu #app{background:var(--x-bg) !important}
+body.ui-neu .wrap{background:transparent !important;border:0}
+body.ui-neu .topbar{background:var(--x-bg) !important;border-bottom:none !important;box-shadow:0 4px 12px -8px var(--x-sh)}
+body.ui-neu .topbar h1{color:var(--x-text) !important;text-shadow:none}
+body.ui-neu .back-btn{background:var(--x-card) !important;color:var(--x-text) !important;border:0 !important;border-radius:13px;box-shadow:4px 4px 9px var(--x-sh),-4px -4px 9px var(--x-hi)}
+body.ui-neu .netbadge{background:var(--x-card) !important;color:var(--x-text) !important;border:0 !important;border-radius:13px;box-shadow:3px 3px 7px var(--x-sh),-3px -3px 7px var(--x-hi)}
+body.ui-neu .catbar button{background:var(--x-bg) !important;color:var(--x-sub) !important;border:0 !important;border-radius:13px;box-shadow:3px 3px 7px var(--x-sh),-3px -3px 7px var(--x-hi)}
+body.ui-neu .catbar button.sel{background:var(--x-pri) !important;color:#fff !important;box-shadow:3px 3px 8px var(--x-sh)}
+body.ui-neu .catdesc{color:var(--x-sub)}
+body.ui-neu .gcard,body.ui-neu .pitem,body.ui-neu .card,body.ui-neu .room,body.ui-neu .rline{
+  background:var(--x-card) !important;border:0 !important;border-radius:16px !important;
+  box-shadow:6px 6px 14px var(--x-sh),-6px -6px 14px var(--x-hi) !important;
+}
+body.ui-neu .gcard .gname{color:var(--x-text)}
+body.ui-neu .gcard .gmeta{color:var(--x-sub)}
+body.ui-neu .btn{background:var(--x-pri) !important;color:#fff !important;border:0 !important;border-radius:14px !important;box-shadow:4px 4px 10px var(--x-sh),-4px -4px 10px var(--x-hi) !important}
+body.ui-neu .btn:active{box-shadow:inset 3px 3px 7px rgba(0,0,0,.3),inset -3px -3px 7px rgba(255,255,255,.25) !important}
+body.ui-neu .btn.ghost{background:var(--x-bg) !important;color:var(--x-text) !important;box-shadow:3px 3px 8px var(--x-sh),-3px -3px 8px var(--x-hi)}
+body.ui-neu .btn.danger{background:#c94a4a !important;color:#fff !important;box-shadow:3px 3px 8px var(--x-sh)}
+body.ui-neu input:not([type=checkbox]):not([type=radio]):not([type=range]),body.ui-neu textarea,body.ui-neu select{background:var(--x-card) !important;border:0 !important;color:var(--x-text) !important;border-radius:13px;box-shadow:inset 3px 3px 7px var(--x-sh),inset -3px -3px 7px var(--x-hi)}
+body.ui-neu .sheet .inner{background:var(--x-card) !important;border:0;border-radius:20px;box-shadow:6px 6px 16px var(--x-sh),-6px -6px 16px var(--x-hi)}
+body.ui-neu .sheet h3{color:var(--x-text)}
+body.ui-neu .sheet .desc{color:var(--x-sub)}
+body.ui-neu .row{border-top:1px solid var(--x-line)}
+body.ui-neu .row .lbl{color:var(--x-text)}
+body.ui-neu .seg button{background:var(--x-bg) !important;border:0 !important;color:var(--x-sub) !important;border-radius:12px;box-shadow:3px 3px 7px var(--x-sh),-3px -3px 7px var(--x-hi)}
+body.ui-neu .seg button.sel{background:var(--x-pri) !important;color:#fff !important;box-shadow:3px 3px 8px var(--x-sh)}
+
+/* ④ 野獸派 */
+body.ui-brutal{--x-bg:#f2efe6;--x-card:#fff;--x-line:#111;--x-text:#0d0d0d;--x-sub:#3a3a36;--x-pri:#f5c518;--x-acc:#a8c8e8}
+body.ui-brutal:not(.theme-light){--x-bg:#141414;--x-card:#232323;--x-line:#f2efe6;--x-text:#faf7ee;--x-sub:#bcb9b0}
+body.ui-brutal #app{background:var(--x-bg) !important}
+body.ui-brutal .wrap{background:transparent !important;border:0}
+body.ui-brutal .topbar{background:var(--x-bg) !important;border-bottom:2.5px solid var(--x-line) !important}
+body.ui-brutal .topbar h1{color:var(--x-text) !important;text-shadow:none;font-weight:900;letter-spacing:-.01em}
+body.ui-brutal .back-btn{background:var(--x-pri) !important;color:#0d0d0d !important;border:2.5px solid var(--x-line) !important;border-radius:8px;font-weight:800;box-shadow:3px 3px 0 var(--x-line)}
+body.ui-brutal .netbadge{background:var(--x-card) !important;color:var(--x-text) !important;border:2.5px solid var(--x-line) !important;border-radius:8px}
+body.ui-brutal .catbar button{background:var(--x-card) !important;color:var(--x-text) !important;border:2.5px solid var(--x-line) !important;border-radius:8px;font-weight:800}
+body.ui-brutal .catbar button.sel{background:var(--x-pri) !important;color:#0d0d0d !important;box-shadow:3px 3px 0 var(--x-line)}
+body.ui-brutal .catdesc{color:var(--x-sub)}
+body.ui-brutal .gcard,body.ui-brutal .pitem,body.ui-brutal .card,body.ui-brutal .room,body.ui-brutal .rline{
+  background:var(--x-card) !important;border:2.5px solid var(--x-line) !important;border-radius:10px !important;
+  box-shadow:4px 4px 0 var(--x-line) !important;
+}
+body.ui-brutal .gcard .gname{color:var(--x-text);font-weight:800}
+body.ui-brutal .gcard .gmeta{color:var(--x-sub)}
+body.ui-brutal .btn{background:var(--x-pri) !important;color:#0d0d0d !important;border:2.5px solid var(--x-line) !important;border-radius:9px !important;font-weight:800;box-shadow:4px 4px 0 var(--x-line) !important}
+body.ui-brutal .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--x-line) !important}
+body.ui-brutal .btn.ghost{background:var(--x-card) !important;color:var(--x-text) !important;box-shadow:4px 4px 0 var(--x-line) !important}
+body.ui-brutal .btn.danger{background:#111 !important;color:#fff !important}
+body.ui-brutal:not(.theme-light) .btn.danger{background:#f2efe6 !important;color:#111 !important}
+body.ui-brutal input:not([type=checkbox]):not([type=radio]):not([type=range]),body.ui-brutal textarea,body.ui-brutal select{background:var(--x-card) !important;border:2.5px solid var(--x-line) !important;color:var(--x-text) !important;border-radius:9px}
+body.ui-brutal .sheet .inner{background:var(--x-card) !important;border:2.5px solid var(--x-line);border-radius:12px;box-shadow:6px 6px 0 var(--x-line)}
+body.ui-brutal .sheet h3{color:var(--x-text);font-weight:900}
+body.ui-brutal .sheet .desc{color:var(--x-sub)}
+body.ui-brutal .row{border-top:2px solid var(--x-line)}
+body.ui-brutal .row .lbl{color:var(--x-text)}
+body.ui-brutal .seg button{background:var(--x-card) !important;border:2.5px solid var(--x-line) !important;color:var(--x-text) !important;border-radius:8px;font-weight:800}
+body.ui-brutal .seg button.sel{background:var(--x-pri) !important;color:#0d0d0d !important}
 </style>
 </head>
 <body data-page-node-id="o2XBarVikIbNEfUtNXqDJz">
@@ -837,7 +989,7 @@ body.ui-apple .seg button.sel{
   <symbol id="i-alert" viewBox="0 0 24 24" data-page-node-id="Tc9hsqUi5q3aOLUiY24gO0"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3" data-page-node-id="Mq4ech5dAHEmL8C0HfUTCR"/><path d="M12 9v4M12 17h.01" data-page-node-id="AcfnD2HVAhOxhAFcXD9x6d"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24" data-page-node-id="ZruYAfOAvVdIU1sm2LJqPV"><rect x="3" y="3" width="18" height="18" rx="3" data-page-node-id="YLdo6czJxx0XQDSwmAZCUS"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18" data-page-node-id="qvTADIgVvKL8gsjHkip2im"/></symbol>
   <symbol id="i-gomoku" viewBox="0 0 24 24" data-page-node-id="dYV4D5SPwXXojeN8yA2fYY"><circle cx="8" cy="8" r="3.2" data-page-node-id="zKCDLEdcgWwcRRrrcLLD3X"/><circle cx="16" cy="16" r="3.2" data-page-node-id="MYhzsaV2bUHkLllOLVpk6G"/></symbol>
-<symbol id="i-ludo" viewBox="0 0 24 24" data-page-node-id="Z0HPW5qHmDu6rXrWXAfTjR"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" data-page-node-id="RRhFsk9wB29GxZfaPOvsav"/></symbol><symbol id="i-uno" viewBox="0 0 24 24" data-page-node-id="fVryA3FJRb6WAE4FA7voBt"><rect x="3" y="7" width="13" height="14" rx="2" data-page-node-id="9WclD6iWTmAAqXqUvLKo7T"/><path d="M7 4.5A2 2 0 0 1 9 3h8a3 3 0 0 1 3 3v9a2 2 0 0 1-1.5 1.94" data-page-node-id="enDvLfWUdmmroviVK9kBdk"/></symbol><symbol id="i-xiangqi" viewBox="0 0 24 24" data-page-node-id="7sFKjT3FnHYLOIZ2R1HVa6"><circle cx="12" cy="12" r="9" data-page-node-id="jh1xZxknbZSRADRJVO1fRU"/><path d="M12 7.5v9M7.5 12h9" data-page-node-id="hy42RZ0D8naf3fyA1MGZjW"/><circle cx="12" cy="12" r="3.2" data-page-node-id="jXh33pWEv9E1zAwFv3JjA9"/></symbol><symbol id="i-chess" viewBox="0 0 24 24" data-page-node-id="jnkwhbkzjjfHbrDxL673iM"><path d="M6 20h12M8 20l.8-3h6.4l.8 3" data-page-node-id="rBX6Z2xn02c3llihhZAqld"/><path d="M10 17v-3.6A4 4 0 0 1 8.6 10c0-1.6 1.2-2.6 1.6-3.4A2.4 2.4 0 0 1 12 4a2.4 2.4 0 0 1 1.8 2.6c.4.8 1.6 1.8 1.6 3.4A4 4 0 0 1 14 13.4V17" data-page-node-id="8NMV6VCpwBQaQgwkrVwKn0"/></symbol><symbol id="i-go" viewBox="0 0 24 24" data-page-node-id="oRwxMNNIb4p9mfoqQaoJac"><rect x="3" y="3" width="18" height="18" rx="2" data-page-node-id="AMr6NN4eEgf5MvVAUH7aUo"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" data-page-node-id="BPaodNQhdnicpjFqKgzNrl"/><circle cx="15" cy="9" r="2.4" fill="currentColor" data-page-node-id="BNPBwcxJ18xGSyNHv1LovC"/></symbol><symbol id="i-checkers" viewBox="0 0 24 24" data-page-node-id="QC05rWUM6HUQbwfqpC8AeH"><circle cx="8" cy="8" r="3.3" data-page-node-id="h4CU2f3BrliyyEdp4iucB0"/><circle cx="16" cy="8" r="3.3" data-page-node-id="bpnyZzRzDHTFzqEM8O4zO4"/><circle cx="8" cy="16" r="3.3" data-page-node-id="OMYCCnuYqR73VEnszL1S9y"/><circle cx="16" cy="16" r="3.3" fill="currentColor" data-page-node-id="zBbWUPWTR622UULfV79tuA"/></symbol><symbol id="i-doushou" viewBox="0 0 24 24" data-page-node-id="QtNaUkudj19WQlpLBScpKc"><ellipse cx="12" cy="16" rx="3.6" ry="3" data-page-node-id="czbuwgeyXb1xAnjL6NvePt"/><path d="M8.8 13.4A2.6 2.6 0 1 1 6.6 9a2.5 2.5 0 0 1 2.6-3.6A2.5 2.5 0 0 1 12 3.4a2.5 2.5 0 0 1 2.8 2A2.5 2.5 0 0 1 17.4 9a2.6 2.6 0 1 1-2.2 4.4" data-page-node-id="Hr5aT2tRnkjFfiVS9BEAXf"/></symbol><symbol id="i-konglok" viewBox="0 0 24 24" data-page-node-id="1iGBaGiHQr7vicInV5Qiaf"><rect x="3" y="3" width="18" height="18" rx="3" data-page-node-id="yEAX1RVVKlEkf3pII9fyOt"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" data-page-node-id="DW4nIfhjPFJKLEomeQIA83"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" data-page-node-id="8YPOnHBUgXs9TbKIH2u37M"/><path d="M15.5 8.5h-7v7" data-page-node-id="qI336MAvW8lDA6H4zAKHpS"/></symbol><symbol id="i-monopoly" viewBox="0 0 24 24" data-page-node-id="2fYynInvuUv2bDkNyr1f1a"><rect x="2.5" y="6" width="19" height="12" rx="2" data-page-node-id="pOF6MeQb0qWa6QHlhdocdu"/><circle cx="12" cy="12" r="2.6" data-page-node-id="JnCUDf9Q2PAye0dA8VHWTu"/><path d="M6 12h.01M18 12h.01" data-page-node-id="Q0aqY9GF5sbAvwSLWJBFRd"/></symbol><symbol id="i-sanguo" viewBox="0 0 24 24" data-page-node-id="quvsRihDCcRyYBxAAGubkq"><path d="M14.5 3.5 21 10l-3 3-6.5-6.5z" data-page-node-id="OZF0nslEwuYV3zm4CcYFB5"/><path d="M11.5 6.5 3 15v6h6l8.5-8.5" data-page-node-id="TJFiClPRQlaiuUBPVsgdx7"/><path d="M6 18h.01" data-page-node-id="56pWZHKDibok4fL5gcKLC7"/></symbol><symbol id="i-werewolf" viewBox="0 0 24 24" data-page-node-id="fWkoDMU7lyigMRIxTr1px4"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z" data-page-node-id="EQtz67dqCkOgt6TKghmi3S"/><path d="M18.5 3.5 20 6l2.5.6-2 1.6.6 2.5-2.1-1.4" data-page-node-id="wtBA9JhFixtYwIFWuUUCpA"/></symbol><symbol id="i-bomb" viewBox="0 0 24 24" data-page-node-id="C8WNADLFSBng3J4iWrCgRn"><circle cx="11" cy="15" r="6" data-page-node-id="qRhAzWncqLO1822pJnwQlP"/><path d="M16.5 8.5 19 6M17.5 4.5 19 6l1.5-1.5" data-page-node-id="BcceztABIAL7vcrKCplQKk"/><path d="M15.6 9.4a5.5 5.5 0 0 0-4-2.4" data-page-node-id="5Huise6Prxc5rRDKK6mG42"/></symbol><symbol id="i-script" viewBox="0 0 24 24" data-page-node-id="IExx6DsuD7dLE0srSxiwr2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19v20H6.5A2.5 2.5 0 0 1 4 19.5z" data-page-node-id="eRoLsWILQeSsvfEk9G6Ini"/><path d="M4 6.5h15M8 10h7M8 14h5" data-page-node-id="4qbQ744IVB7zIfbfFK9aek"/></symbol><symbol id="i-pictionary" viewBox="0 0 24 24" data-page-node-id="1ykC8cj028o5Xs40xcdifn"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 2-4 2.5 2.5 0 0 1 2-4H19a2 2 0 0 0 2-2 9 9 0 0 0-9-8z" data-page-node-id="rEEoWGJddoohWL4eKob57r"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor" data-page-node-id="FhJF0KsYKrnXyQT5RbuMXu"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor" data-page-node-id="YT9lj7APE3ydTevJdippXM"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor" data-page-node-id="4AaFmF1wxWo8B0LFI2B2TX"/></symbol><symbol id="i-undercover" viewBox="0 0 24 24" data-page-node-id="vRJXtwcwOndyclDWeTWjQN"><path d="M3 3l18 18" data-page-node-id="ruwEetoQDowCPc5qqbbLA7"/><path d="M10.6 10.6A2 2 0 0 0 12 14a2 2 0 0 0 1.4-.6" data-page-node-id="aO3MbGRwhFCP1ctGdpzLXu"/><path d="M9.4 5.3A9 9 0 0 1 12 5c5 0 9 4.5 9 7a7 7 0 0 1-1.7 3.8" data-page-node-id="5zVxRcC8DEX0ThLibnCShu"/><path d="M6.2 6.7C4 8.3 3 10.4 3 12c0 1.4 1 3 2.6 4.3" data-page-node-id="zJeUyQpJZxfWzPhY1FEVM3"/></symbol><symbol id="i-snake" viewBox="0 0 24 24" data-page-node-id="rtpunGFJ29kucRVaEmimm1"><path d="M5 17c-1.7 0-3-1.3-3-3s1.3-3 3-3h6a3 3 0 0 0 0-6H8" data-page-node-id="0i2XQREsePPqC0740snrbR"/><circle cx="17.5" cy="17" r="3.5" data-page-node-id="HLl6R2DTEIwN33L1eDjkID"/><path d="M15.6 15.2h.01" data-page-node-id="0DvJVPUAn3GOvXBCM3Q7eS"/></symbol><symbol id="i-tetris" viewBox="0 0 24 24" data-page-node-id="4P7C5jvvaCFAXOSlBQmdDC"><rect x="3" y="3" width="18" height="18" rx="2" data-page-node-id="dLyW5MiJyqwwzGHXC9rJM1"/><path d="M3 9h6M9 9v6M9 15h6" data-page-node-id="LyJqUcI7LkFaMYKVuZ1gNg"/><rect x="9" y="3" width="6" height="6" fill="currentColor" stroke="none" data-page-node-id="ODcIG5G0H7l8FOmQYuhV8L"/><rect x="15" y="15" width="6" height="6" fill="currentColor" stroke="none" data-page-node-id="JAlA11jQGa4WmCYYCi0UHj"/></symbol><symbol id="i-2048" viewBox="0 0 24 24" data-page-node-id="h54e08IPg7sioFJXzw4S4m"><rect x="3" y="3" width="18" height="18" rx="3" data-page-node-id="oK0SPQS3X0rOgPkH7EwgHs"/><path d="M3 12h18M12 3v18" data-page-node-id="rCYaaL5MDuvHZJEvY7KKSO"/></symbol><symbol id="i-breakout" viewBox="0 0 24 24" data-page-node-id="rKBWqu5DJG77jFlUqrUGTY"><rect x="3" y="4" width="18" height="7" rx="1.5" data-page-node-id="8CiH2Ma2KZE3eIh7xqWgnG"/><path d="M10 4v7M17 4v7M3 7.5h18" data-page-node-id="FceoB1SSYUv9uNIxEccwtq"/><circle cx="12" cy="16" r="2.4" data-page-node-id="iRmpm9oaiB2jGJhrGgzyiw"/><path d="M6 21h12" data-page-node-id="tjXXHjfIIWs8UIAmIWGk2F"/></symbol><symbol id="i-mines" viewBox="0 0 24 24" data-page-node-id="Eq1oXzxreSNCEdDKbKCAz3"><circle cx="12" cy="13" r="5.5" data-page-node-id="3gC24QTLGcehDDArEtUdds"/><path d="M12 3v3M5 6l2 2M19 6l-2 2M4 13H1M23 13h-3M8.5 10.8h.01" data-page-node-id="MjkXqViMh17BmE06bwkITH"/></symbol><symbol id="i-memory" viewBox="0 0 24 24" data-page-node-id="AFEr13gDDjaGmeLSp5E4uO"><rect x="3" y="5" width="8" height="14" rx="2" data-page-node-id="xGNOlgmeiNtCOT4GS1eWT9"/><rect x="13" y="5" width="8" height="14" rx="2" data-page-node-id="ruPMBsosE9UBLaZzCZN0ZT"/><path d="M7 12h.01M17 12h.01" data-page-node-id="ApMxELr7Hyod430yqJFlod"/></symbol><symbol id="i-dino" viewBox="0 0 24 24" data-page-node-id="8Q6wXo0f2uZmOgrFGMjRX3"><path d="M4 20v-5.5h4V20" data-page-node-id="3RxeXKYTOg6PRmhMgsBUbF"/><path d="M8 14.5V9.8c0-2 1.4-3.4 3.3-3.4h4.4c1.6 0 2.9 1 3.3 2.5" data-page-node-id="nVgQHiuLV5UaRGBDkuJCkF"/><path d="M12 6.4V4.2c0-.9.7-1.6 1.6-1.6h2.6" data-page-node-id="KSUhJBF4EmET7F7zSFie01"/><circle cx="16.4" cy="9.2" r=".9" fill="currentColor" stroke="none" data-page-node-id="LCkGZ9O20O2cHLHu8e9ooZ"/><path d="M19 10.6h2.4" data-page-node-id="A2veyy6D6qvYX30lmBBDWs"/><path d="M11.2 13.4h3" data-page-node-id="vmhCPoVCF5wLQYBj0Abjxh"/><path d="M9 20h5" data-page-node-id="hsqAklln6fTZQiZ26TNxhN"/></symbol><symbol id="i-minecraft" viewBox="0 0 24 24"><path d="M12 2.4 20.2 7v10L12 21.6 3.8 17V7z"/><path d="M12 12.1 20.2 7M12 12.1 3.8 7M12 12.1v9.5"/><path d="M8 9.5 12 7l4 2.5v3.4"/></symbol><symbol id="i-racing" viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M5 17l1.6-5.2A3 3 0 0 1 9.5 9.6h5a3 3 0 0 1 2.9 2.2L19 17"/><circle cx="7.5" cy="18.5" r="2"/><circle cx="16.5" cy="18.5" r="2"/><path d="M9 9.6 10 6h4l1 3.6"/></symbol><symbol id="i-ball" viewBox="0 0 24 24" data-page-node-id="Hf9eY7G6DuT7IGvSqrYPih"><circle cx="12" cy="12" r="9" data-page-node-id="pyjuCzUCFfAU3G8Pq6DA5P"/><path d="M12 3a9 9 0 0 1 0 18 6 6 0 0 0 0-12 3 3 0 0 1 0-6" data-page-node-id="fENTBU5926Vp5EJLBid721"/></symbol><symbol id="i-tag" viewBox="0 0 24 24" data-page-node-id="uOVHyJCHQuD3CWXg6E6gAW"><circle cx="12" cy="6" r="3" data-page-node-id="sKQBN8zdZRU0o9rpburlOB"/><path d="M12 9v6M8 12h8M9 21l3-6 3 6" data-page-node-id="iRSGtYP09ipWrfSJJIDDVg"/></symbol><symbol id="i-race" viewBox="0 0 24 24" data-page-node-id="oJCNFT3Wz8HR523278y9RO"><path d="M4 15h16M6 15V9l5-3 5 3v6" data-page-node-id="h6WIFZNNveCABvzYvsmBf1"/><circle cx="7.5" cy="18" r="2.5" data-page-node-id="Y6Mp0qGEGff8mLIIzsVZYU"/><circle cx="16.5" cy="18" r="2.5" data-page-node-id="i7mUzjsUHNnkZzEyVAEcll"/></symbol><symbol id="i-dot" viewBox="0 0 24 24" data-page-node-id="POcUGuGMyr4GtwFcMNYNAm"><circle cx="7" cy="7" r="2.2" data-page-node-id="zuFUlF7TUaiJkeWnTnCUaO"/><circle cx="17" cy="9" r="2.2" data-page-node-id="nMlEFHv62nhrIHgvupSTno"/><circle cx="9" cy="17" r="2.2" data-page-node-id="UiE4t3z9O5bHB1aLboVosy"/><circle cx="18" cy="17.5" r="1.6" data-page-node-id="C4SGxn7M1cZU0ChhkE3Ybk"/></symbol><symbol id="i-dodge" viewBox="0 0 24 24" data-page-node-id="b6t0GQgDkur6jdBLuZeSMw"><path d="M12 3v18" data-page-node-id="psDp98a8ninUVaWBTCSQXD"/><path d="M5 6l4 6-4 6M19 6l-4 6 4 6" data-page-node-id="v7WtkDFHoUlNy90Fq7BQgB"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" data-page-node-id="PltEGWY4obyuzkLVUZbpUu"/></symbol><symbol id="i-king" viewBox="0 0 24 24" data-page-node-id="9v948MQZuv7KRGbLAGCLvB"><path d="M4 18h16M5 18l-1.5-8 5 3.5L12 6l3.5 7.5 5-3.5L19 18" data-page-node-id="Ge1YNAzhzMAcGILGO1RmiR"/></symbol><symbol id="i-spect" viewBox="0 0 24 24" data-page-node-id="Hp0PxP6ymuTnFmETApTswe"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z" data-page-node-id="S8OxNPPHrXRkprEkaNbDio"/><circle cx="12" cy="12" r="2.6" data-page-node-id="WcQVtSEOYQpfENWWkzC9OA"/></symbol></svg>
+<symbol id="i-ludo" viewBox="0 0 24 24" data-page-node-id="Z0HPW5qHmDu6rXrWXAfTjR"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" data-page-node-id="RRhFsk9wB29GxZfaPOvsav"/></symbol><symbol id="i-uno" viewBox="0 0 24 24" data-page-node-id="fVryA3FJRb6WAE4FA7voBt"><rect x="3" y="7" width="13" height="14" rx="2" data-page-node-id="9WclD6iWTmAAqXqUvLKo7T"/><path d="M7 4.5A2 2 0 0 1 9 3h8a3 3 0 0 1 3 3v9a2 2 0 0 1-1.5 1.94" data-page-node-id="enDvLfWUdmmroviVK9kBdk"/></symbol><symbol id="i-xiangqi" viewBox="0 0 24 24" data-page-node-id="7sFKjT3FnHYLOIZ2R1HVa6"><circle cx="12" cy="12" r="9" data-page-node-id="jh1xZxknbZSRADRJVO1fRU"/><path d="M12 7.5v9M7.5 12h9" data-page-node-id="hy42RZ0D8naf3fyA1MGZjW"/><circle cx="12" cy="12" r="3.2" data-page-node-id="jXh33pWEv9E1zAwFv3JjA9"/></symbol><symbol id="i-chess" viewBox="0 0 24 24" data-page-node-id="jnkwhbkzjjfHbrDxL673iM"><path d="M6 20h12M8 20l.8-3h6.4l.8 3" data-page-node-id="rBX6Z2xn02c3llihhZAqld"/><path d="M10 17v-3.6A4 4 0 0 1 8.6 10c0-1.6 1.2-2.6 1.6-3.4A2.4 2.4 0 0 1 12 4a2.4 2.4 0 0 1 1.8 2.6c.4.8 1.6 1.8 1.6 3.4A4 4 0 0 1 14 13.4V17" data-page-node-id="8NMV6VCpwBQaQgwkrVwKn0"/></symbol><symbol id="i-go" viewBox="0 0 24 24" data-page-node-id="oRwxMNNIb4p9mfoqQaoJac"><rect x="3" y="3" width="18" height="18" rx="2" data-page-node-id="AMr6NN4eEgf5MvVAUH7aUo"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" data-page-node-id="BPaodNQhdnicpjFqKgzNrl"/><circle cx="15" cy="9" r="2.4" fill="currentColor" data-page-node-id="BNPBwcxJ18xGSyNHv1LovC"/></symbol><symbol id="i-checkers" viewBox="0 0 24 24" data-page-node-id="QC05rWUM6HUQbwfqpC8AeH"><circle cx="8" cy="8" r="3.3" data-page-node-id="h4CU2f3BrliyyEdp4iucB0"/><circle cx="16" cy="8" r="3.3" data-page-node-id="bpnyZzRzDHTFzqEM8O4zO4"/><circle cx="8" cy="16" r="3.3" data-page-node-id="OMYCCnuYqR73VEnszL1S9y"/><circle cx="16" cy="16" r="3.3" fill="currentColor" data-page-node-id="zBbWUPWTR622UULfV79tuA"/></symbol><symbol id="i-doushou" viewBox="0 0 24 24" data-page-node-id="QtNaUkudj19WQlpLBScpKc"><ellipse cx="12" cy="16" rx="3.6" ry="3" data-page-node-id="czbuwgeyXb1xAnjL6NvePt"/><path d="M8.8 13.4A2.6 2.6 0 1 1 6.6 9a2.5 2.5 0 0 1 2.6-3.6A2.5 2.5 0 0 1 12 3.4a2.5 2.5 0 0 1 2.8 2A2.5 2.5 0 0 1 17.4 9a2.6 2.6 0 1 1-2.2 4.4" data-page-node-id="Hr5aT2tRnkjFfiVS9BEAXf"/></symbol><symbol id="i-konglok" viewBox="0 0 24 24" data-page-node-id="1iGBaGiHQr7vicInV5Qiaf"><rect x="3" y="3" width="18" height="18" rx="3" data-page-node-id="yEAX1RVVKlEkf3pII9fyOt"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" data-page-node-id="DW4nIfhjPFJKLEomeQIA83"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" data-page-node-id="8YPOnHBUgXs9TbKIH2u37M"/><path d="M15.5 8.5h-7v7" data-page-node-id="qI336MAvW8lDA6H4zAKHpS"/></symbol><symbol id="i-monopoly" viewBox="0 0 24 24" data-page-node-id="2fYynInvuUv2bDkNyr1f1a"><rect x="2.5" y="6" width="19" height="12" rx="2" data-page-node-id="pOF6MeQb0qWa6QHlhdocdu"/><circle cx="12" cy="12" r="2.6" data-page-node-id="JnCUDf9Q2PAye0dA8VHWTu"/><path d="M6 12h.01M18 12h.01" data-page-node-id="Q0aqY9GF5sbAvwSLWJBFRd"/></symbol><symbol id="i-sanguo" viewBox="0 0 24 24" data-page-node-id="quvsRihDCcRyYBxAAGubkq"><path d="M14.5 3.5 21 10l-3 3-6.5-6.5z" data-page-node-id="OZF0nslEwuYV3zm4CcYFB5"/><path d="M11.5 6.5 3 15v6h6l8.5-8.5" data-page-node-id="TJFiClPRQlaiuUBPVsgdx7"/><path d="M6 18h.01" data-page-node-id="56pWZHKDibok4fL5gcKLC7"/></symbol><symbol id="i-werewolf" viewBox="0 0 24 24" data-page-node-id="fWkoDMU7lyigMRIxTr1px4"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z" data-page-node-id="EQtz67dqCkOgt6TKghmi3S"/><path d="M18.5 3.5 20 6l2.5.6-2 1.6.6 2.5-2.1-1.4" data-page-node-id="wtBA9JhFixtYwIFWuUUCpA"/></symbol><symbol id="i-bomb" viewBox="0 0 24 24" data-page-node-id="C8WNADLFSBng3J4iWrCgRn"><circle cx="11" cy="15" r="6" data-page-node-id="qRhAzWncqLO1822pJnwQlP"/><path d="M16.5 8.5 19 6M17.5 4.5 19 6l1.5-1.5" data-page-node-id="BcceztABIAL7vcrKCplQKk"/><path d="M15.6 9.4a5.5 5.5 0 0 0-4-2.4" data-page-node-id="5Huise6Prxc5rRDKK6mG42"/></symbol><symbol id="i-script" viewBox="0 0 24 24" data-page-node-id="IExx6DsuD7dLE0srSxiwr2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19v20H6.5A2.5 2.5 0 0 1 4 19.5z" data-page-node-id="eRoLsWILQeSsvfEk9G6Ini"/><path d="M4 6.5h15M8 10h7M8 14h5" data-page-node-id="4qbQ744IVB7zIfbfFK9aek"/></symbol><symbol id="i-pictionary" viewBox="0 0 24 24" data-page-node-id="1ykC8cj028o5Xs40xcdifn"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 2-4 2.5 2.5 0 0 1 2-4H19a2 2 0 0 0 2-2 9 9 0 0 0-9-8z" data-page-node-id="rEEoWGJddoohWL4eKob57r"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor" data-page-node-id="FhJF0KsYKrnXyQT5RbuMXu"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor" data-page-node-id="YT9lj7APE3ydTevJdippXM"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor" data-page-node-id="4AaFmF1wxWo8B0LFI2B2TX"/></symbol><symbol id="i-undercover" viewBox="0 0 24 24" data-page-node-id="vRJXtwcwOndyclDWeTWjQN"><path d="M3 3l18 18" data-page-node-id="ruwEetoQDowCPc5qqbbLA7"/><path d="M10.6 10.6A2 2 0 0 0 12 14a2 2 0 0 0 1.4-.6" data-page-node-id="aO3MbGRwhFCP1ctGdpzLXu"/><path d="M9.4 5.3A9 9 0 0 1 12 5c5 0 9 4.5 9 7a7 7 0 0 1-1.7 3.8" data-page-node-id="5zVxRcC8DEX0ThLibnCShu"/><path d="M6.2 6.7C4 8.3 3 10.4 3 12c0 1.4 1 3 2.6 4.3" data-page-node-id="zJeUyQpJZxfWzPhY1FEVM3"/></symbol><symbol id="i-snake" viewBox="0 0 24 24" data-page-node-id="rtpunGFJ29kucRVaEmimm1"><path d="M5 17c-1.7 0-3-1.3-3-3s1.3-3 3-3h6a3 3 0 0 0 0-6H8" data-page-node-id="0i2XQREsePPqC0740snrbR"/><circle cx="17.5" cy="17" r="3.5" data-page-node-id="HLl6R2DTEIwN33L1eDjkID"/><path d="M15.6 15.2h.01" data-page-node-id="0DvJVPUAn3GOvXBCM3Q7eS"/></symbol><symbol id="i-tetris" viewBox="0 0 24 24" data-page-node-id="4P7C5jvvaCFAXOSlBQmdDC"><rect x="3" y="3" width="18" height="18" rx="2" data-page-node-id="dLyW5MiJyqwwzGHXC9rJM1"/><path d="M3 9h6M9 9v6M9 15h6" data-page-node-id="LyJqUcI7LkFaMYKVuZ1gNg"/><rect x="9" y="3" width="6" height="6" fill="currentColor" stroke="none" data-page-node-id="ODcIG5G0H7l8FOmQYuhV8L"/><rect x="15" y="15" width="6" height="6" fill="currentColor" stroke="none" data-page-node-id="JAlA11jQGa4WmCYYCi0UHj"/></symbol><symbol id="i-2048" viewBox="0 0 24 24" data-page-node-id="h54e08IPg7sioFJXzw4S4m"><rect x="3" y="3" width="18" height="18" rx="3" data-page-node-id="oK0SPQS3X0rOgPkH7EwgHs"/><path d="M3 12h18M12 3v18" data-page-node-id="rCYaaL5MDuvHZJEvY7KKSO"/></symbol><symbol id="i-breakout" viewBox="0 0 24 24" data-page-node-id="rKBWqu5DJG77jFlUqrUGTY"><rect x="3" y="4" width="18" height="7" rx="1.5" data-page-node-id="8CiH2Ma2KZE3eIh7xqWgnG"/><path d="M10 4v7M17 4v7M3 7.5h18" data-page-node-id="FceoB1SSYUv9uNIxEccwtq"/><circle cx="12" cy="16" r="2.4" data-page-node-id="iRmpm9oaiB2jGJhrGgzyiw"/><path d="M6 21h12" data-page-node-id="tjXXHjfIIWs8UIAmIWGk2F"/></symbol><symbol id="i-mines" viewBox="0 0 24 24" data-page-node-id="Eq1oXzxreSNCEdDKbKCAz3"><circle cx="12" cy="13" r="5.5" data-page-node-id="3gC24QTLGcehDDArEtUdds"/><path d="M12 3v3M5 6l2 2M19 6l-2 2M4 13H1M23 13h-3M8.5 10.8h.01" data-page-node-id="MjkXqViMh17BmE06bwkITH"/></symbol><symbol id="i-memory" viewBox="0 0 24 24" data-page-node-id="AFEr13gDDjaGmeLSp5E4uO"><rect x="3" y="5" width="8" height="14" rx="2" data-page-node-id="xGNOlgmeiNtCOT4GS1eWT9"/><rect x="13" y="5" width="8" height="14" rx="2" data-page-node-id="ruPMBsosE9UBLaZzCZN0ZT"/><path d="M7 12h.01M17 12h.01" data-page-node-id="ApMxELr7Hyod430yqJFlod"/></symbol><symbol id="i-dino" viewBox="0 0 24 24" data-page-node-id="8Q6wXo0f2uZmOgrFGMjRX3"><path d="M4 20v-5.5h4V20" data-page-node-id="3RxeXKYTOg6PRmhMgsBUbF"/><path d="M8 14.5V9.8c0-2 1.4-3.4 3.3-3.4h4.4c1.6 0 2.9 1 3.3 2.5" data-page-node-id="nVgQHiuLV5UaRGBDkuJCkF"/><path d="M12 6.4V4.2c0-.9.7-1.6 1.6-1.6h2.6" data-page-node-id="KSUhJBF4EmET7F7zSFie01"/><circle cx="16.4" cy="9.2" r=".9" fill="currentColor" stroke="none" data-page-node-id="LCkGZ9O20O2cHLHu8e9ooZ"/><path d="M19 10.6h2.4" data-page-node-id="A2veyy6D6qvYX30lmBBDWs"/><path d="M11.2 13.4h3" data-page-node-id="vmhCPoVCF5wLQYBj0Abjxh"/><path d="M9 20h5" data-page-node-id="hsqAklln6fTZQiZ26TNxhN"/></symbol><symbol id="i-piano" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 11.5h19"/><path d="M7.2 11.5V19M11.2 11.5V19M16.2 11.5V19"/><path d="M6.2 6v4.2h2.4V6M10.8 6v4.2h2.4V6M15.4 6v4.2h2.4V6"/></symbol><symbol id="i-minecraft" viewBox="0 0 24 24"><path d="M12 2.4 20.2 7v10L12 21.6 3.8 17V7z"/><path d="M12 12.1 20.2 7M12 12.1 3.8 7M12 12.1v9.5"/><path d="M8 9.5 12 7l4 2.5v3.4"/></symbol><symbol id="i-racing" viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M5 17l1.6-5.2A3 3 0 0 1 9.5 9.6h5a3 3 0 0 1 2.9 2.2L19 17"/><circle cx="7.5" cy="18.5" r="2"/><circle cx="16.5" cy="18.5" r="2"/><path d="M9 9.6 10 6h4l1 3.6"/></symbol><symbol id="i-ball" viewBox="0 0 24 24" data-page-node-id="Hf9eY7G6DuT7IGvSqrYPih"><circle cx="12" cy="12" r="9" data-page-node-id="pyjuCzUCFfAU3G8Pq6DA5P"/><path d="M12 3a9 9 0 0 1 0 18 6 6 0 0 0 0-12 3 3 0 0 1 0-6" data-page-node-id="fENTBU5926Vp5EJLBid721"/></symbol><symbol id="i-tag" viewBox="0 0 24 24" data-page-node-id="uOVHyJCHQuD3CWXg6E6gAW"><circle cx="12" cy="6" r="3" data-page-node-id="sKQBN8zdZRU0o9rpburlOB"/><path d="M12 9v6M8 12h8M9 21l3-6 3 6" data-page-node-id="iRSGtYP09ipWrfSJJIDDVg"/></symbol><symbol id="i-race" viewBox="0 0 24 24" data-page-node-id="oJCNFT3Wz8HR523278y9RO"><path d="M4 15h16M6 15V9l5-3 5 3v6" data-page-node-id="h6WIFZNNveCABvzYvsmBf1"/><circle cx="7.5" cy="18" r="2.5" data-page-node-id="Y6Mp0qGEGff8mLIIzsVZYU"/><circle cx="16.5" cy="18" r="2.5" data-page-node-id="i7mUzjsUHNnkZzEyVAEcll"/></symbol><symbol id="i-dot" viewBox="0 0 24 24" data-page-node-id="POcUGuGMyr4GtwFcMNYNAm"><circle cx="7" cy="7" r="2.2" data-page-node-id="zuFUlF7TUaiJkeWnTnCUaO"/><circle cx="17" cy="9" r="2.2" data-page-node-id="nMlEFHv62nhrIHgvupSTno"/><circle cx="9" cy="17" r="2.2" data-page-node-id="UiE4t3z9O5bHB1aLboVosy"/><circle cx="18" cy="17.5" r="1.6" data-page-node-id="C4SGxn7M1cZU0ChhkE3Ybk"/></symbol><symbol id="i-dodge" viewBox="0 0 24 24" data-page-node-id="b6t0GQgDkur6jdBLuZeSMw"><path d="M12 3v18" data-page-node-id="psDp98a8ninUVaWBTCSQXD"/><path d="M5 6l4 6-4 6M19 6l-4 6 4 6" data-page-node-id="v7WtkDFHoUlNy90Fq7BQgB"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" data-page-node-id="PltEGWY4obyuzkLVUZbpUu"/></symbol><symbol id="i-king" viewBox="0 0 24 24" data-page-node-id="9v948MQZuv7KRGbLAGCLvB"><path d="M4 18h16M5 18l-1.5-8 5 3.5L12 6l3.5 7.5 5-3.5L19 18" data-page-node-id="Ge1YNAzhzMAcGILGO1RmiR"/></symbol><symbol id="i-spect" viewBox="0 0 24 24" data-page-node-id="Hp0PxP6ymuTnFmETApTswe"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z" data-page-node-id="S8OxNPPHrXRkprEkaNbDio"/><circle cx="12" cy="12" r="2.6" data-page-node-id="WcQVtSEOYQpfENWWkzC9OA"/></symbol></svg>
 <div id="app" data-page-node-id="n6nNfJnFfysrXqDEgAxgCq"></div>
 <script src="lib/uno-engine.js"></script>
 <script src="lib/opencc-t2cn.js"></script>
@@ -1211,16 +1363,17 @@ const params=new URLSearchParams(location.search);
 function applyGameTheme(t){ document.body.classList.toggle('theme-light', t==='light'); }
 /* v1.40：介面風格。跟聊天室同一個規矩 —— ?ui=new|old > localStorage > 預設 new。
    聊天室開小遊戲時會用 iframe 的 ?ui= 直接指定，所以兩邊永遠一致。 */
+var GAME_UI_MODES=['old','new','neo','apple','wa','bmp','glass','neu','brutal'];
 var GAME_UI=(function(){
   try{
     var q=new URLSearchParams(location.search).get('ui');
-    if(q==='old'||q==='new'||q==='neo'||q==='apple'){ try{ localStorage.setItem('chat_ui',q); }catch(e){} return q; }
+    if(GAME_UI_MODES.indexOf(q)>=0){ try{ localStorage.setItem('chat_ui',q); }catch(e){} return q; }
   }catch(e){}
-  try{ var v=localStorage.getItem('chat_ui'); return (v==='old'||v==='neo'||v==='apple')?v:'new'; }catch(e){ return 'new'; }
+  try{ var v=localStorage.getItem('chat_ui'); return GAME_UI_MODES.indexOf(v)>=0?v:'new'; }catch(e){ return 'new'; }
 })();
+var GAME_UI_CLASS={new:'ui-m3',neo:'ui-neo',apple:'ui-apple',wa:'ui-wa',bmp:'ui-bmp',glass:'ui-glass',neu:'ui-neu',brutal:'ui-brutal'};
 function applyGameUi(){ try{
-  document.body.classList.toggle('ui-m3', GAME_UI==='new');
-  document.body.classList.toggle('ui-apple', GAME_UI==='apple');
+  Object.keys(GAME_UI_CLASS).forEach(function(k){ document.body.classList.toggle(GAME_UI_CLASS[k], GAME_UI===k); });
 }catch(e){} }
 applyGameUi();
 applyGameTheme(params.get('theme')==='light'?'light':'dark');
@@ -1233,6 +1386,8 @@ window.addEventListener('message',e=>{
   if(ov) ov.remove();
   const rc=document.getElementById('rcOverlay');
   if(rc) rc.remove();
+  const pf=document.getElementById('pianoOverlay');
+  if(pf) pf.remove();
   /* v1.39.16：拆掉覆蓋層後回小遊戲清單，跟頂部條返回鍵行為一致 */
   try{ renderLobby(); }catch(e){}
 });
@@ -1297,6 +1452,7 @@ const GAMES=[
  {k:'memsolo',n:'記憶力',cat:'solo',min:1,max:1,ok:true,c:'#a855f7',ab:'記',ic:''},
  {k:'flappy',n:'像素小鳥',cat:'solo',min:1,max:1,ok:true,c:'#eab308',ab:'鳥'},
  {k:'dino',n:'小恐龍',cat:'solo',min:1,max:1,ok:true,c:'#5b6470',ab:'龍',ic:'i-dino'},
+ {k:'piano',n:'鋼琴',cat:'solo',min:1,max:1,ok:true,c:'#f0913f',ab:'琴',ic:'i-piano'},
  /* 2026-12-07：我的世界搬到「連線對戰」（用戶要求），min 1 / max 0＝不設上限。
     它不是 game.html 內建的 canvas 遊戲，而是另一頁（mc/index.html）整頁嵌進來，
     房間流程由 openMinecraftRooms() 自己處理，不走開房／觀戰。 */
@@ -1767,6 +1923,7 @@ function renderLobby(){
        先彈同一個 sheet（標題＋列表＋開始／建立＋取消），選好才真正開遊戲。 */
     if(el.dataset.g==='minecraft'){ openMinecraftRooms(); return; }
     if(el.dataset.g==='racing'){ openRacingHome(); return; }
+    if(el.dataset.g==='piano'){ openPiano(); return; }
     openGameRooms(el.dataset.g);
   });
   const cb=appEl.querySelector('[data-act="close"]'); if(cb) cb.onclick=closeSelf;
@@ -1976,6 +2133,20 @@ function openRacing(){
     if(me.displayName) url+='&n='+encodeURIComponent(me.displayName);
   }
   return embedShell('rcOverlay','rcFrame','賽車',url,'fullscreen; clipboard-write; gamepad; autoplay');
+}
+/* ═══ 鋼琴（piano.html）整頁 iframe（2026-12-10）═══════════════════════
+   跟我的世界／賽車同一條路：不在 game.html 裡面畫，是一整頁。
+   不入房、不寫 games/、不收費。裡面按「返回」發 closeGames 回來。
+   主題（淺色／深色）由 embedShell 載入時推進去，piano.html 目前只有深色，
+   收到 theme 會忽略，不會出錯。 */
+function openPiano(){
+  const _v=(new URLSearchParams(location.search).get('v'))||String(Date.now());
+  let url='piano.html?v='+encodeURIComponent(_v);
+  if(me&&me.username){
+    url+='&u='+encodeURIComponent(me.username);
+    if(me.displayName) url+='&n='+encodeURIComponent(me.displayName);
+  }
+  return embedShell('pianoOverlay','pianoFrame','鋼琴',url,'fullscreen; autoplay; clipboard-write');
 }
 /* 帶房號開：LibreCorsa 認 ?room=LC-XXXXXX，實測會自動進房 */
 function rcOpenRacingWithRoom(code){
@@ -2445,6 +2616,7 @@ function openGameRooms(gk){
   const g=gameDef(gk);
   if(g&&g.k==='minecraft'){ openMinecraftRooms(); return; }
   if(g&&g.k==='racing'){ openRacingHome(); return; }
+  if(g&&g.k==='piano'){ openPiano(); return; }
   if(!g.ok){ showNotice('「'+g.n+'」即將推出，敬請期待'); return; }
   // v1.40 大廳自由：沒有「房間」這回事，點一下就直接進同一個大廳
   if(isLobby(gk)){ enterLobbyGame(gk); return; }

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-2WptwptdMc9RfwSUxOoTrFHfs8ip8d/ALyfkP4NTmjM=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-kC8UMDmH+t0ygK+DJE81HB4GSilO2rljGMgAXY7EjHk=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
 <!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
 <link rel="stylesheet" href="fa/fa.css">
 <!-- PWA：加到主畫面後全屏運行，離線可開 -->
@@ -991,6 +991,47 @@ body.ui-m3 #loginLogo{width:76px;height:76px;margin:0 auto 20px;filter:none}
 #feedbackBox textarea{min-height:70px;resize:vertical}
 #feedbackBox .fb-btn{width:100%;padding:9px;border:none;border-radius:var(--r-1);background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
 #chatScreen{display:flex;flex-direction:column;height:100vh;height:100dvh}
+/* ═══ v1.40.1 桌面三欄（≥1100px 才啟用；手機／平板完全不變）═══ */
+#deskRail,#deskConvList{display:none}
+#chatMain{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0}
+@media(min-width:1100px){
+  #chatScreen{flex-direction:row}
+  #deskRail{display:flex;flex-direction:column;align-items:center;gap:8px;width:64px;flex:none;
+    padding:14px 0;background:var(--bg-card);border-right:1px solid var(--border);transition:width .2s ease}
+  #deskRail.expanded{width:172px;align-items:stretch}
+  #deskRail .dr-btn{width:44px;height:44px;flex:none;border:none;border-radius:14px;background:transparent;
+    color:var(--text-sub);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;
+    white-space:nowrap;overflow:hidden;transition:background .18s,color .18s,width .2s ease}
+  #deskRail .dr-btn .ico{width:22px;height:22px;flex:none}
+  #deskRail .dr-btn:hover{background:rgba(148,163,184,.15);color:var(--text-main)}
+  #deskRail .dr-btn.on{background:rgba(59,130,246,.18);color:var(--primary)}
+  #deskRail .dr-label{display:none;font-size:13.5px;font-weight:600;letter-spacing:.2px}
+  #deskRail.expanded .dr-btn{width:calc(100% - 16px);margin:0 8px;justify-content:flex-start;padding:0 13px}
+  #deskRail.expanded .dr-label{display:block}
+  #deskRail .dr-toggle{margin-bottom:6px;color:var(--text-muted)}
+  #deskRail.expanded .dr-toggle .ico{transform:rotate(180deg)}
+  #deskConvList{display:flex;flex-direction:column;width:300px;flex:none;background:var(--bg-card);border-right:1px solid var(--border)}
+  #deskConvList .dc-head{display:flex;align-items:center;padding:16px 16px 10px;font-size:16px}
+  #deskConvList .dc-head .dc-new{margin-left:auto;width:30px;height:30px;border:none;border-radius:9px;
+    background:rgba(148,163,184,.16);color:var(--text-main);font-size:19px;cursor:pointer;line-height:1}
+  #deskConvList .dc-search{padding:0 12px 10px}
+  #deskConvList .dc-search input{width:100%;padding:8px 12px;border-radius:999px;border:1px solid var(--border-strong);
+    background:var(--bg-input);color:var(--text-main);font-size:12.5px;outline:none;font-family:inherit}
+  #deskConvList .dc-list{flex:1;min-height:0;overflow-y:auto;padding:0 8px 12px}
+  .dc-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r-2);cursor:pointer;transition:background .16s}
+  .dc-item:hover{background:rgba(148,163,184,.14)}
+  .dc-item.on{background:rgba(59,130,246,.16)}
+  .dc-item .dc-av{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:15px;overflow:hidden}
+  .dc-item .dc-av img{width:100%;height:100%;object-fit:cover}
+  .dc-item .dc-info{flex:1;min-width:0}
+  .dc-item .dc-name{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dc-item .dc-sub{font-size:11.5px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .dc-item .dc-time{font-size:10.5px;color:var(--text-muted);flex:none;align-self:flex-start}
+  .dc-item .dc-badge{min-width:18px;height:18px;background:#ef4444;color:#fff;border-radius:999px;font-size:10.5px;
+    display:flex;align-items:center;justify-content:center;padding:0 5px;font-weight:700;flex:none}
+  #chatMain #bottomNav{display:none}  /* 桌面已有左側導覽列 */
+}
 header{background:var(--bg-header);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);flex-shrink:0;min-height:46px}
 header .title{font-size:14px;font-weight:600;white-space:nowrap;flex-shrink:0}
 header .right{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sub);flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
@@ -1015,6 +1056,8 @@ body.theme-light #classStatus{background:rgba(255,255,255,.7)}
 /* v1.40：搜尋欄預設收起，只留頂欄的搜尋圖示；按下去才展開 */
 #searchBar{display:none;gap:8px;padding:8px 12px;background:var(--bg-card);border-bottom:1px solid var(--border);flex-shrink:0;align-items:center}
 #searchBar.open{display:flex}
+/* v1.40.1 桌面搜尋框常駐（放在後面，壓住上面的 display:none） */
+@media(min-width:1100px){ #chatScreen #searchBar{display:flex} }
 /* v1.40：頂欄三點更多選單 */
 #moreMenu{position:fixed;top:54px;right:10px;z-index:9998;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);overflow:hidden;min-width:150px}
 #moreMenu button{display:flex;width:100%;align-items:center;gap:10px;padding:12px 16px;background:none;border:0;color:var(--text-main);font-size:14px;font-family:inherit;cursor:pointer;text-align:left}
@@ -1128,6 +1171,52 @@ body.ui-m3 .prov-btn:hover{background:rgba(148,163,184,.1)}
 #msgMenu .mm-btn.danger:hover{background:rgba(220,38,38,.18)}
 #msgMenu .mm-btn.ghost{background:transparent;color:var(--text-sub)}
 .msg-checking{font-size:10.5px;color:var(--gold);padding:2px 6px;font-style:italic}
+
+/* ═══ v1.40.1 WhatsApp 式訊息流：連續合併／時間膠囊／未讀分隔（四種風格通用） ═══ */
+.msg-msgsep{display:flex;justify-content:center;flex:0 0 auto;margin:14px 0 8px}
+.msg-msgsep span{background:var(--bg-input);color:var(--text-muted);font-size:11px;
+  padding:3px 11px;border-radius:999px;border:1px solid var(--border);line-height:1.4}
+.msg-unreadsep{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin:12px 0 8px;
+  color:var(--danger);font-size:11px;letter-spacing:.3px}
+.msg-unreadsep:before,.msg-unreadsep:after{content:'';flex:1;height:1px;background:var(--danger);opacity:.45}
+.msg-receipt{font-size:11px;color:var(--text-muted);margin-left:3px;letter-spacing:-1px;font-weight:700}
+.msg-receipt.read{color:var(--info)}
+
+/* v1.40.1 桌面右側資料抽屜 */
+#deskProfileDrawer{position:fixed;inset:0;z-index:2147483600}
+#deskProfileDrawer .dpd-mask{position:absolute;inset:0;background:rgba(0,0,0,.34)}
+#deskProfileDrawer .dpd-card{position:absolute;right:0;top:0;bottom:0;width:340px;max-width:90vw;
+  background:var(--bg-card);border-left:1px solid var(--border);box-shadow:-8px 0 30px rgba(0,0,0,.25);
+  padding:20px;overflow-y:auto;animation:dpdIn .24s var(--ease-out) both}
+@keyframes dpdIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+#deskProfileDrawer .dpd-x{position:absolute;top:14px;right:14px;width:32px;height:32px;border:none;border-radius:50%;
+  background:rgba(148,163,184,.16);color:var(--text-main);font-size:14px;cursor:pointer}
+#deskProfileDrawer .dpd-hero{text-align:center;padding:20px 0 18px;border-bottom:1px solid var(--border)}
+#deskProfileDrawer .dpd-av{width:80px;height:80px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-size:30px;font-weight:700;overflow:hidden}
+#deskProfileDrawer .dpd-av img{width:100%;height:100%;object-fit:cover}
+#deskProfileDrawer .dpd-name{font-size:18px;font-weight:700}
+#deskProfileDrawer .dpd-bio{font-size:12.5px;color:var(--text-sub);margin-top:8px;line-height:1.6}
+#deskProfileDrawer .dpd-rows{padding:14px 0}
+#deskProfileDrawer .dp-row{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;font-size:13px;
+  border-bottom:1px solid var(--border)}
+#deskProfileDrawer .dp-row span{color:var(--text-sub);flex:0 0 60px}
+#deskProfileDrawer .dp-row b{font-weight:600;word-break:break-all;text-align:right;flex:1}
+#deskProfileDrawer .btn-primary{width:100%;margin:8px 0}
+#deskProfileDrawer .dpd-dm{width:100%;padding:11px;border:1px solid var(--border-strong);border-radius:var(--r-2);
+  background:transparent;color:var(--text-main);font-size:14px;cursor:pointer;font-family:inherit}
+.msg.compact{margin-top:-7px}
+.msg.compact .avatar{visibility:hidden}
+.msg.compact .meta{display:none}
+/* 氣泡尖角：--bb 由渲染時帶入（跟氣泡同色） */
+.msg .bubble:after{content:'';position:absolute;bottom:7px;width:9px;height:9px;
+  background:var(--bb,transparent);transform:rotate(45deg);pointer-events:none}
+.msg:not(.me) .bubble:after{left:-4px;border-bottom-left-radius:2px}
+.msg.me .bubble:after{right:-4px;border-top-right-radius:2px}
+.msg .bubble.card-bubble:after,.msg .bubble.sticker-bubble:after,
+.msg.thinking .bubble:after,.msg .bubble[style*="transparent"]:after{display:none}
+.msg .bubble>*{position:relative;z-index:1}
+
 #inputBar{padding:10px 12px 4px;background:var(--bg-card);border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;flex-shrink:0;position:relative;flex-wrap:wrap}
 #micBtn{width:42px;height:42px;border-radius:50%;border:none;background:rgba(148,163,184,.15);color:var(--text-main);font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 #micBtn.recording{background:#dc2626;color:#fff}
@@ -1201,6 +1290,15 @@ body.theme-light #plusPanel{background:#ffffff;border-color:rgba(15,23,42,.16);b
 .fullPage .fp-back{background:rgba(148,163,184,.15);color:var(--text-main);border:none;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:inherit}
 .fullPage .fp-title{font-size:17px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fullPage .fp-body{flex:1;min-height:0;overflow-y:auto}
+/* ═══ v1.40.1 麵包屑導航：放在頁面標題（.fp-header）上方，xx / xx / xx，可任意深度 ═══ */
+.fp-crumb{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;
+  padding:9px 16px 3px;font-size:14px;line-height:1.4;color:var(--text-muted);
+  background:var(--bg-card);flex-shrink:0;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.fp-crumb::-webkit-scrollbar{display:none}
+.fp-crumb .cb{color:var(--text-sub);cursor:pointer;transition:color .15s;flex:none}
+.fp-crumb .cb:hover{color:var(--primary)}
+.fp-crumb .cb.cur{color:var(--text-main);font-weight:600;cursor:default}
+.fp-crumb .cb-sep{opacity:.45;flex:none}
 
 /* ═══ v1.38.1 小工具用「頁內 iframe」打開，不是跳頁 ═══
    以前用 window.open，手機上被攔就 fallback 去 location.href，整個聊天室被導走；
@@ -1771,6 +1869,57 @@ body.theme-light .poll-confirm{background:#3b82f6;color:#fff}
 .pts-admin .form-row{margin-bottom:0}
 .pa-btns{display:flex;gap:8px;margin-top:9px}
 .pa-btns button{flex:1 1 0;width:auto;margin:0;padding:10px 6px;font-size:13px;border-radius:var(--r-1)}
+
+/* ═══ v1.40.1 模擬登入 ═══ */
+.imp-box{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--r-1);padding:12px 14px;margin-bottom:10px}
+.imp-sub{font-size:12.5px;line-height:1.75;color:var(--text-sub);margin-bottom:10px}
+.imp-btn{margin:0;width:100%}
+/* 模擬登入時頁面頂部那條橙色提示：防止管理員忘記自己在用誰的身份 */
+#asBanner{position:fixed;left:0;right:0;top:0;z-index:2147483000;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:calc(7px + env(safe-area-inset-top)) 12px 7px;
+  background:#b45309;color:#fff;font-size:13px;line-height:1.4;
+  box-shadow:0 2px 12px rgba(0,0,0,.28)}
+#asBanner button{border:none;background:rgba(255,255,255,.22);color:#fff;
+  font-size:12.5px;padding:5px 12px;border-radius:999px;cursor:pointer;flex:0 0 auto;white-space:nowrap}
+#asBanner button:hover{background:rgba(255,255,255,.34)}
+body.as-on #chatScreen{height:calc(100dvh - 38px);margin-top:38px}
+
+/* ══ v1.40.1 積分中心四個動效（視頻037：等級跨檔／抵扣伸縮／兌換吸入／數字滾動）══ */
+/* ① 等級跨檔金線：一條線走到哪就金到哪 */
+.pt-level{position:relative;margin:14px 0 4px}
+.pt-level-track{position:relative;height:5px;border-radius:3px;background:rgba(148,163,184,.22);overflow:visible}
+.pt-level-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;
+  background:linear-gradient(90deg,#f59e0b,#fde68a,#fbbf24);transition:width 1.1s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 0 10px rgba(251,191,36,.6)}
+.pt-level-fill::after{content:'◆';position:absolute;right:-7px;top:-9px;color:#fbbf24;font-size:13px;
+  text-shadow:0 0 8px rgba(251,191,36,.9)}
+.pt-level-labels{display:flex;justify-content:space-between;margin-top:7px;font-size:11px;color:var(--text-muted)}
+.pt-level-labels b{color:var(--gold)}
+.pt-level.ascend .pt-level-fill{animation:ptGoldFlash 1.1s ease-out}
+@keyframes ptGoldFlash{0%{filter:brightness(1)}50%{filter:brightness(1.9) drop-shadow(0 0 12px #fbbf24)}100%{filter:brightness(1)}}
+/* ② 數字滾動：值得一邊滾一邊輕微放大 */
+.pt-hero-num.rolling .roll-val{display:inline-block;animation:ptRoll .55s cubic-bezier(.22,1,.36,1)}
+@keyframes ptRoll{0%{transform:translateY(9px);opacity:.35}100%{transform:translateY(0);opacity:1}}
+/* ③ 積分抵扣：一行從合計底下長出來，撥回就縮回零 */
+.pt-offset{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1),opacity .3s;
+  display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ok-tx);margin-top:0}
+.pt-offset.show{max-height:40px;opacity:1;margin-top:8px}
+.pt-offset .pt-off-v{font-weight:800;font-variant-numeric:tabular-nums}
+/* ④ 兌換券弧線吸入按鈕：一小片金色沿弧線飛向兌換鍵後消失 */
+.pt-coupon{position:fixed;z-index:99999;pointer-events:none;width:46px;height:26px;border-radius:6px;
+  background:linear-gradient(135deg,#fde68a,#fbbf24);color:#7c4a03;font-size:11px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(251,191,36,.6);
+  animation:ptCouponFly .72s cubic-bezier(.5,-0.3,.5,1) forwards}
+@keyframes ptCouponFly{
+  0%{transform:translate(0,0) scale(.7) rotate(-10deg);opacity:0}
+  18%{opacity:1}
+  60%{transform:translate(var(--mx,60px),var(--my,-50px)) scale(1.05) rotate(6deg);opacity:1}
+  100%{transform:translate(var(--dx,120px),var(--dy,0)) scale(.25) rotate(18deg);opacity:0}
+}
+/* 兌換成功：按鈕光暈一閃 */
+.pt-redeem-flash{animation:ptBtnFlash .7s ease-out}
+@keyframes ptBtnFlash{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 4px rgba(251,191,36,.45),0 0 20px rgba(251,191,36,.7)}}
 
 /* v1.36 版本資訊簡化：一行摘要 + 更早的只留版本號 */
 .version-item .vi-sum{font-size:13px;color:var(--text-sub);margin-top:2px}
@@ -2928,6 +3077,10 @@ body.ui-m3 .prov-sep::before,body.ui-m3 .prov-sep::after{background:var(--md-out
 .ap-old{background:linear-gradient(135deg,#1e293b,#334155)}
 .ap-new{background:linear-gradient(135deg,#3b82f6,#8b5cf6)}
 .ap-neo{background:linear-gradient(135deg,#7c3aed,#06b6d4)}
+.ap-bmp{background:repeating-linear-gradient(90deg,#141414 0 3px,#e8422c 3px 6px)}
+.ap-glass{background:linear-gradient(140deg,#f6b98c,#e0763a 62%,#2a2622)}
+.ap-neu{background:linear-gradient(145deg,#f4f1eb,#d6d0c4);border:1px solid #d6d0c4;box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),inset -2px -2px 4px rgba(176,167,150,.6)}
+.ap-brutal{background:#f5c518;border:2.5px solid #111;border-radius:4px}
 .ap-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .ap-txt b{font-size:14px;font-weight:700}
 .ap-txt small{font-size:11.5px;color:var(--text-sub)}
@@ -3261,6 +3414,81 @@ body.ui-apple #bottomNav .nav-item:active{transform:scale(.94)}
 /* 設定頁風格色塊 */
 body.ui-apple .ap-dot.ap-apple{background:linear-gradient(135deg,#0a84ff,#af52de,#5ac8fa)}
 
+/* ═══════════════════════════════════════════════════════════
+   v1.40.1 · 第五種介面風格「WhatsApp」（body.ui-wa）
+   WhatsApp Web 標誌性米黃塗鴉聊天背景 + 綠色氣泡 + 青綠主色。
+   全部掛在 body.ui-wa 之下，拿掉 class 就回到其他風格，互不影響。
+   ═══════════════════════════════════════════════════════════ */
+body.ui-wa{
+  --primary:#00a884;--primary-2:#06cf9c;--info:#53bdeb;
+  --border:rgba(11,20,26,.08);--border-strong:rgba(11,20,26,.16);
+}
+body.ui-wa.theme-light{
+  --bg-app:#efeae2;--bg-header:#f0f2f5;--bg-card:#ffffff;--bg-input:#ffffff;
+  --text-main:#111b21;--text-sub:#667781;--text-muted:#8696a0;
+}
+body.ui-wa:not(.theme-light){
+  --bg-app:#0b141a;--bg-header:#202c33;--bg-card:#233138;--bg-input:#2a3942;
+  --text-main:#e9edef;--text-sub:#aebac1;--text-muted:#8696a0;
+}
+/* 聊天背景：米黃 + 手繪塗鴉（data URI SVG，CSP 已放行 data:）；深色換暗色版 */
+body.ui-wa.theme-light #chatBox{
+  background-color:#efeae2 !important;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='none' stroke='%23d9cfc0' stroke-width='1.6' stroke-linecap='round' opacity='.55'><path d='M20 30c8-6 16-6 24 0M18 40l26-14'/><circle cx='120' cy='36' r='11'/><path d='M114 36h12M120 30v12'/><path d='M205 22l8 14-8 14-8-14z'/><path d='M40 120c10-10 20 10 30 0s20 10 30 0'/><path d='M150 110c0 14 20 14 20 0s-20-14-20 0z'/><circle cx='210' cy='130' r='9'/><path d='M206 130h8M210 126v8'/><path d='M30 205l10-16 10 16z'/><path d='M100 200c6-8 14-8 20 0M104 210c6-8 14-8 20 0'/><path d='M190 196c8 0 8 12 16 12s8-12 16-12'/><path d='M60 80c4-4 8-4 12 0M180 70l6 6-6 6-6-6z'/></g></svg>") !important;
+  background-repeat:repeat !important;
+}
+body.ui-wa:not(.theme-light) #chatBox{
+  background-color:#0b141a !important;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='none' stroke='%2322333c' stroke-width='1.6' stroke-linecap='round' opacity='.5'><path d='M20 30c8-6 16-6 24 0M18 40l26-14'/><circle cx='120' cy='36' r='11'/><path d='M114 36h12M120 30v12'/><path d='M205 22l8 14-8 14-8-14z'/><path d='M40 120c10-10 20 10 30 0s20 10 30 0'/><path d='M150 110c0 14 20 14 20 0s-20-14-20 0z'/><circle cx='210' cy='130' r='9'/><path d='M206 130h8M210 126v8'/><path d='M30 205l10-16 10 16z'/><path d='M100 200c6-8 14-8 20 0M104 210c6-8 14-8 20 0'/><path d='M190 196c8 0 8 12 16 12s8-12 16-12'/><path d='M60 80c4-4 8-4 12 0M180 70l6 6-6 6-6-6z'/></g></svg>") !important;
+  background-repeat:repeat !important;
+}
+/* 氣泡：自己綠色（右），對方白色／深灰（左）；尖角 --bb 跟色 */
+body.ui-wa .msg .bubble{border-radius:9px;box-shadow:0 1px 1px rgba(11,20,26,.13);padding:7px 10px 8px}
+body.ui-wa .msg.me .bubble{
+  background:#d9fdd3 !important;color:#111b21 !important;--bb:#d9fdd3 !important;
+  border-bottom-right-radius:2px;
+}
+body.ui-wa:not(.theme-light) .msg.me .bubble{
+  background:#005c4b !important;color:#e9edef !important;--bb:#005c4b !important;
+}
+body.ui-wa .msg:not(.me) .bubble{
+  background:#ffffff !important;color:#111b21 !important;--bb:#ffffff !important;
+  border-bottom-left-radius:2px;
+}
+body.ui-wa:not(.theme-light) .msg:not(.me) .bubble{
+  background:#202c33 !important;color:#e9edef !important;--bb:#202c33 !important;
+}
+body.ui-wa .bubble .mention{background:rgba(0,168,132,.22)}
+body.ui-wa .msg .meta{color:var(--text-muted)}
+body.ui-wa .msg-receipt.read{color:var(--info)}
+/* 頂欄 / 輸入欄：實色 WhatsApp 灰 */
+body.ui-wa header,body.ui-wa #privateChatScreen .pc-header{background:var(--bg-header);border-bottom:1px solid var(--border)}
+body.ui-wa #inputBar,body.ui-wa #privateChatScreen .pc-input-bar{background:var(--bg-header);border-top:1px solid var(--border)}
+body.ui-wa #inputBar input,body.ui-wa #privateChatScreen .pc-input-bar input{border-radius:22px !important}
+body.ui-wa #sendBtn,body.ui-wa #privateChatScreen .pc-input-bar>button[data-action="submitGroupMessage"],
+body.ui-wa #privateChatScreen .pc-input-bar>button[data-action="submitAIPrivateMessage"]{
+  background:var(--primary) !important;color:#fff !important;border-radius:50% !important;
+}
+body.ui-wa #bottomNav{background:var(--bg-header);border-top:1px solid var(--border)}
+body.ui-wa #bottomNav .nav-item.on{color:var(--primary)}
+/* 按鈕 / 卡片 */
+body.ui-wa .btn-primary,body.ui-wa .btn-ok{background:var(--primary) !important;color:#fff !important;border:none !important}
+body.ui-wa .card,body.ui-wa .realname-card,body.ui-wa .profile-card,body.ui-wa .sn-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+}
+body.ui-wa input[type=text],body.ui-wa input[type=password],body.ui-wa textarea,body.ui-wa select{
+  background:var(--bg-input) !important;border:1px solid var(--border-strong) !important;color:var(--text-main) !important;
+}
+/* 全頁子頁用實色，蓋掉 .fullPage 的玻璃底 */
+body.ui-wa .fullPage{background:var(--bg-app) !important;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.ui-wa .fp-header{background:var(--bg-header);border-bottom:1px solid var(--border)}
+/* 設定頁風格色塊 */
+body.ui-wa .ap-dot.ap-wa{background:#00a884}
+/* 登入頁 */
+body.ui-wa #loginCard,body.ui-wa .login-card{background:var(--bg-card) !important;border:1px solid var(--border) !important;border-radius:18px !important}
+body.ui-wa #loginBtn{background:var(--primary) !important;color:#fff !important;border-radius:12px !important}
+body.ui-wa #loginScreen .lg-label{display:block;font-size:12px;font-weight:600;color:var(--text-sub);margin:0 0 6px 2px}
+
 
 /* 瘦身：原本 56px 輸入框和 48px 登入鍵在手機上太肥 */
 #loginCard{padding:24px 20px;max-width:360px}
@@ -3277,6 +3505,632 @@ body.ui-m3 .prov-btn{height:42px;margin-top:8px}
   body.ui-m3 #loginLogo{margin-top:0}
   body.ui-m3 .top-controls{top:10px;right:10px}
   #loginScreen{align-items:flex-start;justify-content:flex-start;padding-top:max(18px,env(safe-area-inset-top))}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v1.40.1 · 新增四種介面風格（2026-12-10 重做）
+
+   依據视頵020《6种像素风高级交互》开头 10 秒真正列出的四套：
+   同一个后台 → 玻璃 → 拟物 → 野兽派，然后本期换成像素（位图风）。
+   ① 點陣位圖風 ui-bmp    —— 1px 硬邊、黑白＋橙、點陣紋、等寬字（＝视頵的「像素／位圖風」）
+   ② 玻璃擬態   ui-glass   —— 暖橙半透明玻璃、白邊高光、背景模糊、深色對比塊
+   ③ 新擬物     ui-neu     —— 米灰同色底、浮雕雙陰影、寶藍強調、內凹輸入框
+   ④ 野獸派     ui-brutal  —— 米白底、純色塊＋粗黑邊＋硬陰影、黃藍高亮、粗黑字
+   全部掛在 body.ui-* 之下，拿掉 class 就回到其他風格，互不影響。
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────── ① 點陣位圖風 ui-bmp ─────────────── */
+body.ui-bmp{
+  --primary:#e8422c;--primary-2:#ff7a3d;--info:#2563eb;--gold:#d97706;
+  --border:#1a1a1a;--border-strong:#1a1a1a;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+body.ui-bmp.theme-light{
+  --bg-app:#f4f2ec;--bg-header:#ffffff;--bg-card:#ffffff;--bg-input:#ffffff;
+  --text-main:#141414;--text-sub:#4b4b4b;--text-muted:#8a8a8a;
+}
+body.ui-bmp:not(.theme-light){
+  --bg-app:#16181c;--bg-header:#202329;--bg-card:#202329;--bg-input:#262a31;
+  --text-main:#f2f0e9;--text-sub:#b9bcc4;--text-muted:#7c808b;
+  --border:#e8e6df;--border-strong:#e8e6df;
+}
+body.ui-bmp.theme-light #chatBox{
+  background-color:#f4f2ec !important;
+  background-image:radial-gradient(#d5d2c8 1px,transparent 1px) !important;
+  background-size:16px 16px !important;
+}
+body.ui-bmp:not(.theme-light) #chatBox{
+  background-color:#16181c !important;
+  background-image:radial-gradient(#31353d 1px,transparent 1px) !important;
+  background-size:16px 16px !important;
+}
+body.ui-bmp .card,body.ui-bmp .realname-card,body.ui-bmp .profile-card,body.ui-bmp .sn-card,
+body.ui-bmp #loginCard,body.ui-bmp .login-card,body.ui-bmp .fullPage{
+  border:1.5px solid var(--border) !important;border-radius:2px !important;
+  box-shadow:4px 4px 0 var(--border) !important;background:var(--bg-card) !important;
+}
+body.ui-bmp .btn-primary,body.ui-bmp .btn-ok,body.ui-bmp #loginBtn,body.ui-bmp #sendBtn,
+body.ui-bmp .pb-filled,body.ui-bmp .fb-btn{
+  border:1.5px solid var(--border) !important;border-radius:2px !important;
+  background:var(--text-main) !important;color:var(--bg-app) !important;
+  font-family:inherit;font-weight:700;
+  box-shadow:3px 3px 0 var(--primary) !important;transition:transform .12s !important;
+}
+body.ui-bmp .btn-primary:hover,body.ui-bmp #loginBtn:hover,body.ui-bmp #sendBtn:hover{
+  transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--primary) !important;
+}
+body.ui-bmp .btn-primary:active,body.ui-bmp #sendBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--primary) !important}
+body.ui-bmp input[type=text],body.ui-bmp input[type=password],body.ui-bmp textarea,body.ui-bmp select,
+body.ui-bmp #msgInput,body.ui-bmp #searchInput{
+  border:1.5px solid var(--border) !important;border-radius:2px !important;
+  background:var(--bg-input) !important;color:var(--text-main) !important;
+}
+body.ui-bmp .msg .bubble{border:1.5px solid var(--border);border-radius:2px;box-shadow:3px 3px 0 rgba(0,0,0,.12)}
+body.ui-bmp .msg.me .bubble{background:var(--text-main) !important;color:var(--bg-app) !important;--bb:var(--text-main) !important}
+body.ui-bmp .msg:not(.me) .bubble{background:var(--bg-card) !important;color:var(--text-main) !important;--bb:var(--bg-card) !important}
+body.ui-bmp header,body.ui-bmp #inputBar,body.ui-bmp #bottomNav,body.ui-bmp .fp-header,body.ui-bmp .pc-header{
+  background:var(--bg-header) !important;border-bottom:1.5px solid var(--border)}
+body.ui-bmp .fullPage{background:var(--bg-app) !important;backdrop-filter:none}
+body.ui-bmp #bottomNav .nav-item.on{color:var(--primary);font-weight:800}
+body.ui-bmp .ap-dot.ap-bmp{background:repeating-linear-gradient(90deg,#141414 0 3px,#e8422c 3px 6px)}
+body.ui-bmp .title,body.ui-bmp h1{letter-spacing:.06em}
+
+/* ─────────────── ② 玻璃擬態 ui-glass ─────────────── */
+body.ui-glass{
+  --primary:#e0763a;--primary-2:#f3a469;--info:#2a2622;--gold:#d9953c;
+  --border:rgba(255,255,255,.7);--border-strong:rgba(255,255,255,.9);
+  --gl-blur:20px;
+}
+body.ui-glass.theme-light{
+  --bg-app:#ebe4dc;--bg-header:rgba(255,255,255,.5);--bg-card:rgba(255,255,255,.42);--bg-input:rgba(255,255,255,.58);
+  --text-main:#2b2420;--text-sub:#6d6055;--text-muted:#9d9188;
+}
+body.ui-glass:not(.theme-light){
+  --bg-app:#1a1614;--bg-header:rgba(58,48,42,.5);--bg-card:rgba(66,55,48,.42);--bg-input:rgba(76,63,54,.5);
+  --text-main:#f8efe4;--text-sub:#cbb9a8;--text-muted:#96857a;
+  --border:rgba(255,255,255,.16);--border-strong:rgba(255,255,255,.3);
+}
+/* 玻璃背後要有東西才透得出來：暖橙大色斑 */
+body.ui-glass.theme-light{
+  background:
+    radial-gradient(680px 460px at 6% -4%,#f6b98c 0%,transparent 60%),
+    radial-gradient(760px 520px at 104% 10%,#eda173 0%,transparent 58%),
+    radial-gradient(620px 520px at 46% 104%,#cdb49b 0%,transparent 64%),
+    #ebe4dc fixed !important;
+}
+body.ui-glass:not(.theme-light){
+  background:
+    radial-gradient(680px 460px at 6% -4%,rgba(224,118,58,.42) 0%,transparent 60%),
+    radial-gradient(760px 520px at 104% 10%,rgba(243,164,105,.3) 0%,transparent 58%),
+    #1a1614 fixed !important;
+}
+body.ui-glass #chatBox{background:transparent !important}
+body.ui-glass .card,body.ui-glass .realname-card,body.ui-glass .profile-card,body.ui-glass .sn-card,
+body.ui-glass #loginCard,body.ui-glass .login-card,body.ui-glass .fullPage{
+  border:1px solid var(--border) !important;border-radius:22px !important;
+  background:var(--bg-card) !important;
+  -webkit-backdrop-filter:blur(var(--gl-blur)) saturate(1.7);
+  backdrop-filter:blur(var(--gl-blur)) saturate(1.7);
+  box-shadow:0 10px 30px -12px rgba(90,58,34,.42),inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+body.ui-glass .btn-primary,body.ui-glass .btn-ok,body.ui-glass #loginBtn,body.ui-glass #sendBtn,
+body.ui-glass .pb-filled,body.ui-glass .fb-btn{
+  border:1px solid rgba(255,255,255,.72) !important;border-radius:15px !important;
+  background:linear-gradient(180deg,var(--primary-2),var(--primary)) !important;
+  color:#fff !important;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 20px -8px rgba(224,118,58,.85) !important;
+  transition:transform .16s,box-shadow .16s,filter .16s !important;
+}
+body.ui-glass .btn-primary:hover,body.ui-glass #loginBtn:hover,body.ui-glass #sendBtn:hover{
+  filter:brightness(1.06);transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 26px -8px rgba(224,118,58,.9) !important;
+}
+body.ui-glass .btn-primary:active,body.ui-glass #sendBtn:active{transform:scale(.97)}
+body.ui-glass input[type=text],body.ui-glass input[type=password],body.ui-glass textarea,body.ui-glass select,
+body.ui-glass #msgInput,body.ui-glass #searchInput{
+  border:1px solid var(--border-strong) !important;border-radius:14px !important;
+  background:var(--bg-input) !important;color:var(--text-main) !important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.7) !important;
+}
+body.ui-glass .msg .bubble{
+  border:1px solid var(--border);border-radius:18px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 14px -8px rgba(90,58,34,.4);
+}
+body.ui-glass .msg.me .bubble{background:rgba(224,118,58,.9) !important;color:#fff !important;--bb:rgba(224,118,58,.9) !important;border-color:rgba(255,255,255,.5)}
+body.ui-glass .msg:not(.me) .bubble{background:rgba(255,255,255,.62) !important;color:var(--text-main) !important;--bb:rgba(255,255,255,.62) !important}
+body.ui-glass:not(.theme-light) .msg:not(.me) .bubble{background:rgba(70,58,50,.62) !important;color:var(--text-main) !important;--bb:rgba(70,58,50,.62) !important}
+body.ui-glass header,body.ui-glass #inputBar,body.ui-glass #bottomNav,body.ui-glass .fp-header,body.ui-glass .pc-header{
+  background:var(--bg-header) !important;border-bottom:1px solid var(--border);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+}
+body.ui-glass .fullPage{background:var(--bg-app) !important;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.ui-glass #bottomNav .nav-item.on{color:var(--primary);font-weight:700}
+body.ui-glass .ap-dot.ap-glass{background:linear-gradient(140deg,#f6b98c,#e0763a 62%,#2a2622)}
+body.ui-glass .section-title{font-weight:700;letter-spacing:.02em}
+body.ui-glass .rich-dark,body.ui-glass .hero-dark{
+  background:#211d1a !important;color:#f8efe4 !important;border-color:rgba(255,255,255,.14) !important;
+}
+
+/* ─────────────── ③ 新擬物 ui-neu ─────────────── */
+body.ui-neu{
+  --primary:#2547d0;--primary-2:#4a6bff;--info:#2547d0;--gold:#c98a19;
+  --border:#dcd7cd;--border-strong:#c9c2b6;
+  --neu-hi:rgba(255,255,255,.95);--neu-sh:rgba(176,167,150,.55);
+}
+body.ui-neu.theme-light{
+  --bg-app:#ece9e3;--bg-header:#ece9e3;--bg-card:#f0ede7;--bg-input:#e6e2da;
+  --text-main:#2b2823;--text-sub:#6c665c;--text-muted:#9c9589;
+}
+body.ui-neu:not(.theme-light){
+  --bg-app:#22242a;--bg-header:#22242a;--bg-card:#262930;--bg-input:#1e2027;
+  --text-main:#eceaf4;--text-sub:#a8adbb;--text-muted:#757b88;
+  --border:#32353d;--border-strong:#3a3e47;
+  --neu-hi:rgba(255,255,255,.07);--neu-sh:rgba(0,0,0,.55);
+}
+body.ui-neu,body.ui-neu #chatBox{background-image:none !important;background-color:var(--bg-app) !important}
+body.ui-neu .card,body.ui-neu .realname-card,body.ui-neu .profile-card,body.ui-neu .sn-card,
+body.ui-neu #loginCard,body.ui-neu .login-card,body.ui-neu .fullPage{
+  border:none !important;border-radius:16px !important;background:var(--bg-card) !important;
+  box-shadow:6px 6px 14px var(--neu-sh),-6px -6px 14px var(--neu-hi) !important;
+}
+body.ui-neu .btn-primary,body.ui-neu .btn-ok,body.ui-neu #loginBtn,body.ui-neu #sendBtn,
+body.ui-neu .pb-filled,body.ui-neu .fb-btn{
+  border:none !important;border-radius:14px !important;
+  background:var(--primary) !important;color:#fff !important;font-weight:700;
+  box-shadow:4px 4px 10px var(--neu-sh),-4px -4px 10px var(--neu-hi) !important;
+  transition:box-shadow .16s,transform .12s !important;
+}
+body.ui-neu .btn-primary:hover,body.ui-neu #loginBtn:hover,body.ui-neu #sendBtn:hover{
+  background:var(--primary-2) !important;transform:translateY(-1px);
+}
+body.ui-neu .btn-primary:active,body.ui-neu #sendBtn:active{
+  box-shadow:inset 3px 3px 7px rgba(0,0,0,.3),inset -3px -3px 7px rgba(255,255,255,.28) !important;
+  transform:translate(1px,1px) !important;
+}
+body.ui-neu input[type=text],body.ui-neu input[type=password],body.ui-neu textarea,body.ui-neu select,
+body.ui-neu #msgInput,body.ui-neu #searchInput{
+  border:none !important;border-radius:13px !important;background:var(--bg-input) !important;
+  color:var(--text-main) !important;
+  box-shadow:inset 3px 3px 7px var(--neu-sh),inset -3px -3px 7px var(--neu-hi) !important;
+}
+body.ui-neu .msg .bubble{
+  border:none;border-radius:16px;
+  box-shadow:3px 3px 8px var(--neu-sh),-3px -3px 8px var(--neu-hi);
+}
+body.ui-neu .msg.me .bubble{background:var(--primary) !important;color:#fff !important;--bb:var(--primary) !important}
+body.ui-neu .msg:not(.me) .bubble{background:var(--bg-card) !important;color:var(--text-main) !important;--bb:var(--bg-card) !important}
+body.ui-neu header,body.ui-neu #inputBar,body.ui-neu #bottomNav,body.ui-neu .fp-header,body.ui-neu .pc-header{
+  background:var(--bg-header) !important;border-bottom:none;
+  box-shadow:0 4px 12px -8px var(--neu-sh);
+}
+body.ui-neu .fullPage{background:var(--bg-app) !important;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.ui-neu #bottomNav .nav-item.on{color:var(--primary);font-weight:700}
+body.ui-neu .ap-dot.ap-neu{
+  background:linear-gradient(145deg,#f4f1eb,#d6d0c4);border:1px solid #d6d0c4;
+  box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),inset -2px -2px 4px rgba(176,167,150,.6);
+}
+body.ui-neu .section-title{color:var(--primary);font-weight:700}
+
+/* ─────────────── ④ 野獸派 ui-brutal ─────────────── */
+body.ui-brutal{
+  --primary:#f5c518;--primary-2:#a8c8e8;--info:#111111;--gold:#f5c518;
+  --border:#111111;--border-strong:#111111;
+  --br-shadow:4px 4px 0 #111111;
+}
+body.ui-brutal.theme-light{
+  --bg-app:#f2efe6;--bg-header:#f7f4ea;--bg-card:#ffffff;--bg-input:#ffffff;
+  --text-main:#0d0d0d;--text-sub:#3a3a36;--text-muted:#7a7670;
+}
+body.ui-brutal:not(.theme-light){
+  --bg-app:#141414;--bg-header:#1c1c1c;--bg-card:#232323;--bg-input:#1a1a1a;
+  --text-main:#faf7ee;--text-sub:#bcb9b0;--text-muted:#85827a;
+  --border:#f2efe6;--border-strong:#f2efe6;--br-shadow:4px 4px 0 #f2efe6;
+}
+body.ui-brutal,body.ui-brutal #chatBox{background-image:none !important;background-color:var(--bg-app) !important}
+body.ui-brutal .card,body.ui-brutal .realname-card,body.ui-brutal .profile-card,body.ui-brutal .sn-card,
+body.ui-brutal #loginCard,body.ui-brutal .login-card,body.ui-brutal .fullPage{
+  border:2.5px solid var(--border) !important;border-radius:10px !important;
+  background:var(--bg-card) !important;box-shadow:var(--br-shadow) !important;
+}
+body.ui-brutal .btn-primary,body.ui-brutal .btn-ok,body.ui-brutal #loginBtn,body.ui-brutal #sendBtn,
+body.ui-brutal .pb-filled,body.ui-brutal .fb-btn{
+  border:2.5px solid var(--border) !important;border-radius:9px !important;
+  background:var(--primary) !important;color:#0d0d0d !important;
+  font-weight:800;letter-spacing:.01em;box-shadow:var(--br-shadow) !important;
+  transition:transform .1s,box-shadow .1s !important;
+}
+body.ui-brutal .btn-primary:hover,body.ui-brutal #loginBtn:hover,body.ui-brutal #sendBtn:hover{
+  transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--border) !important;
+}
+body.ui-brutal .btn-primary:active,body.ui-brutal #sendBtn:active{
+  transform:translate(4px,4px);box-shadow:0 0 0 var(--border) !important;
+}
+body.ui-brutal input[type=text],body.ui-brutal input[type=password],body.ui-brutal textarea,body.ui-brutal select,
+body.ui-brutal #msgInput,body.ui-brutal #searchInput{
+  border:2.5px solid var(--border) !important;border-radius:9px !important;
+  background:var(--bg-input) !important;color:var(--text-main) !important;box-shadow:none !important;
+}
+body.ui-brutal .msg .bubble{border:2.5px solid var(--border);border-radius:10px;box-shadow:3px 3px 0 var(--border)}
+body.ui-brutal .msg.me .bubble{background:var(--primary) !important;color:#0d0d0d !important;--bb:var(--primary) !important}
+body.ui-brutal:not(.theme-light) .msg.me .bubble{background:#f5c518 !important;color:#0d0d0d !important;--bb:#f5c518 !important}
+body.ui-brutal .msg:not(.me) .bubble{background:var(--bg-card) !important;color:var(--text-main) !important;--bb:var(--bg-card) !important}
+body.ui-brutal header,body.ui-brutal #inputBar,body.ui-brutal #bottomNav,body.ui-brutal .fp-header,body.ui-brutal .pc-header{
+  background:var(--bg-header) !important;border-bottom:2.5px solid var(--border);
+}
+body.ui-brutal .fullPage{background:var(--bg-app) !important;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.ui-brutal #bottomNav .nav-item.on{
+  color:#0d0d0d;background:var(--primary);font-weight:800;
+  border:2px solid var(--border);border-radius:8px;
+}
+body.ui-brutal .ap-dot.ap-brutal{background:#f5c518;border:2.5px solid #111;border-radius:4px}
+body.ui-brutal h1,body.ui-brutal .fp-title,body.ui-brutal .title{font-weight:900;letter-spacing:-.01em}
+body.ui-brutal .section-title{
+  background:var(--primary);color:#0d0d0d;display:inline-block;
+  padding:3px 9px;border:2px solid var(--border);border-radius:6px;font-weight:800;
+}
+body.ui-brutal:not(.theme-light) .section-title{background:#f5c518;color:#0d0d0d;border-color:#f2efe6}
+
+/* 位圖／擬物／野獸派：蓋掉經典版的全站光斑漸層，背景保持乾淨 */
+body.ui-bmp,body.ui-neu,body.ui-brutal{
+  background-image:none !important;
+  background-color:var(--bg-app) !important;
+}
+body.ui-bmp:not(.theme-light),body.ui-neu:not(.theme-light),body.ui-brutal:not(.theme-light){
+  background-image:none !important;
+}
+
+/* ── 四套共通：窄屏適配 ── */
+@media(max-width:520px){
+  body.ui-bmp .card,body.ui-glass .card,body.ui-neu .card,body.ui-brutal .card{box-shadow:none}
+  body.ui-glass #chatBox{background-attachment:scroll !important}
+  body.ui-bmp .btn-primary,body.ui-glass .btn-primary,body.ui-neu .btn-primary,body.ui-brutal .btn-primary{min-height:38px}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v1.40.1 · 連續圓角 / Corner Smoothing（視頻025，2026-12-10）
+   Figma「圓角 96 + 圓角平滑 60%」在網頁對應 CSS `corner-shape: squircle`。
+   用 @supports 漸進增強：支援的瀏覽器（Chrome 139+ / Safari 18.4+）自動
+   把原本的圓角變成 iOS 那種連續平滑曲線；不支援的瀏覽器維持原本 border-radius，
+   不會壞掉。位圖風 / 雜誌排版刻意用方角，手繪草圖用不對稱 wobble 邊，故不納入。
+   ═══════════════════════════════════════════════════════════════════════ */
+@supports (corner-shape: squircle){
+  /* Material / 蘋果 / 霓虹 / WhatsApp / Y2K 的圓角表面一律升級成連續圓角 */
+  body.ui-m3 .card, body.ui-m3 .btn-primary, body.ui-m3 .hbtn, body.ui-m3 .nav-item,
+  body.ui-apple .gcard, body.ui-apple .btn, body.ui-neo .card, body.ui-wa .msg .bubble,
+  body.ui-glass .card, body.ui-glass .btn-primary, body.ui-glass #loginCard,
+  .ap-opt, .ap-theme, .realname-card, .profile-card, .sn-card,
+  #loginCard, #loginBtn, #sendBtn, #msgInput, .btn-primary, .btn-ok{
+    corner-shape:squircle;
+  }
+}
+/* 沒有 corner-shape 的瀏覽器：用 8 值 border-radius 近似連續曲線，至少不是死板四分之一圓 */
+@supports not (corner-shape: squircle){
+  body.ui-apple .gcard, body.ui-glass .card, .realname-card, .profile-card{
+    border-radius:26% / 26%;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v1.40.1 · 頂欄隨滾動聯動（視頻028：收縮＋毛玻璃＋標題浮現）
+   聊天訊息往下滑超過 24px 時，頂欄自動收緊、加毛玻璃與浮起陰影，
+   標題由普通變粗；回到頂部就還原。不影響方角／手繪風格的角形。
+   ═══════════════════════════════════════════════════════════════════════ */
+header.hdr-scrolled{
+  min-height:38px;padding-top:5px;padding-bottom:5px;
+  background:color-mix(in srgb,var(--bg-header) 78%,transparent) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:0 4px 18px -8px rgba(0,0,0,.35);
+  transition:min-height .25s cubic-bezier(.22,1,.36,1),padding .25s,box-shadow .25s,background .25s;
+}
+header.hdr-scrolled .title{font-weight:800;letter-spacing:.02em;transition:font-weight .2s,letter-spacing .2s}
+header:not(.hdr-scrolled){transition:min-height .25s cubic-bezier(.22,1,.36,1),padding .25s,box-shadow .25s,background .25s}
+/* 對話/View 標題也適用 */
+#privateChatScreen .pc-header.hdr-scrolled{
+  background:color-mix(in srgb,var(--bg-header) 80%,transparent) !important;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 4px 18px -8px rgba(0,0,0,.35);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v1.40.1 · 桌面三欄：對話頁只佔右邊聊天區（2026-12-10 用戶指正）
+   私人對話／群聊／系統通知以前都是 position:fixed;inset:0，一打開就鋪滿
+   整個視窗，左邊導覽列同會話列表全部被蓋住 —— 同「大廳聊天室」完全兩個樣。
+   現在（≥1100px）帶 .desk-pane-page 的頁面由會話列表右邊開始，右邊貼齊視窗，
+   左邊導覽列／會話列表照樣見到、照樣可以點；<1100px 手機／平板完全不受影響
+   （那些頁面根本不會有 .desk-pane-page，仍然係原本的整頁）。
+   ═══════════════════════════════════════════════════════════════════════ */
+@media(min-width:1100px){
+  body{--desk-rail-w:64px}
+  body.desk-rail-open{--desk-rail-w:172px}
+  #privateChatScreen.desk-pane-page,
+  #systemNoticeOverlay.desk-pane-page,
+  .fullPage.desk-pane-page{
+    left:calc(var(--desk-rail-w) + 300px);
+    right:0;
+    width:auto;
+  }
+  /* 一條細邊，令右邊聊天區同左邊列表分得開（同大廳的 header 分隔線呼應） */
+  #privateChatScreen.desk-pane-page{border-left:1px solid var(--border)}
+  /* 管理員「以該用戶身份進入」時上面有 38px 橫幅，三欄會整體下移，
+     對話頁要一齊落，否則頂欄會被橫幅蓋住。 */
+  body.as-on #privateChatScreen.desk-pane-page,
+  body.as-on #systemNoticeOverlay.desk-pane-page,
+  body.as-on .fullPage.desk-pane-page{top:38px;bottom:0;height:auto}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v1.40.1 · 用手機掃碼／配對碼登入（2026-12-10）
+   登入頁多一粒「用手機掃碼登入」，按下去出 QR + 6 位碼，
+   手機（已登入）掃碼或輸碼確認，電腦就自動登入。原理同 WhatsApp 連結裝置。
+   下面全部係新 class，唔會影響原本任何頁面。
+   ═══════════════════════════════════════════════════════════════════════ */
+#pairLoginBtn{display:block;width:100%;margin-top:10px;height:44px;border-radius:var(--r-3);
+  border:1px solid var(--border-strong);background:transparent;color:var(--text-main);
+  font-size:14px;font-family:inherit;cursor:pointer;transition:background var(--dur-1)}
+#pairLoginBtn:hover{background:rgba(148,163,184,.12)}
+body.ui-m3 #pairLoginBtn{height:48px;border-radius:999px;font-size:14.5px;font-weight:500}
+.pq-ov{position:fixed;inset:0;z-index:10002;background:rgba(6,10,18,.72);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.pq-ov.hidden{display:none}
+body.theme-light .pq-ov{background:rgba(236,240,246,.82)}
+.pq-card{width:100%;max-width:352px;max-height:92dvh;overflow-y:auto;background:var(--bg-card);
+  border:1px solid var(--border-strong);border-radius:22px;padding:20px 18px 16px;
+  text-align:center;position:relative;box-shadow:0 26px 64px rgba(0,0,0,.42)}
+.pq-x{position:absolute;right:8px;top:8px;width:34px;height:34px;border:0;border-radius:50%;
+  background:transparent;color:var(--text-sub);font-size:17px;cursor:pointer;line-height:1}
+.pq-x:hover{background:rgba(148,163,184,.16)}
+.pq-h1{font-size:17px;font-weight:700;margin:4px 8px 6px;color:var(--text-main)}
+.pq-sub{font-size:12.5px;color:var(--text-sub);line-height:1.65;margin:0 2px 14px}
+.pq-qr{width:172px;height:172px;margin:0 auto 12px;background:#fff;border-radius:14px;padding:9px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+.pq-qr svg{width:100%;height:100%;display:block}
+.pq-code{font-size:33px;font-weight:800;letter-spacing:7px;font-variant-numeric:tabular-nums;
+  margin:2px 0 6px;color:var(--text-main);user-select:all}
+.pq-hint{font-size:12.5px;color:var(--text-sub);min-height:18px;margin:0 0 10px;line-height:1.5}
+.pq-hint.err{color:var(--danger)}
+.pq-hint.ok{color:var(--ok-tx)}
+.pq-tip{font-size:11.5px;color:var(--text-muted);line-height:1.7;text-align:left;
+  background:rgba(148,163,184,.1);border-radius:12px;padding:10px 12px;margin-top:4px}
+.pq-btn{display:block;width:100%;height:46px;margin-top:10px;border:0;border-radius:999px;
+  font-size:14.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:filter var(--dur-1)}
+.pq-btn.primary{background:var(--primary);color:#fff}
+.pq-btn.primary:hover{filter:brightness(1.08)}
+.pq-btn.ghost{background:transparent;color:var(--text-main);border:1px solid var(--border-strong)}
+.pq-btn.danger{background:rgba(239,68,68,.14);color:#ef4444}
+.pq-btn:disabled{opacity:.55;cursor:default}
+#pairCodeInput{width:100%;box-sizing:border-box;height:56px;text-align:center;font-size:25px;
+  letter-spacing:9px;border-radius:14px !important;box-shadow:none !important;
+  border:1px solid var(--border-strong) !important;background:var(--bg-input) !important;
+  color:var(--text-main);font-family:inherit;outline:none;font-variant-numeric:tabular-nums;
+  padding:0 12px;margin-bottom:4px}
+#pairCodeInput::placeholder{letter-spacing:2px;font-size:15px;color:var(--text-muted)}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.40.1 · UI 手法層（2026-12-10 夜，12 個教學視頻蒸餾）
+   ───────────────────────────────────────────────────────────────────────────
+   把 12 條片拆出嚟嘅手法，逐套套落現有 9 套皮膚（old / new / neo / apple /
+   wa / bmp / glass / neu / brutal）。全部係新增規則，冇改上面任何一條；
+   任何時候拿掉 body 上嘅 class，就完全回到原本樣，雙軌照舊。
+
+   對應關係（詳見回覆裏的表格）：
+     · 全部 9 套      → 彈簧曲線、進出場緩動方向、逐條卡入、頁面轉場
+     · glass          → 液態玻璃折射邊、1px 內高光、聚光燈卡片
+     · neu            → 拉絲金屬細紋、雙向內陰影、嵌套圓角
+     · neo            → 漸變描邊（只給最重要的卡）、柔光暈
+     · brutal         → 硬陰影位移（按下去真的陷落）、磁吸
+     · bmp            → steps() 像素入場、方角、點陣底
+     · wa             → 列表側滑、長按選單、氣泡過沖
+     · apple          → 彈簧、連續曲率、共享元素展開感、磁吸
+     · old / new      → 只補緩動方向同 stagger，唔動結構
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 運動令牌：三條阻尼彈簧（視頻 162 / 131 / 141-19） ─────────────
+   以前全站用固定時長 + 貝塞爾，好順但「死」；阻尼彈簧會帶住手指嘅速度，
+   過沖多少一眼就分得出。三條曲線各有分工，唔可以周圍用：
+     --spring-ui    過沖 14.7%  → 卡片、訊息、彈窗（一屏只給 1-2 個）
+     --spring-badge 過沖 24.8%  → 徽章、讚好、紅點（細元素才撐得住）
+     --spring-panel 過沖  1.5%  → 大面板、抽屜（大面積過沖會暈）
+   數值係用 ζ/ωn 採樣出嚟嘅 linear()，Chrome 99+ / Safari 17.2+ 支援；
+   唔支援嘅瀏覽器整條 animation 無效 → 下面每條都有 cubic-bezier 做後備。 */
+:root{
+  --spring-ui:linear(0,0.1088,0.3506,0.6221,0.8568,1.023,1.1159,1.1472,1.1361,1.1025,1.0622,1.0262,0.9999,0.9845,0.9785,0.9793,0.9839,0.9898,0.9953,0.9995,1.002,1.0031,1.0031,1.0025,1.0016,1.0008,1.0002,0.9997,0.9996,0.9995,1);
+  --spring-badge:linear(0,0.1228,0.4037,0.723,0.9943,1.172,1.2483,1.241,1.181,1.1006,1.0252,0.9703,0.9415,0.9361,0.9472,0.9666,0.9868,1.003,1.0128,1.0163,1.0148,1.0105,1.0052,1.0006,0.9975,0.996,0.996,0.9969,0.9982,0.9994,1);
+  --spring-panel:linear(0,0.1049,0.3146,0.5308,0.7099,0.8403,0.9257,0.976,1.0021,1.0129,1.0152,1.0133,1.0101,1.0069,1.0042,1.0023,1.001,1.0003,0.9999,0.9998,0.9998,0.9998,0.9999,0.9999,0.9999,1,1,1,1,1,1);
+  /* 進場要快、離場要收（視頻 135）：這兩條同原本 --ease-out 並存 */
+  --ease-out-expo:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-quart:cubic-bezier(0.5,0,0.75,0);
+}
+
+/* 彈窗／卡片用彈簧彈入（視頻 162：彈窗唔用時長，用彈簧）。
+   只揀「真係要人望」嘅嗰幾個：一次性登入卡、版本提示、暱稱卡、二維碼卡。 */
+@keyframes cwSpringIn{
+  from{opacity:0;transform:scale(.92) translateY(6px)}
+  to{opacity:1;transform:none}
+}
+.pq-card,.vm-card,.ncard{
+  animation:cwSpringIn .5s var(--spring-ui) both !important;
+  transform-origin:50% 60%;
+}
+/* 彈窗遮罩淡入要跟住，唔好一齊「跳」 */
+.pq-ov,.ncard-mask{animation:cwFadeIn .18s var(--ease-out) both}
+@keyframes cwFadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── ② 進出場緩動方向（視頻 135） ────────────────────────────────────
+   進場 ease-out（一入嚟就衝，越近終點越慢）、離場 ease-in（慢慢起，走快啲）。
+   原本全站好多 transition 用預設 ease，兩頭一樣快，就會「生硬」。
+   呢度只補幾個高頻位置，唔會蓋到你自訂嘅。 */
+.btn-primary,.btn-ok,#sendBtn,#loginBtn,.pq-btn,.nav-item,.dc-item,.ai-row{
+  transition-timing-function:var(--ease-out-expo);
+}
+/* 小元素（下拉、tab）唔應該等 400ms：180ms 就夠（視頻 135 後半） */
+.nav-item,.dc-item,.ai-row{transition-duration:.18s}
+
+/* ── ③ 逐條卡入 stagger（視頻 141-18 / 131）：50ms，比原本 24ms 更清楚 ──
+   只改延遲嘅節奏，動畫本身唔動；首屏仍然只做一次。 */
+.msg.in-enter{animation-duration:.34s;animation-timing-function:var(--ease-out-expo)}
+
+/* ── ④ 頁面轉場：唔白屏，舊嘅淡出微微上移、新嘅接力入（視頻 141-11） ──
+   原本 pageInRight 係「由右推入」，桌面睇會覺得成頁橫掃；改成 0.4 秒接力。 */
+.anim-in-page{animation:cwPageIn .4s var(--ease-out-expo) both}
+@keyframes cwPageIn{
+  /* 唔用 scale：縮放會另開合成層，headless／無 GPU 環境會留低一塊黑色殘影
+     （2026-12-10 實測：加 scale(.995) 之後左邊列表位置永遠有一塊深色方塊，
+      重繪、resize 都刷唔走；拿掉 scale 即刻乾淨）。位移 + 淡入已經夠。 */
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+
+/* ── ⑤ 1px 內高光 + 液態玻璃折射邊（視頻 174-03 / 174-27） ─────────
+   貴價感有一半來自「卡片頂邊有一條光」。用偽元素畫，唔碰 box-shadow，
+   所以唔會蓋走各套原本嘅陰影。 */
+body.ui-glass .card,body.ui-glass .gcard,body.ui-glass #loginCard,
+body.ui-neu .card,body.ui-apple .gcard{
+  position:relative;
+}
+body.ui-glass .card::before,body.ui-glass #loginCard::before,
+body.ui-neu .card::before,body.ui-apple .gcard::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 34%,transparent 62%);
+  opacity:.55;mix-blend-mode:screen;
+}
+body.theme-light body.ui-glass .card::before,
+body.theme-light body.ui-glass #loginCard::before{opacity:.9;mix-blend-mode:normal}
+/* 高光層係絕對定位，預設會壓在文字上面（標題會發灰）；把內容提回上層。
+   只動 z-index，唔改任何排版。 */
+body.ui-glass .card > *,body.ui-neu .card > *,
+body.ui-glass #loginCard > *{position:relative;z-index:1}
+/* 液態玻璃：邊緣像透鏡，把背後的東西壓過去（內圈上白下暗） */
+body.ui-glass .card,body.ui-glass #loginCard{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(0,0,0,.10),
+    0 18px 40px -24px rgba(40,20,0,.6) !important;
+}
+
+/* ── ⑥ 聚光燈卡片：光跟住滑鼠，邊框一齊亮（視頻 174-11 / 131-03） ──
+   --mx/--my 由 JS 寫入（見下面 cwSpotlight），冇 JS 時停在中間，唔會壞。 */
+body.ui-glass .card,body.ui-neo .card,body.ui-apple .gcard{position:relative;overflow:hidden}
+body.ui-glass .card::after,body.ui-neo .card::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  opacity:0;transition:opacity .22s var(--ease-out);
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),
+    rgba(255,255,255,.20),rgba(255,255,255,.04) 45%,transparent 70%);
+}
+body.ui-glass .card:hover::after,body.ui-neo .card:hover::after{opacity:1}
+/* 觸控裝置冇 hover，唔好開（否則手指點完會残留一團光） */
+@media(hover:none){
+  body.ui-glass .card::after,body.ui-neo .card::after{display:none}
+}
+
+/* ── ⑦ 拉絲金屬（視頻 174-05）：neu 用 45° 細紋 + 壓印字 ────────────── */
+body.ui-neu .card{
+  /* 1px 一組太密，DPR 1 之下等於一層灰霧；改成 3px 一組，遠看是緞面、近看有絲紋 */
+  background-image:
+    repeating-linear-gradient(115deg,
+      rgba(255,255,255,.10) 0 1px,
+      rgba(0,0,0,.035) 1px 2px,
+      rgba(255,255,255,.045) 2px 4px),
+    linear-gradient(145deg,var(--bg-card),var(--bg-card)) !important;
+  background-blend-mode:soft-light,normal;
+}
+/* neu 的大面積白高光收細：蓋過 34% 會令標題發灰 */
+body.ui-neu .card::before{opacity:.34}
+body.ui-neu .card h3,body.ui-neu .card h4,body.ui-neu .section-title{
+  text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.18);
+}
+body.theme-light body.ui-neu .card h3,body.theme-light body.ui-neu .card h4{text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.12)}
+
+/* ── ⑧ 漸變描邊：只給「最惹人注意」的一張卡（視頻 174-08 / 14） ─────
+   用 mask 鏤空出 1.5px 邊，內容區照舊。neo 揀兌換／等級卡。 */
+body.ui-neo .card.cw-hero{
+  border:0 !important;
+  background-clip:padding-box;
+}
+body.ui-neo .card.cw-hero::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+  background:linear-gradient(135deg,#ff9d5c,#ff5c8a 45%,#7c5cff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  pointer-events:none;
+}
+
+/* ── ⑨ 位圖風：像素級 steps() 入場（視頻 020 的像素感） ──────────────
+   位圖風唔可以滑順，要一格格跳；用 steps(4) 就係「像素載入」。 */
+@keyframes cwPxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.ui-bmp .msg.in-enter,body.ui-bmp .anim-in-page{
+  animation:cwPxIn .36s steps(4,end) both !important;
+}
+/* 位圖風一律方角：連原本 squircle 都關掉，否則像素會「溶」 */
+body.ui-bmp .msg .bubble,body.ui-bmp .card,body.ui-bmp .btn-primary,
+body.ui-bmp #loginCard,body.ui-bmp #msgInput,body.ui-bmp .nav-item{
+  corner-shape:round !important;
+  border-radius:2px !important;
+}
+
+/* ── ⑩ 野獸派：按下去真的陷落（硬陰影位移，視頻 131 的「唔可以一齊跳」） ──
+   原本已經有 hover/active，但只做咗主按鈕；擴到卡片同 nav。 */
+body.ui-brutal .card,body.ui-brutal .nav-item,body.ui-brutal .dc-item{
+  transition:transform .12s var(--ease-out),box-shadow .12s var(--ease-out) !important;
+}
+body.ui-brutal .card:active{
+  transform:translate(4px,4px) !important;box-shadow:0 0 0 var(--border) !important;
+}
+
+/* ── ⑪ WhatsApp：氣泡過沖（細元素才用 --spring-badge）、列表側滑留位 ──
+   氣泡用彈簧會有「彈一下」的手感，但只限新訊息，舊訊息一次過唔彈。 */
+body.ui-wa .msg.in-enter{animation:cwSpringIn .34s var(--spring-badge) both}
+body.ui-wa .msg.me.in-enter{transform-origin:100% 100%}
+body.ui-wa .msg:not(.me).in-enter{transform-origin:0% 100%}
+/* 會話項長按／右鍵選單（視頻 209-03 長按菜單）。
+   原本想做側滑（209-02），但側滑要包 wrapper + overflow 裁切，
+   在無 GPU 的渲染管線會留一大塊黑色殘影（實測重繪都刷不掉），
+   所以改用同一條片的另一個手勢：長按。唔佔額外圖層，手機／桌面都夾。
+   桌面右鍵同樣叫得出來。 */
+.cw-menu{
+  position:fixed;z-index:10050;min-width:172px;padding:6px;
+  background:var(--bg-card);border:1px solid var(--border-strong);border-radius:16px;
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:0 18px 44px -14px rgba(0,0,0,.55);
+  animation:cwSpringIn .32s var(--spring-ui) both;transform-origin:22% 8%;
+}
+.cw-menu .cw-menu-t{
+  font-size:11.5px;color:var(--text-muted);padding:5px 12px 8px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px;
+}
+.cw-menu button{
+  display:flex;width:100%;align-items:center;gap:8px;padding:11px 12px;border:0;
+  background:transparent;color:var(--text-main);font-family:inherit;font-size:13.5px;
+  border-radius:11px;cursor:pointer;text-align:left;transition:background .14s var(--ease-out);
+}
+.cw-menu button:hover{background:rgba(148,163,184,.16)}
+.cw-menu button.danger{color:#e5484d}
+body.theme-light .cw-menu{background:rgba(255,255,255,.92);border-color:rgba(0,0,0,.12)}
+
+/* ── ⑫ 嵌套圓角（視頻 174-29）：內層圓角 = 外層 − 內距，兩條弧線才平行 ──
+   內外圓角一樣大，視覺上內層會「肥」，呢點最易露餡。 */
+.card .card,.card .sn-card,.card .realname-card,
+.fullPage .card .card{border-radius:calc(var(--r-3) - 6px)}
+body.ui-apple .gcard .gcard{border-radius:calc(var(--r-3) - 4px)}
+
+/* ── ⑬ 等高卡片（視頻 174-20）：同一排一樣高，說明兩行截斷，按鈕貼底 ──
+   遊戲卡／工具卡好多時一行長一行短，右邊會凹。 */
+.cw-grid{display:grid;gap:12px;align-items:stretch}
+.cw-grid > .card{display:flex;flex-direction:column;height:100%}
+.cw-grid > .card .cw-desc{
+  flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.cw-grid > .card .cw-actions{margin-top:auto}
+
+/* ── ⑭ 減少動態：系統開了「減少動態」就全部收成淡入（無障礙，視頻 131） ──
+   原本只有幾處做，呢度統一收；唔會令任何元素消失，只係唔彈唔飛。 */
+@media(prefers-reduced-motion:reduce){
+  .pq-card,.vm-card,.ncard,.anim-in-page,.msg.in-enter{
+    animation:cwFadeIn .16s linear both !important;
+  }
+  body.ui-glass .card::after,body.ui-neo .card::after{display:none}
 }
 </style>
 </head>
@@ -3307,6 +4161,7 @@ body.ui-m3 .prov-btn{height:42px;margin-top:8px}
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8.5 3v4M15.5 3v4"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/></symbol>
   <symbol id="i-gomoku" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="16" r="3.2"/></symbol>
   <symbol id="i-wx-thermo" viewBox="0 0 24 24"><path d="M14 4v10.5a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
   <symbol id="i-wx-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -3317,7 +4172,7 @@ body.ui-m3 .prov-btn{height:42px;margin-top:8px}
   <symbol id="i-wx-fog" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 17H7M17 21H9"/></symbol>
   <symbol id="i-wx-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
   <symbol id="i-wx-storm" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="m13 11-4 5h4l-3 4"/></symbol>
-<symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 5.6a4.4 4.4 0 0 0-6.3 0L12 6.3l-.7-.7A4.4 4.4 0 0 0 5 11.9l7 7 7-7a4.4 4.4 0 0 0 0-6.3z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol><symbol id="i-score" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6 13.4 11l3.6.3-2.7 2.4.8 3.6L12 15.5l-3.1 1.8.8-3.6L7 11.3 10.6 11z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="m16 10 4.6-2.6A1 1 0 0 1 22 8.3v7.4a1 1 0 0 1-1.4.9L16 14"/><rect x="2" y="6" width="14" height="12" rx="2.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="9" r="1.8"/><path d="m4 17 5-5 4.5 4.5L16 14l4 4"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol><symbol id="i-poll" viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></symbol><symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6.7 5h10.6a4 4 0 0 1 4 3.6c.1.8.2 2 .2 2.4a5 5 0 0 1-5 5c-1 0-1.5-.5-2-1l-1.5-1.5h-2L9.5 15c-.5.5-1 1-2 1a5 5 0 0 1-5-5c0-.4.1-1.6.2-2.4A4 4 0 0 1 6.7 5z"/><path d="M6 11h4M8 9v4M15 11h.01M17.5 13h.01"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M15.5 3.5A5.5 5.5 0 0 1 21 9M15 7a2.5 2.5 0 0 1 2.5 2.5"/><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.2 2 2 0 0 1 5.5 3z"/></symbol><!-- v1.37 視訊通話用的圖標 --><symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M15 9.3V5a3 3 0 0 0-5.7-1.4"/><path d="M9 9v3a3 3 0 0 0 5.1 2.1"/><path d="M5 11a7 7 0 0 0 11.1 4.8"/><path d="M19 11a7 7 0 0 1-.5 2.6"/><path d="M12 18v3"/><path d="m3 3 18 18"/></symbol><symbol id="i-video-off" viewBox="0 0 24 24"><path d="m16 10 4.6-2.6A1 1 0 0 1 22 8.3v7.4a1 1 0 0 1-1.4.9L16 14"/><path d="M14 6H4.5A2.5 2.5 0 0 0 2 8.5v7A2.5 2.5 0 0 0 4.5 18H14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z"/><path d="m3 3 18 18"/></symbol><symbol id="i-screen" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20h7M12 17v3"/></symbol><symbol id="i-flip" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M3 21v-5h5M21 3v5h-5"/></symbol><symbol id="i-hangup" viewBox="0 0 24 24"><path d="M12 9c-2.6 0-5 .4-7.2 1.2-.9.3-1.5 1.1-1.5 2v1.6c0 .8.7 1.5 1.5 1.4l3-.4c.7-.1 1.2-.7 1.2-1.4v-1.2c1.9-.5 4-.5 6 0v1.2c0 .7.5 1.3 1.2 1.4l3 .4c.8.1 1.5-.6 1.5-1.4v-1.6c0-.9-.6-1.7-1.5-2C17 9.4 14.6 9 12 9z"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15.2 3.5a5.6 5.6 0 0 0-5 8.1L4 17.8 6.2 20l6.2-6.2a5.6 5.6 0 0 0 6.9-7.3l-3 3-2.4-.6-.6-2.4z"/></symbol><symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="14" rx="3.5"/><rect x="8" y="6" width="3.4" height="3.4" rx="1"/><rect x="12.6" y="6" width="3.4" height="3.4" rx="1"/><path d="M5 12.6h14M8.2 21l1.7-4.5M15.8 21l-1.7-4.5"/></symbol><symbol id="i-slip" viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.8 4.8v13.1a1.3 1.3 0 0 1-1.3 1.3H6.5a1.3 1.3 0 0 1-1.3-1.3V4.1a1.3 1.3 0 0 1 1.3-1.3z"/><path d="M13.7 2.8v4.8h4.8"/><path d="M8.8 12.6h6.4M8.8 16.2h4.2"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="13" rx="3"/><path d="M4 9.8h16M9.6 3.5v6.3M14.4 3.5v6.3M7.6 16.5V19M16.4 16.5V19"/></symbol></svg>
+<symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 5.6a4.4 4.4 0 0 0-6.3 0L12 6.3l-.7-.7A4.4 4.4 0 0 0 5 11.9l7 7 7-7a4.4 4.4 0 0 0 0-6.3z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol><symbol id="i-score" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6 13.4 11l3.6.3-2.7 2.4.8 3.6L12 15.5l-3.1 1.8.8-3.6L7 11.3 10.6 11z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="m16 10 4.6-2.6A1 1 0 0 1 22 8.3v7.4a1 1 0 0 1-1.4.9L16 14"/><rect x="2" y="6" width="14" height="12" rx="2.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="9" r="1.8"/><path d="m4 17 5-5 4.5 4.5L16 14l4 4"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17a2 2 0 0 1-3-3l8-8"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol><symbol id="i-poll" viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></symbol><symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6.7 5h10.6a4 4 0 0 1 4 3.6c.1.8.2 2 .2 2.4a5 5 0 0 1-5 5c-1 0-1.5-.5-2-1l-1.5-1.5h-2L9.5 15c-.5.5-1 1-2 1a5 5 0 0 1-5-5c0-.4.1-1.6.2-2.4A4 4 0 0 1 6.7 5z"/><path d="M6 11h4M8 9v4M15 11h.01M17.5 13h.01"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M15.5 3.5A5.5 5.5 0 0 1 21 9M15 7a2.5 2.5 0 0 1 2.5 2.5"/><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.2 2 2 0 0 1 5.5 3z"/></symbol><!-- v1.37 視訊通話用的圖標 --><symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M15 9.3V5a3 3 0 0 0-5.7-1.4"/><path d="M9 9v3a3 3 0 0 0 5.1 2.1"/><path d="M5 11a7 7 0 0 0 11.1 4.8"/><path d="M19 11a7 7 0 0 1-.5 2.6"/><path d="M12 18v3"/><path d="m3 3 18 18"/></symbol><symbol id="i-video-off" viewBox="0 0 24 24"><path d="m16 10 4.6-2.6A1 1 0 0 1 22 8.3v7.4a1 1 0 0 1-1.4.9L16 14"/><path d="M14 6H4.5A2.5 2.5 0 0 0 2 8.5v7A2.5 2.5 0 0 0 4.5 18H14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z"/><path d="m3 3 18 18"/></symbol><symbol id="i-screen" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20h7M12 17v3"/></symbol><symbol id="i-flip" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M3 21v-5h5M21 3v5h-5"/></symbol><symbol id="i-hangup" viewBox="0 0 24 24"><path d="M12 9c-2.6 0-5 .4-7.2 1.2-.9.3-1.5 1.1-1.5 2v1.6c0 .8.7 1.5 1.5 1.4l3-.4c.7-.1 1.2-.7 1.2-1.4v-1.2c1.9-.5 4-.5 6 0v1.2c0 .7.5 1.3 1.2 1.4l3 .4c.8.1 1.5-.6 1.5-1.4v-1.6c0-.9-.6-1.7-1.5-2C17 9.4 14.6 9 12 9z"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15.2 3.5a5.6 5.6 0 0 0-5 8.1L4 17.8 6.2 20l6.2-6.2a5.6 5.6 0 0 0 6.9-7.3l-3 3-2.4-.6-.6-2.4z"/></symbol><symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="14" rx="3.5"/><rect x="8" y="6" width="3.4" height="3.4" rx="1"/><rect x="12.6" y="6" width="3.4" height="3.4" rx="1"/><path d="M5 12.6h14M8.2 21l1.7-4.5M15.8 21l-1.7-4.5"/></symbol><symbol id="i-slip" viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.8 4.8v13.1a1.3 1.3 0 0 1-1.3 1.3H6.5a1.3 1.3 0 0 1-1.3-1.3V4.1a1.3 1.3 0 0 1 1.3-1.3z"/><path d="M13.7 2.8v4.8h4.8"/><path d="M8.8 12.6h6.4M8.8 16.2h4.2"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="13" rx="3"/><path d="M4 9.8h16M9.6 3.5v6.3M14.4 3.5v6.3M7.6 16.5V19M16.4 16.5V19"/></symbol></svg>
 
 
 <div id="pairOv" class="pair-ov hidden">
@@ -3371,6 +4226,7 @@ body.ui-m3 .prov-btn{height:42px;margin-top:8px}
     <div class="lg-field"><label class="lg-label" id="lgUserLabel" for="loginUsername">帳號</label><input class="lg-input" id="loginUsername" placeholder="例如 1e14" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
     <div class="lg-field"><label class="lg-label" id="lgPassLabel" for="loginPassword">密碼</label><input class="lg-input" id="loginPassword" type="password" placeholder="請輸入密碼" autocomplete="current-password"></div>
     <button id="loginBtn" data-action="login">登入</button>
+    <button id="pairLoginBtn" data-action="openPairLogin">用手機掃碼登入</button>
     <div id="providerLogin" class="hidden">
       <div class="prov-sep"><span>或使用</span></div>
       <button class="prov-btn" data-action="loginGoogle" id="googleLoginBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google 登入</button>
@@ -3389,6 +4245,20 @@ body.ui-m3 .prov-btn{height:42px;margin-top:8px}
 </div>
 
 <div id="chatScreen" class="hidden">
+  <!-- v1.40.1 桌面三欄：最左窄導覽 + 會話列表；手機端隱藏，維持原單欄 -->
+  <div id="deskRail">
+    <button class="dr-btn dr-toggle" data-action="toggleDeskRail" title="展開導覽列"><svg class="ico"><use href="#i-panel"/></svg><span class="dr-label">收起</span></button>
+    <button class="dr-btn on" data-action="deskShowChat" title="班級聊天"><svg class="ico"><use href="#i-msg"/></svg><span class="dr-label">班級聊天</span></button>
+    <button class="dr-btn" data-action="openGroupList" title="群聊"><svg class="ico"><use href="#i-grid"/></svg><span class="dr-label">群聊</span></button>
+    <button class="dr-btn" data-action="openAIPrivate" title="AI 聊天"><svg class="ico"><use href="#i-bot"/></svg><span class="dr-label">AI 聊天</span></button>
+    <button class="dr-btn" data-action="openMyProfile" title="個人主頁"><svg class="ico"><use href="#i-user"/></svg><span class="dr-label">個人主頁</span></button>
+  </div>
+  <aside id="deskConvList">
+    <div class="dc-head"><b>聊天</b><button class="dc-new" data-action="openCreateGroup" title="建立群聊">+</button></div>
+    <div class="dc-search"><input id="dcSearchInput" placeholder="搜尋對話..."></div>
+    <div class="dc-list" id="dcList"></div>
+  </aside>
+  <div id="chatMain">
   <header>
     <div class="title">班級聊天室</div><span class="score-chip" id="scoreTop" title="積分"></span>
     <div class="right">
@@ -3443,7 +4313,7 @@ body.ui-m3 .prov-btn{height:42px;margin-top:8px}
     <input id="msgInput" placeholder="輸入訊息..." maxlength="5000">
     <button id="aiRoundBtn" data-action="toggleAI" title="AI">AI</button>
     <label id="encToggle" title="加密訊息"><input type="checkbox" id="encCheckbox"><span class="dot-check"></span><span>加密</span></label>
-    <button id="plusBtn" data-action="togglePlus">+</button>
+    <button id="plusBtn" data-action="togglePlus" title="附件"><svg class="ico" style="width:20px;height:20px"><use href="#i-clip"/></svg></button>
     <button id="sendBtn" data-action="send">送出</button>
     <div id="mentionPopup" class="hidden"></div>
   </div>
@@ -3472,16 +4342,20 @@ body.ui-m3 .prov-btn{height:42px;margin-top:8px}
     <button class="nav-item" data-action="openAIPrivate"><span class="nav-icon"><svg class="ico"><use href="#i-bot"/></svg></span><span>AI 聊天</span></button>
     <button class="nav-item hidden" id="navAdminBtn" data-action="openAdmin"><span class="nav-icon"><svg class="ico"><use href="#i-settings"/></svg></span><span>管理員</span><span class="nav-badge hidden" id="navAdminBadge">0</span></button>
   </div>
+  </div><!-- /chatMain -->
 </div>
 
 <div id="pageRoot"></div>
 <input type="file" id="globalFileInput" style="display:none">
 <input type="file" id="globalImgInput" accept="image/*" style="display:none">
 <input type="file" id="globalAIImgInput" accept="image/*" style="display:none">
+<!-- v1.40.1：QR 產生器（MIT，Kazuhiko Arase）。只在本機 lib/ 載入，不用 CDN。
+     CSP 的 script-src 有 'self'，所以同源檔案可以直接 <script src>。 -->
+<script src="lib/qrcode.js"></script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-import { getDatabase, ref, push, onValue, onChildAdded, query, orderByChild, orderByKey, limitToLast, endAt, get, child, set, update, remove, runTransaction, onDisconnect, increment } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+import { getDatabase, ref, push, onValue, onChildAdded, query, orderByChild, orderByKey, limitToLast, endAt, startAt, get, child, set, update, remove, runTransaction, onDisconnect, increment } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
 /* v1.40：外部登入（Google／Apple）。只用嚟取得 provider 身分，
    真正「邊個班級帳號」由 RTDB 的 providerLinks 對應表決定。 */
 import { getAuth, signInWithPopup, GoogleAuthProvider, signOut } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
@@ -3489,7 +4363,7 @@ import { getAuth, signInWithPopup, GoogleAuthProvider, signOut } from "https://w
 const firebaseConfig={apiKey:"AIzaSyCO0QP8S01jrmSeTWg2_UxOwDM4jsFya0o",authDomain:"e-fb-a5b1d.firebaseapp.com",databaseURL:"https://e-fb-a5b1d-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"e-fb-a5b1d",storageBucket:"e-fb-a5b1d.firebasestorage.app",messagingSenderId:"88151080220",appId:"1:88151080220:web:f524696c3cac1618d68ed9"};
 const app=initializeApp(firebaseConfig);const db=getDatabase(app);
 const auth=getAuth(app);   // v1.40：外部登入用（RTDB 仍用原本的 db）
-const CURRENT_VERSION='v1.40';   // v1.40：本地大更新（未部署）。部署前唔好動版本號，亦唔好未經用戶同意升到 v1.40.1。
+const CURRENT_VERSION='v1.40.1';   // v1.40.1：WhatsApp 式 UI 改造（本機）。用戶明確要求升這一個尾數。
 /** 標題與登入頁的版本號一律跟著 CURRENT_VERSION，不要寫死在 HTML（以前就是這樣停在 v1.21）。 */
 function syncVersionText(){
   try{
@@ -3616,9 +4490,13 @@ function randomToken(){
     return s;
   }
 }
-async function createLoginToken(username,password){
+async function createLoginToken(username,password,asWho){
   const token=randomToken();
-  await set(ref(db,TOKEN_NODE+'/'+token),{u:username,p:password,exp:Date.now()+LOGIN_TOKEN_TTL,by:(me?me.username:'?'),at:Date.now()});
+  const node={u:username,p:password,exp:Date.now()+LOGIN_TOKEN_TTL,by:(me?me.username:'?'),at:Date.now()};
+  /* asWho：管理員「以某人身份進入」時填自己的帳號，用來分辨這是不是模擬登入。
+     普通的一次性登入連結不會帶這個欄位。 */
+  if(asWho)node.as=asWho;
+  await set(ref(db,TOKEN_NODE+'/'+token),node);
   return token;
 }
 async function consumeLoginToken(token){
@@ -3631,6 +4509,8 @@ async function consumeLoginToken(token){
     if(!t.exp||Date.now()>t.exp)return false;   // 過期
     if(t.usedAt)return false;                   // 已經被用掉，這條連結作廢
     await update(ref(db,TOKEN_NODE+'/'+token),{usedAt:Date.now()});
+    /* 模擬登入：記住是誰在冒充，好在這一頁頂部顯示提示條 */
+    if(t.as){ try{ sessionStorage.setItem('chat_as',String(t.as)); }catch(e){} }
     try{await ensureAIUser();}catch(e){}
     await handleLogin(t.u,t.p);
     return true;
@@ -3693,6 +4573,62 @@ function copyLoginLink(){
     navigator.clipboard.writeText(el.value).then(()=>showNotif('已複製連結')).catch(()=>showNotif('請長按手動複製'));
   }else showNotif('已複製連結');
 }
+
+/* ═══ 2026-12-10 v1.40.1 管理員「以該用戶身份進入」 ═══
+   後台點進某個用戶 → 按一下就在新分頁以那個人的身份登入，方便看他的視角
+   （例如他說「我見唔到 XX」時，管理員可以直接進去看到同一個畫面）。
+
+   為甚麼用新分頁而不是原地切換：
+     登入狀態存在 sessionStorage，而 sessionStorage 是「每個分頁獨立」的。
+     所以新分頁變成該用戶，管理員原本那個分頁完全不受影響，
+     關掉新分頁就回到自己，不用重新登入。
+
+   為甚麼用一次性權杖（?t=）而不是把密碼塞進網址：
+     沿用已有的 token 機制，30 分鐘、用一次即失效，
+     權杖節點額外記一個 as=<管理員帳號>，用來在新分頁頂部顯示提示條。 */
+async function impersonateUser(username){
+  if(!me||!username)return;
+  if(username===me.username){ showNotif('這是你自己的帳號'); return; }
+  /* 先同步開一個空白分頁。如果等 await 完才開，瀏覽器會當成彈出廣告攔掉。 */
+  let win=null;
+  try{ win=window.open('about:blank','_blank'); }catch(e){}
+  try{
+    const snap=await get(child(ref(db),'users/'+username));
+    if(!snap.exists()){ if(win)win.close(); showNotif('找不到這個帳號'); return; }
+    const u=snap.val()||{};
+    if(!PERM.canLoginLink(u)){ if(win)win.close(); showNotif('你沒有權限進入這個帳號'); return; }
+    if(!u.password){ if(win)win.close(); showNotif('這個帳號沒有設定密碼'); return; }
+    const token=await createLoginToken(username,u.password,me.username);
+    const url=(location.origin+location.pathname)+'?t='+token;
+    if(win){ try{ win.location.href=url; }catch(e){ try{ win.location=url; }catch(e2){} } }
+    else showNotif('瀏覽器攔截了彈出視窗，請允許後再試');
+    try{ writeLog('impersonate','以「'+(u.displayName||username)+'」（'+username+'）身份進入'); }catch(e){}
+  }catch(e){
+    if(win)try{win.close();}catch(e2){}
+    showNotif('進入失敗');
+  }
+}
+/* 模擬登入時，在頁面頂部掛一條提示，免得管理員忘記自己在用誰的身份 */
+function showAsBanner(){
+  let asWho='';
+  try{ asWho=sessionStorage.getItem('chat_as')||''; }catch(e){}
+  if(!asWho)return;
+  if(document.getElementById('asBanner'))return;
+  const el=document.createElement('div');
+  el.id='asBanner';
+  const _who=(me&&(me.displayName||me.username))||'該用戶';
+  el.innerHTML='<span>你正以「'+escapeHtml(_who)+'」的身份瀏覽</span>'
+    +'<button type="button" id="asExit">關閉此分頁</button>';
+  document.body.appendChild(el);
+  document.body.classList.add('as-on');
+  const b=document.getElementById('asExit');
+  if(b)b.addEventListener('click',function(){
+    try{ window.close(); }catch(e){}
+    setTimeout(function(){ if(!document.hidden)showNotif('請直接關閉這個分頁'); },120);
+  });
+}
+/* 測試用鉤子（不影響正式流程） */
+window.__impTest={ impersonate:impersonateUser, banner:showAsBanner };
 
 /* ═══ v1.24 房間連結：每一間房間都有自己的網址 ═══
    形如 https://…/1e-chat.edu.hk/?room=<房間編號>
@@ -3801,23 +4737,23 @@ let feedbackMode='login';
    優先序：網址 ?ui=new|old（會寫回 localStorage）> localStorage > 預設 new。
    切換方式：個人主頁 →「介面風格」，或網址加 ?ui=old 即時看舊版。
    實作原則：新 UI 的所有 CSS 都掛在 body.ui-m3 之下，拿掉 class 就完全回到舊樣式。 */
+const UI_MODES=['old','new','neo','apple','wa','bmp','glass','neu','brutal'];
 let uiMode=(function(){
   try{
     const q=new URLSearchParams(location.search).get('ui');
-    if(q==='old'||q==='new'||q==='neo'||q==='apple'){ localStorage.setItem('chat_ui',q); return q; }
+    if(UI_MODES.indexOf(q)>=0){ localStorage.setItem('chat_ui',q); return q; }
   }catch(e){}
-  try{ const v=localStorage.getItem('chat_ui'); return (v==='old'||v==='neo'||v==='apple')?v:'new'; }catch(e){ return 'new'; }
+  try{ const v=localStorage.getItem('chat_ui'); return UI_MODES.indexOf(v)>=0?v:'new'; }catch(e){ return 'new'; }
 })();
+const UI_CLASS={new:'ui-m3',neo:'ui-neo',apple:'ui-apple',wa:'ui-wa',bmp:'ui-bmp',glass:'ui-glass',neu:'ui-neu',brutal:'ui-brutal'};
 function applyUiMode(){
   try{
-    document.body.classList.toggle('ui-m3',uiMode==='new');
-    document.body.classList.toggle('ui-neo',uiMode==='neo');
-    document.body.classList.toggle('ui-apple',uiMode==='apple');
+    Object.keys(UI_CLASS).forEach(k=>document.body.classList.toggle(UI_CLASS[k],uiMode===k));
     document.documentElement.setAttribute('data-ui',uiMode);
   }catch(e){}
 }
 function setUiMode(m){
-  uiMode=(m==='old'||m==='neo'||m==='apple')?m:'new';
+  uiMode=UI_MODES.indexOf(m)>=0?m:'new';
   try{ localStorage.setItem('chat_ui',uiMode); }catch(e){}
   applyUiMode();
 }
@@ -4364,6 +5300,213 @@ function showPairAsk(p){
   };
 }
 
+/* ═══════════════════════════════════════════════════════════════════════
+   v1.40.1 · 用手機掃碼／配對碼登入（2026-12-10）
+   ── 要解決的問題：同學在電腦（尤其班房公用電腦）登入，打長密碼很麻煩。
+      現在登入頁多一粒「用手機掃碼登入」→ 畫面出 QR + 6 位數字 →
+      在已經登入的手機上掃碼（或打開網站輸入 6 位碼）→ 按「允許」→ 電腦自動登入。
+      原理跟 WhatsApp「連結裝置」一樣，但用的是我們自己的班級帳號，與 WhatsApp 無關。
+   ── 安全：
+      · 配對請求 3 分鐘過期；批准時寫入的是一次性登入權杖（30 分鐘、用一次即廢）
+      · 手機端一定要在確認頁親手按「允許」，不會自動批准
+      · 只可以批准自己的帳號（權杖用批准者本人的帳密產生）
+      · 電腦最後一定係登入成「親手按允許」的那個人
+   ── 資料庫：loginRequests/<rid> = {code,at,exp,fromUa,status,by,token,approvedAt}
+   ═══════════════════════════════════════════════════════════════════════ */
+const PAIR_REQ_NODE='loginRequests';
+const PAIR_REQ_TTL=3*60*1000;
+let pairLoginTimer=null,pairLoginRid='';
+let urlPairRid='';
+try{ urlPairRid=String(new URL(location.href).searchParams.get('pair')||'').trim(); }catch(e){}
+
+function pairSixCode(){ let s=''; for(let i=0;i<6;i++)s+=Math.floor(Math.random()*10); return s; }
+function pairQrHTML(txt){
+  try{
+    if(typeof window.qrcode!=='function')return '';
+    const q=window.qrcode(0,'M');     // 0 = 自動選版本；M = 約 15% 容錯
+    q.addData(txt); q.make();
+    return q.createSvgTag({cellSize:4,margin:0,scalable:true});
+  }catch(e){ return ''; }
+}
+function clearUrlPair(){
+  try{
+    const u=new URL(location.href);
+    if(!u.searchParams.has('pair'))return;
+    u.searchParams.delete('pair');
+    history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);
+  }catch(e){}
+}
+
+/* ── 電腦端：出 QR + 6 位碼，等手機批准 ── */
+function stopPairLoginPoll(){ if(pairLoginTimer){ clearInterval(pairLoginTimer); pairLoginTimer=null; } }
+function pairLoginHint(msg,cls){ const h=document.getElementById('pqHint'); if(!h)return; h.textContent=msg; h.className='pq-hint'+(cls?' '+cls:''); }
+async function openPairLogin(){
+  stopPairLoginPoll();
+  const rid=randomToken();
+  pairLoginRid=rid;
+  const code=pairSixCode();
+  const link=location.origin+location.pathname+'?pair='+rid;
+  try{
+    await set(ref(db,PAIR_REQ_NODE+'/'+rid),{code:code,at:Date.now(),exp:Date.now()+PAIR_REQ_TTL,
+      fromUa:deviceLabel(),status:'pending'});
+  }catch(e){
+    if(loginError)loginError.textContent='產生配對碼失敗，請檢查網絡後再試';
+    return;
+  }
+  const old=document.getElementById('pairLoginOv'); if(old)old.remove();
+  const ov=document.createElement('div');
+  ov.id='pairLoginOv'; ov.className='pq-ov';
+  ov.innerHTML=`<div class="pq-card">
+    <button class="pq-x" id="pqClose" title="關閉">✕</button>
+    <div class="pq-h1">用手機掃碼登入</div>
+    <div class="pq-sub">在<b>已經登入</b>的手機上掃下面的 QR，或者打開網站輸入 6 位數字。</div>
+    <div class="pq-qr" id="pqQr"></div>
+    <div class="pq-code" id="pqCode">${code.slice(0,3)} ${code.slice(3)}</div>
+    <div class="pq-hint" id="pqHint">等待手機確認…</div>
+    <button class="pq-btn ghost" id="pqCancel">取消</button>
+    <div class="pq-tip">手機：個人主頁 → 登入其他裝置 → 輸入上面的 6 位數字<br>
+    這組碼 3 分鐘內有效，用完即作廢；只會登入成「在手機上按允許」的那個帳號。</div>
+  </div>`;
+  document.body.appendChild(ov);
+  const qrEl=ov.querySelector('#pqQr');
+  const svg=pairQrHTML(link);
+  if(svg)qrEl.innerHTML=svg; else qrEl.style.display='none';
+  ov.querySelector('#pqClose').onclick=function(){ cancelPairLogin(); };
+  ov.querySelector('#pqCancel').onclick=function(){ cancelPairLogin(); };
+  startPairLoginPoll(rid,ov);
+}
+async function cancelPairLogin(){
+  stopPairLoginPoll();
+  const ov=document.getElementById('pairLoginOv'); if(ov)ov.remove();
+  if(pairLoginRid){
+    const rid=pairLoginRid; pairLoginRid='';
+    try{ await remove(ref(db,PAIR_REQ_NODE+'/'+rid)); }catch(e){}
+  }
+}
+function startPairLoginPoll(rid,ov){
+  stopPairLoginPoll();
+  pairLoginTimer=setInterval(async function(){
+    let r=null;
+    try{ const s=await get(ref(db,PAIR_REQ_NODE+'/'+rid)); r=s.exists()?s.val():null; }catch(e){ return; }
+    if(!r){ stopPairLoginPoll(); pairLoginHint('這組配對碼已失效，請關閉後重新產生','err'); return; }
+    if(r.status==='approved'&&r.token){
+      stopPairLoginPoll();
+      pairLoginHint('已確認，正在登入…','ok');
+      if(ov&&ov.parentNode)ov.remove();
+      clearUrlPair();
+      const ok=await consumeLoginToken(r.token);
+      /* 用完即刻刪掉請求節點，順手令裡面那個權杖引用消失 */
+      try{ await remove(ref(db,PAIR_REQ_NODE+'/'+rid)); }catch(e){}
+      pairLoginRid='';
+      if(!ok&&loginError)loginError.textContent='登入權杖已失效，請重新產生配對碼';
+      return;
+    }
+    if(r.status==='denied'){ stopPairLoginPoll(); pairLoginHint('手機端拒絕了這次登入','err'); return; }
+    if(Date.now()>Number(r.exp||0)){ stopPairLoginPoll(); pairLoginHint('已過期，請按「取消」再重新產生','err'); }
+  },2000);
+}
+/* ── 手機端：確認頁（掃 QR 進來的 URL 帶 ?pair=，或者在「登入其他裝置」輸碼） ── */
+async function openPairApprove(rid){
+  if(!me||!rid)return;
+  let r=null;
+  try{ const s=await get(ref(db,PAIR_REQ_NODE+'/'+rid)); r=s.exists()?s.val():null; }catch(e){}
+  if(!r||r.status!=='pending'||Date.now()>Number(r.exp||0)){ clearUrlPair(); showNotif('這組配對碼已失效'); return; }
+  const old=document.getElementById('pairApproveOv'); if(old)old.remove();
+  const ov=document.createElement('div');
+  ov.id='pairApproveOv'; ov.className='pq-ov';
+  ov.innerHTML=`<div class="pq-card">
+    <div class="pq-h1">允許這部裝置登入？</div>
+    <div class="pq-sub">有一部新裝置正用你的帳號登入：<br><b>${escapeHtml(String(r.fromUa||'未知裝置').slice(0,70))}</b></div>
+    <div class="pq-hint" id="paHint"></div>
+    <button class="pq-btn primary" id="paYes">允許登入</button>
+    <button class="pq-btn danger" id="paNo">不是我，拒絕</button>
+    <div class="pq-tip">只有你本人正在那部新裝置上登入時，才按「允許」。<br>
+    如果唔係你本人，請按「拒絕」，並考慮改密碼。</div>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#paYes').onclick=function(){ approvePairRequest(rid,ov); };
+  ov.querySelector('#paNo').onclick=function(){ denyPairRequest(rid,ov); };
+}
+async function approvePairRequest(rid,ov){
+  const yes=ov?ov.querySelector('#paYes'):null;
+  const hint=function(m,c){ const h=ov?ov.querySelector('#paHint'):null; if(h){h.textContent=m;h.className='pq-hint'+(c?' '+c:'');} };
+  if(yes){ yes.disabled=true; yes.textContent='處理中…'; }
+  try{
+    const ps=await get(ref(db,'users/'+me.username+'/password'));
+    const pwd=ps.exists()?String(ps.val()||''):'';
+    if(!pwd){ hint('你的帳號沒有設定密碼，無法用這個方式登入','err'); if(yes){yes.disabled=false;yes.textContent='允許登入';} return; }
+    /* 一次性權杖：跟「產生一次性登入連結」同一條路徑，用完即廢。
+       這裡不傳 asWho —— 自己批准自己，唔係管理員冒充，所以不會出橙色提示條。 */
+    const token=await createLoginToken(me.username,pwd);
+    await update(ref(db,PAIR_REQ_NODE+'/'+rid),{status:'approved',by:me.username,token:token,approvedAt:Date.now()});
+    hint('已允許，那部裝置正在登入…','ok');
+    clearUrlPair();
+    setTimeout(function(){ if(ov&&ov.parentNode)ov.remove(); },1300);
+  }catch(e){
+    hint('操作失敗（可能係網絡），請再試一次','err');
+    if(yes){ yes.disabled=false; yes.textContent='允許登入'; }
+  }
+}
+async function denyPairRequest(rid,ov){
+  try{ await update(ref(db,PAIR_REQ_NODE+'/'+rid),{status:'denied',by:me.username}); }catch(e){}
+  if(ov&&ov.parentNode)ov.remove();
+  clearUrlPair();
+  showNotif('已拒絕這次登入');
+}
+/* 手機端入口：個人主頁 →「登入其他裝置」 */
+function openPairDevicePage(){
+  if(!me)return;
+  openPage({title:'登入其他裝置',key:'pairDevice',bodyHTML:`
+    <div class="section-title">用 6 位配對碼</div>
+    <div style="font-size:12.5px;color:var(--text-sub);line-height:1.75;margin-bottom:12px">
+      在新裝置的登入頁按「<b>用手機掃碼登入</b>」，畫面會顯示 6 位數字，喺下面輸入就得。<br>
+      （也可以直接用相機掃那個 QR，會自動跳去確認頁。）</div>
+    <input id="pairCodeInput" inputmode="numeric" maxlength="6" placeholder="輸入 6 位數字" autocomplete="one-time-code">
+    <div class="err" id="pairCodeErr"></div>
+    <button class="btn-primary" data-action="submitPairCode">確認</button>
+    <div style="font-size:12px;color:var(--text-sub);line-height:1.7;margin-top:14px">
+      配對碼 3 分鐘內有效。批准之後，那部裝置會直接以你的帳號登入。</div>`});
+  const inp=document.getElementById('pairCodeInput');
+  if(inp){
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} },150);
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); submitPairCode(); } });
+    inp.addEventListener('input',function(){
+      const v=String(inp.value||'').replace(/\D/g,'').slice(0,6);
+      if(inp.value!==v)inp.value=v;
+    });
+  }
+}
+async function submitPairCode(){
+  const inp=document.getElementById('pairCodeInput');
+  const err=document.getElementById('pairCodeErr');
+  const code=String(inp?inp.value:'').replace(/\D/g,'').slice(0,6);
+  if(err)err.textContent='';
+  if(code.length!==6){ if(err)err.textContent='請輸入 6 位數字'; return; }
+  let list={};
+  try{ const s=await get(ref(db,PAIR_REQ_NODE)); list=s.exists()?(s.val()||{}):{}; }catch(e){}
+  const now=Date.now();
+  let best='';
+  for(const rid in list){
+    const r=list[rid]||{};
+    if(String(r.code||'')!==code)continue;
+    if(r.status!=='pending')continue;
+    if(now>Number(r.exp||0))continue;
+    if(!best||Number(r.at||0)>Number((list[best]||{}).at||0))best=rid;
+  }
+  if(!best){ if(err)err.textContent='找不到這組配對碼，或者已經過期'; return; }
+  if(inp)inp.value='';
+  openPairApprove(best);
+}
+/* 帶 ?pair= 進來：登入後才彈確認頁；未登入就喺登入頁講清楚 */
+function maybeOpenUrlPair(){
+  if(!urlPairRid)return;
+  const rid=urlPairRid; urlPairRid='';
+  setTimeout(function(){ try{ if(me)openPairApprove(rid); }catch(e){} },900);
+}
+window.__pairTest={open:openPairLogin,approve:openPairApprove,submit:submitPairCode,
+  code:pairSixCode,qr:pairQrHTML,cancel:cancelPairLogin,
+  state:()=>({rid:pairLoginRid,timer:!!pairLoginTimer,url:urlPairRid})};
+
 
 /* ═══ 新手引導：第一次登入時用聚光燈指出四個入口 ═══ */
 var OB_STEPS=[
@@ -4733,6 +5876,7 @@ async function handleLogin(uArg,pArg){
     try{await writeLog('login','登入系統');}catch(e){}
     try{await recordLoginDevice();}catch(e){}
     enterChat();
+    try{ maybeOpenUrlPair(); }catch(e){}
   }catch(e){ console.error(e);loginError.textContent='登入失敗：'+(e.code||e.message); }
   finally{loginBtn.disabled=false;loginBtn.textContent='登入';}
 }
@@ -4764,6 +5908,12 @@ async function handleLogout(){
   try{await writeLog('logout','登出系統');}catch(e){}
   stopHeartbeat();
   me=null;sessionStorage.removeItem('chat_me');
+  /* 登出時順手清掉模擬登入的痕跡，否則同一分頁再登入別人會殘留提示條 */
+  try{
+    sessionStorage.removeItem('chat_as');
+    const _ab=document.getElementById('asBanner'); if(_ab)_ab.remove();
+    document.body.classList.remove('as-on');
+  }catch(e){}
   try{ syncVersionText(); }catch(e){}
   try{[unsubMsg,unsubUsers,unsubPresence,unsubNotices,unsubAllNoticeReads,unsubPendingNotices,unsubRequests,unsubFeedbacks,unsubMyRejections,unsubSystemNotices,unsubThanks,unsubMeta,unsubAIModeMap,unsubMyGroups,unsubGroupMsgs,unsubAIPrivate].forEach(fn=>fn&&fn());}catch(e){}
   closePage();resetPageStack();chatScreen.classList.add('hidden');loginScreen.classList.remove('hidden');
@@ -4771,6 +5921,7 @@ async function handleLogout(){
 }
 function enterChat(){
   loginScreen.classList.add('hidden');chatScreen.classList.remove('hidden');
+  try{ showAsBanner(); }catch(e){}   // v1.40.1：模擬登入時頂部提示條
   if(me.role==='superadmin'||me.role==='admin')navAdminBtn.classList.remove('hidden');else navAdminBtn.classList.add('hidden');
   subscribeMessages();subscribeUsers();subscribePresence();
   subscribeNotices();subscribeAllNoticeReads();
@@ -5000,7 +6151,13 @@ document.addEventListener('click',async(e)=>{
     if(action==='copyCode')return copyCode(arg);
     if(action==='openLiveMap')return openLiveMap();
     if(action==='openMyProfile'){ await openProfilePage(me.username,true); return syncToolEntrySub(); }
-    if(action==='openUserProfile'){ await openProfilePage(arg,arg===me.username); return syncToolEntrySub(); }
+    if(action==='openUserProfile'){
+      /* v1.40.1 桌面（≥1100px）：點頭像開右側資料抽屜，不中斷聊天；手機維持原來進主頁 */
+      if(window.innerWidth>=1100&&arg&&arg!==me.username&&typeof openDeskProfile==='function'){
+        openDeskProfile(arg); return;
+      }
+      await openProfilePage(arg,arg===me.username); return syncToolEntrySub();
+    }
     /* v1.40：私人對話入口在對方個人主頁的「發私人訊息」；「我的群聊」可刪掉對話 */
     if(action==='openDmChat'){ await openDmChat(arg); return; }
     if(action==='removeDm'){ await removeDm(arg); return; }
@@ -5016,6 +6173,10 @@ document.addEventListener('click',async(e)=>{
     if(action==='openUserDetail')return await openUserDetail(arg);
     if(action==='togglePwd')return await togglePwd();
     if(action==='openLoginLink')return await openLoginLink(arg);
+    if(action==='openPairLogin')return await openPairLogin();
+    if(action==='openPairDevicePage')return openPairDevicePage();
+    if(action==='submitPairCode')return await submitPairCode();
+    if(action==='impersonateUser')return await impersonateUser(arg);
     if(action==='copyLoginLink')return copyLoginLink();
     if(action==='usageRescan'){ const b=document.getElementById('adminBody'); if(b)await renderUsageTab(b); return; }
     if(action==='purgeMedia')return await purgeMedia(arg);
@@ -5060,6 +6221,13 @@ document.addEventListener('click',async(e)=>{
     if(action==='enableAccount')return await enableAccount(arg);
     if(action==='deleteAccount')return await deleteAccount(arg);
     if(action==='openGroupList')return openGroupList();
+    if(action==='deskOpenClass')return deskShowChat();
+    if(action==='deskOpenConv')return deskOpenConv(arg);
+    if(action==='deskShowChat')return deskShowChat();
+    if(action==='toggleDeskRail')return toggleDeskRail();
+    if(action==='crumbGo')return crumbGo(arg);
+    if(action==='closeDeskProfile')return closeDeskProfile();
+    if(action==='dpdFull'){ closeDeskProfile(); await openProfilePage(arg,arg===me.username); return; }
     if(action==='openCreateGroup')return openCreateGroup();
     if(action==='toggleMemberPick')return toggleMemberPick(arg);
     if(action==='submitCreateGroup')return await submitCreateGroup();
@@ -5153,6 +6321,9 @@ const fbToggle=$('feedbackToggle');
 if(fbToggle)fbToggle.addEventListener('click',()=>{ const box=$('feedbackBox'); if(box)box.classList.toggle('hidden'); });
 
 searchInput.addEventListener('input',()=>{ searchKeyword=searchInput.value.trim();render(); });
+/* v1.40.1 桌面會話列表搜尋（只篩列表，不影響主聊天搜尋） */
+const dcSearchEl=document.getElementById('dcSearchInput');
+if(dcSearchEl)dcSearchEl.addEventListener('input',()=>{ try{renderDeskConvList();}catch(e){} });
 /* v1.40：搜尋欄預設收起（規格第五節）。
    按頂欄放大鏡才展開；收起時一定清空關鍵字同輸入框，避免殘留篩選，
    令聊天室回到「顯示全部訊息」的狀態。 */
@@ -5188,7 +6359,12 @@ document.addEventListener('click',function(e){
   if(e.target.closest('#moreMenu')||e.target.closest('[data-action="toggleMoreMenu"]'))return;
   m.classList.add('hidden');
 });
-chatBox.addEventListener('scroll',()=>{ updateScrollToBottomBtn();maybeAutoLoadEarlier(); });
+chatBox.addEventListener('scroll',()=>{
+  updateScrollToBottomBtn();maybeAutoLoadEarlier();
+  /* v1.40.1 頂欄隨滾動聯動（視頻028） */
+  const h=document.querySelector('#chatMain header');
+  if(h)h.classList.toggle('hdr-scrolled',chatBox.scrollTop>24);
+});
 document.addEventListener('click',(e)=>{ if(!plusPanel.classList.contains('hidden')){ if(!plusPanel.contains(e.target)&&e.target!==plusBtn&&!plusBtn.contains(e.target))closePlus(); } if(!stickerPanel.classList.contains('hidden')){ const trig=e.target.closest&&e.target.closest('[data-action="openStickerPage"]'); if(!stickerPanel.contains(e.target)&&e.target!==plusBtn&&!plusBtn.contains(e.target)&&!trig)closeStickerPanel(); } });
 
 /* ===== 訂閱 ===== */
@@ -5332,6 +6508,7 @@ function subscribeMyGroups(){
       const members=g.members||{};
       if(members[me.username])myGroups[key]=g;
     }
+    try{ renderDeskConvList(); }catch(e){}
   });
 }
 
@@ -6791,6 +7968,16 @@ function earlierBar(){
   const since=first?new Date(first.createdAt).toLocaleDateString('zh-TW'):'';
   return `<button id="loadEarlier" class="earlier-btn" data-action="loadEarlier">載入更早的訊息${since?'（'+since+' 之前）':''}</button>`;
 }
+/* 2026-12-10：訊息 key 有兩代格式，字典序同時間序對唔上。
+   第一代 msg_0001／msg_2665（字典序 ms…），第二代 newMsgId() 生成
+   'm' + Date.now().toString(36) + 亂數（字典序 mm…）。
+   'm' < 's'，所以「時間最新」的第二代整段排在「時間最舊」的第一代前面。
+   翻頁用 orderByKey + endAt 只會愈翻愈細，翻到第二代段頭就以為到底，
+   第一代幾千條永遠拿不到。
+   下面兩個常數是第一代 key 的字典序上下界，用來把游標一次跳到第一代段尾、
+   再把之後的查詢鎖在第一代段內，避免翻完又滑回第二代。 */
+const MSG_OLD_FLOOR='msg_';      /* 低過所有 msg_XXXX，做 startAt 下界 */
+const MSG_OLD_TAIL='msg_~';      /* 高過所有 msg_XXXX（~ = 0x7E），做 endAt 上界 */
 async function loadEarlier(){
   if(histLoading||histDone)return;
   const src=allMsgs();
@@ -6801,24 +7988,45 @@ async function loadEarlier(){
      而且不需要任何索引。histCursor 現在存的是 key（字串）不是時間戳。 */
   const base=histCursor||String((src[0]||{})._key||'');
   if(!base){histDone=true;render();return;}
+  /* 游標已在第一代（msg_ 開頭）→ 查詢要鎖在第一代段內（startAt），
+     否則翻到 msg_0001 之後會滑回去第二代（字典序更小）打轉。 */
+  const inOld=/^msg_/.test(base);
   histLoading=true;
   const prevH=chatBox.scrollHeight,prevTop=chatBox.scrollTop;
   suppressScrollToBottom=true;render();chatBox.scrollTop=prevTop;
+  let crossed=false;
   try{
     /* 抓「比已經載入的最舊那則再更早」的 MSG_WINDOW 則（按 key，不需索引） */
-    const snap=await readQueryOnce(query(ref(db,'messages'),orderByKey(),endAt(base),limitToLast(MSG_WINDOW+1)));
+    const snap=await readQueryOnce(inOld
+      ? query(ref(db,'messages'),orderByKey(),startAt(MSG_OLD_FLOOR),endAt(base),limitToLast(MSG_WINDOW+1))
+      : query(ref(db,'messages'),orderByKey(),endAt(base),limitToLast(MSG_WINDOW+1)));
     const val=snap.val()||{};
     const keys=Object.keys(val);
     const raw=keys.length;
     const seen=Object.create(null);src.forEach(m=>{seen[m._key]=1;});
     const add=msgFromSnap(val).filter(m=>!seen[m._key]);
-    if(raw<MSG_WINDOW+1)histDone=true;    // 這批不滿 = 後面沒有了
     if(keys.length){ keys.sort(); histCursor=keys[0]; }  // 游標一律往前推（最小 key）
+    if(raw<MSG_WINDOW+1){
+      /* 這批不滿，通常代表後面沒有了。例外：游標還停在第二代時，
+         第一代整段排在字典序後面，這裡只是「第二代的頭」，不是資料的頭。
+         試一次第一代段尾：有東西就切過去續翻，真的沒有才收工。 */
+      if(inOld){
+        histDone=true;
+      }else{
+        try{
+          const p=await readQueryOnce(query(ref(db,'messages'),orderByKey(),endAt(MSG_OLD_TAIL),limitToLast(1)));
+          const pk=Object.keys(p.val()||{})[0];
+          if(pk){ histCursor=pk; crossed=true; }   // 切去第一代段尾，馬上續翻
+          else histDone=true;
+        }catch(e){ histDone=true; }
+      }
+    }
     if(add.length)olderMsgs=add.concat(olderMsgs);
   }catch(e){ showNotif('載入失敗：'+(e.message||e)); }
   histLoading=false;
   suppressScrollToBottom=true;render();
-  setTimeout(function(){ try{ maybeAutoLoadEarlier(); }catch(e){} }, 260);
+  /* 跨代切換時即刻續翻（用戶一定在頂部，唔應該要再按一次） */
+  setTimeout(function(){ try{ crossed?loadEarlier():maybeAutoLoadEarlier(); }catch(e){} }, 260);
   /* 內容從上面長出來，捲動位置要跟著補，否則視野會被推走 */
   const delta=chatBox.scrollHeight-prevH;
   chatBox.scrollTop=prevTop+delta;
@@ -6852,6 +8060,64 @@ function msgEnterAnim(box){
     el.classList.add('in-enter');
   }
 }
+/* ═══ v1.40.1 連續訊息合併：回傳每一則的 {sep,compact}
+   sep=要插在中間的時間膠囊字串；compact=同一人短時間內接著發，隱掉頭像和名字。
+   規則仿 WhatsApp：同一人 5 分鐘內連發就合併；跨 5 分鐘或換人就插時間。
+   特殊卡片（ transfer／redpacket／game_invite／poll／call／sticker ）不合併。 */
+const MSG_GROUP_MS=5*60*1000;
+const MSG_SPECIAL_TYPES={transfer:1,redpacket:1,game_invite:1,poll:1,call:1,sticker:1,location:1};
+function msgContinuity(list,seenTs){
+  const out=[];
+  let prev=null,unreadPlaced=false;
+  const seen=Number(seenTs)||0;
+  for(let i=0;i<list.length;i++){
+    const m=list[i];
+    const ts=Number(m.createdAt)||0;
+    let sep='';
+    if(!prev||ts-prev.ts>=MSG_GROUP_MS){
+      const d=new Date(ts);
+      sep=(d.getMonth()+1)+'月'+d.getDate()+'日 '+d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+    }
+    const special=!!MSG_SPECIAL_TYPES[m.type]||!!m.recalled||!!m.thinking||!!m.encrypted;
+    const compact=!!prev&&!special&&!prev.special&&prev.user===m.username&&(ts-prev.ts)<MSG_GROUP_MS;
+    /* 未讀分隔：只插一次，放在第一則晚於「上次離開時間」的訊息前面 */
+    let unread=false;
+    if(seen>0&&!unreadPlaced&&ts>seen&&m.username!==(me&&me.username)){
+      unread=true;unreadPlaced=true;
+    }
+    out.push({sep:sep,compact:compact,unread:unread});
+    prev={ts:ts,user:m.username,special:special};
+  }
+  return out;
+}
+function msgSepHTML(s){ return s?`<div class="msg-msgsep"><span>${escapeHtml(s)}</span></div>`:''; }
+function msgUnreadHTML(){ return '<div class="msg-unreadsep">以下為新訊息</div>'; }
+/* v1.40.1 私聊已讀：讀取對方在此對話的最後閱讀時間 */
+function dmPeerReadAt(key){
+  const g=myGroups[key]||{};
+  const reads=g.readAt||{};
+  const other=dmOtherOf(key);
+  return Number(reads[other]||0);
+}
+/* 打開私聊：記下「我上次看過這裡」的本機時間（用來畫未讀分隔），
+   並把自己的 readAt 寫進 groups 節點，對方就能看到雙勾。
+   groups 已被 myGroups 訂閱，寫完對方畫面會自動更新。 */
+let _dmMarkReadBusy={};
+async function dmMarkRead(key){
+  if(!me||!isDmKey(key))return;
+  const now=Date.now();
+  try{
+    const last=Number((localStorage.getItem('dm_seen_'+key)||0));
+    if(!last)localStorage.setItem('dm_seen_'+key,String(now-1));
+    await update(ref(db,'groups/'+key+'/readAt/'+me.username),now);
+  }catch(e){}
+}
+/* 離開私聊時存下「看到哪」，下次進來才有未讀分隔 */
+function dmSaveSeen(key){
+  if(!key||!isDmKey(key))return;
+  try{localStorage.setItem('dm_seen_'+key,String(Date.now()));}catch(e){}
+}
+
 function render(){
   renderPoints();
   const suppress=suppressScrollToBottom;suppressScrollToBottom=false;
@@ -6871,8 +8137,11 @@ function render(){
   }
   if(searchKeyword)list=src.filter(m=>((m.text||'')+(m.fileName||'')).toLowerCase().includes(searchKeyword.toLowerCase())||(m.id||'').toLowerCase().includes(searchKeyword.toLowerCase()));
   if(list.length===0){chatBox.innerHTML=`<div class="empty">沒有符合的訊息</div>`;return;}
-  chatBox.innerHTML=earlierBar()+list.map(m0=>{
+  const _cont=msgContinuity(list);
+  chatBox.innerHTML=earlierBar()+list.map((m0,mi)=>{
     const m=Object.assign({},m0,liveWho(m0)||{});   // v1.36 名稱／頭像取最新
+    const _sep=msgSepHTML((_cont[mi]||{}).sep);
+    const _cmp=(_cont[mi]||{}).compact?' compact':'';
     const isMe=me&&m.username===me.username;
     const isAI=m.role==='ai';
     const time=new Date(m.createdAt).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
@@ -6882,7 +8151,7 @@ function render(){
     const shownColor=safeColor(isAI?AI_COLOR:(msgIsAdmin?'#8b5cf6':m.color),'#3b82f6');
     const userExists=allUsers[m.username];
     const isDeletedUser=!isAI&&!userExists&&usersLoaded;
-    if(isAI&&m.thinking){ return `<div class="msg thinking"><div class="avatar">${aiFaceHTML()}</div><div class="bubble-wrap"><div class="meta">小喆AI · ${time}</div><div class="bubble" style="background:transparent;padding:0"><span class="aild-wrap"><span class="aild"><span class="aild-ball"></span><span class="aild-t">A</span><span class="aild-t">I</span></span><span class="aild-txt">Thinking</span></span></div></div></div>`; }
+    if(isAI&&m.thinking){ return _sep+`<div class="msg thinking"><div class="avatar">${aiFaceHTML()}</div><div class="bubble-wrap"><div class="meta">小喆AI · ${time}</div><div class="bubble" style="background:transparent;padding:0"><span class="aild-wrap"><span class="aild"><span class="aild-ball"></span><span class="aild-t">A</span><span class="aild-t">I</span></span><span class="aild-txt">Thinking</span></span></div></div></div>`; }
     let body='';
     if(m.type==='image'){const iu=String(m.imageUrl==null?'':m.imageUrl);body=`<img class="msg-img" src="${escAttr(iu)}" data-action="viewImage" data-arg="${escAttr(iu)}">`;}
     else if(m.type==='file')body=`<div class="file-msg"><span class="fi">[F]</span><div style="flex:1;min-width:0"><div class="fn">${escapeHtml(m.fileName||'file')}</div><div class="fs">${formatSize(m.fileSize||0)}</div></div></div>`;
@@ -6906,7 +8175,7 @@ function render(){
       const isMine=(m.username===me.username), isTarget=(m.toUser===me.username);
       if(!isMine&&!isTarget){
         /* 用戶要求：轉賬只有雙方看到，其他人完全不顯示 */
-        return '';
+        return _sep;
       }
       /* 照微訊：大金額 + 「請收款 / 已收款」，左下角「WeChat 轉賬」 */
       const tfDone=!!m.received;
@@ -6967,9 +8236,10 @@ function render(){
     }
     /* 已撤回：整則換成一句灰字 */
     if(m.recalled){
-      return `<div class="msg ${isMe?'me':''}" data-msgid="${escAttr(m.id)}"><div class="${avatarCls}" style="background:${isDeletedUser?'#475569':shownColor}" data-action="openUserProfile" data-arg="${escAttr(m.username)}">${avatarHTML(m)}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)} · ${time}</div><div class="bubble" style="background:transparent;border:1px dashed rgba(148,163,184,.4);color:var(--text-muted);font-size:12px;font-style:italic">已撤回一則訊息</div></div></div>`;
+      return _sep+`<div class="msg ${isMe?'me':''}" data-msgid="${escAttr(m.id)}"><div class="${avatarCls}" style="background:${isDeletedUser?'#475569':shownColor}" data-action="openUserProfile" data-arg="${escAttr(m.username)}">${avatarHTML(m)}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)} · ${time}</div><div class="bubble" style="background:transparent;border:1px dashed rgba(148,163,184,.4);color:var(--text-muted);font-size:12px;font-style:italic">已撤回一則訊息</div></div></div>`;
     }
-    return `<div class="msg ${isMe?'me':''}" data-msgid="${escAttr(m.id)}"><div class="${avatarCls}" style="background:${isDeletedUser?'#475569':shownColor}" data-action="openUserProfile" data-arg="${escAttr(m.username)}">${avatarHTML(m)}</div><div class="bubble-wrap"><div class="meta"><span class="${uvNm.trim()||'nm-none'}">${escapeHtml(m.displayName||m.username)}</span>${uvLvHtml}${uvTitle}${uvMood}${realNameTag}${classTag}${roleTag} · ${time}${deletedTag}${encTag}${aiTag}</div><div class="bubble${m.type==='sticker'?' sticker-bubble':''}${(m.type==='transfer'||m.type==='redpacket')?' card-bubble':''}" style="background:${(m.type==='sticker'||m.type==='transfer'||m.type==='redpacket')?'transparent':shownColor}">${body}</div>${checkingHtml}${reactionsHTML(m.id)}</div></div>`;
+    const _bb=(m.type==='sticker'||m.type==='transfer'||m.type==='redpacket')?'transparent':shownColor;
+    return _sep+`<div class="msg ${isMe?'me':''}${_cmp}" data-msgid="${escAttr(m.id)}"><div class="${avatarCls}" style="background:${isDeletedUser?'#475569':shownColor}" data-action="openUserProfile" data-arg="${escAttr(m.username)}">${avatarHTML(m)}</div><div class="bubble-wrap"><div class="meta"><span class="${uvNm.trim()||'nm-none'}">${escapeHtml(m.displayName||m.username)}</span>${uvLvHtml}${uvTitle}${uvMood}${realNameTag}${classTag}${roleTag} · ${time}${deletedTag}${encTag}${aiTag}</div><div class="bubble${m.type==='sticker'?' sticker-bubble':''}${(m.type==='transfer'||m.type==='redpacket')?' card-bubble':''}" style="background:${_bb};--bb:${_bb}">${body}</div>${checkingHtml}${reactionsHTML(m.id)}</div></div>`;
   }).join('');
   /* v1.38.5：剛從別的頁面返回聊天室時，位置是刻意還原到原處的，
      不應該立刻被「新訊息自動捲到底」搶走，所以鎖 600ms。 */
@@ -7863,8 +9133,51 @@ function setPageHTML(html,keepScroll){
     setTimeout(()=>restorePageScroll(top),120);
     setTimeout(()=>restorePageScroll(top),320);
   }
+  renderBreadcrumb();
   return top;
 }
+/* ═══ v1.40.1 麵包屑導航 ═══
+   放在每個全頁標題（.fp-header）上方，格式「班級聊天室 / 個人主頁 / 設定」，
+   層級取自 pageStack 快照裡的 .fp-title，可任意深度；點前面任一層就回退到那一層。
+   集中在 setPageHTML / popPage 呼叫，不用改十幾個開頁面的地方。 */
+function crumbTitleOf(html){
+  if(!html)return '';
+  try{ const d=document.createElement('div'); d.innerHTML=html;
+    const t=d.querySelector('.fp-title'); return t?(t.textContent||'').trim():''; }
+  catch(e){ return ''; }
+}
+function renderBreadcrumb(){
+  const fp=pageRoot.querySelector(':scope > .fullPage');
+  if(!fp)return;
+  const header=fp.querySelector(':scope > .fp-header');
+  if(!header)return;
+  const old=fp.querySelector(':scope > .fp-crumb'); if(old)old.remove();
+  const titleEl=header.querySelector('.fp-title');
+  const curTitle=titleEl?(titleEl.textContent||'').trim():'';
+  if(!curTitle)return;
+  // 第一層頁面 beginPage 走 null 分支不 push，所以棧深 = 層數 - 1；回主聊天室要 pop 棧深 + 1 次。
+  const crumbs=[{label:'班級聊天室',pop:pageStack.length+1}];
+  for(let i=0;i<pageStack.length;i++){
+    const t=crumbTitleOf(pageStack[i].html);
+    if(t)crumbs.push({label:t,pop:pageStack.length-i});
+  }
+  crumbs.push({label:curTitle,pop:0,cur:true});
+  const html='<div class="fp-crumb">'+crumbs.map((c,i)=>{
+    const inner='<span class="cb'+(c.cur?' cur':'')+'"'+(c.cur?'':' data-action="crumbGo" data-arg="'+c.pop+'"')+'>'+escapeHtml(c.label)+'</span>';
+    return (i?'<span class="cb-sep">/</span>':'')+inner;
+  }).join('')+'</div>';
+  header.insertAdjacentHTML('beforebegin',html);
+}
+function crumbGo(n){
+  n=parseInt(n,10)||0;
+  /* 不能因為 pageStack 空就 break：回「班級聊天室」需要最後那次 pop（prev=undefined）
+     把 pageRoot 清空，那一次正好發生在棧已空之後。popPage 在空棧上是安全的。 */
+  for(let i=0;i<n;i++){ popPage(); }
+  renderBreadcrumb();
+}
+window.__crumbTest={open:openPage,go:crumbGo,render:renderBreadcrumb,
+  state:()=>({depth:pageStack.length,labels:Array.from(document.querySelectorAll('.fp-crumb .cb')).map(x=>x.textContent),
+    pops:Array.from(document.querySelectorAll('.fp-crumb .cb[data-arg]')).map(x=>x.dataset.arg)})};
 /* ═══ v1.38.5 導航序號：擋住「退出去又自己刷新回來」 ═══
    openProfilePage() / openSystemNotice() 這些要先 await 網絡。如果網絡慢，
    用家已經按了返回，await 回來之後仍然會把頁面重新寫進 pageRoot ——
@@ -7900,9 +9213,12 @@ function pGet(path, ms){
 /* 弱網時顯示的頁面：講清楚是網的問題，並給一個可以再試一次的按鈕 */
 
 /* 載入中的整頁（個人主頁／群聊共用）：標題 + spinner + 一句話 */
+/* v1.40.1：桌面三欄時，對話類頁面（key 一律係 'groupChat:xxx'）只佔右邊聊天區，
+   所以連「正在載入」同「載入不到」都要跟住縮入去，否則中間會閃一閃整頁白。 */
+function paneCls(key){ return String(key||'').indexOf('groupChat')===0?' desk-pane-page':''; }
 function loadingPage(title, hint, key){
   beginPage(key);
-  setPageHTML('<div class="fullPage"><div class="fp-header">'
+  setPageHTML('<div class="fullPage'+paneCls(key)+'"><div class="fp-header">'
     + '<button class="fp-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button>'
     + '<div class="fp-title">' + escapeHtml(title) + '</div></div>'
     + '<div class="fp-body"><div class="pf-loading">'
@@ -7962,6 +9278,306 @@ window.__netTest={pGet:pGet,openProfilePage:openProfilePage,openGroupChat:openGr
 window.__dmTest={dmKeyFor:dmKeyFor,isDmKey:isDmKey,dmOtherOf:dmOtherOf,dmPeerOf:dmPeerOf,
   openDmChat:openDmChat,removeDm:removeDm,openGroupList:openGroupList,renderGroupChat:renderGroupChat,
   _st:function(o){ if(o&&o.myGroups)myGroups=o.myGroups; if(o&&o.me)me=o.me; if(o&&o.allUsers)allUsers=o.allUsers; }};
+/* ═══════════ v1.40.1 桌面會話列表 ═══════════ */
+function deskConvHTML(){
+  const kw=String((document.getElementById('dcSearchInput')||{}).value||'').trim().toLowerCase();
+  const keys=Object.keys(myGroups).filter(k=>{
+    if(!isDmKey(k))return true;
+    const g=myGroups[k]||{};
+    return !!(String(g.lastMsg||'').trim()||Number(g.lastAt)>0);
+  }).sort((a,b)=>(myGroups[b].lastAt||0)-(myGroups[a].lastAt||0));
+  const sysUnread=systemNotices.filter(n=>!noticeAcked(n)).length;
+  let h=`<div class="dc-item" data-action="deskOpenClass"><div class="dc-av" style="background:#3b82f6">班</div>`
+    +`<div class="dc-info"><div class="dc-name">班級聊天室</div><div class="dc-sub">${Object.keys(allUsers).length} 位同學</div></div></div>`;
+  h+=`<div class="dc-item" data-action="openSystemNotice"><div class="dc-av" style="background:#f59e0b">!</div>`
+    +`<div class="dc-info"><div class="dc-name">系統通知</div><div class="dc-sub">${systemNotices.length} 條通知</div></div>`
+    +(sysUnread?`<div class="dc-badge">${sysUnread}</div>`:'')+`</div>`;
+  for(const key of keys){
+    const g=myGroups[key]||{};
+    let name,sub,color,av;
+    if(isDmKey(key)){
+      const p=dmPeerOf(key);
+      name=p.displayName||p.username;
+      color=safeColor(((p.role==='superadmin'||p.role==='admin')?'#8b5cf6':p.color),'#3b82f6');
+      av=avatarHTML(p);
+      sub=g.lastMsg?String(g.lastMsg).slice(0,18):'開始對話';
+    }else{
+      name=key;color='#8b5cf6';av='群';
+      sub=Object.keys(g.members||{}).length+' 人'+(g.lastMsg?' · '+String(g.lastMsg).slice(0,14):'');
+    }
+    if(kw&&!(name.toLowerCase().includes(kw)||String(sub).toLowerCase().includes(kw)))continue;
+    const seen=Number(localStorage.getItem('dm_seen_'+key)||0);
+    const unread=(Number(g.lastAt)||0)>seen && String(g.lastBy||'')!==me.username;
+    const t=Number(g.lastAt)||0;
+    const ts=t?new Date(t).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):'';
+    const on=(typeof currentGroupKey==='string'&&currentGroupKey===key);
+    h+=`<div class="dc-item${on?' on':''}" data-action="deskOpenConv" data-arg="${escAttr(key)}">`
+      +`<div class="dc-av" style="background:${color}">${av}</div>`
+      +`<div class="dc-info"><div class="dc-name">${escapeHtml(name)}</div><div class="dc-sub">${escapeHtml(sub)}</div></div>`
+      +(t?`<div class="dc-time">${ts}</div>`:'')
+      +(unread?`<div class="dc-badge">•</div>`:'')+`</div>`;
+  }
+  return h;
+}
+function renderDeskConvList(){
+  const el=document.getElementById('dcList'); if(!el)return;
+  el.innerHTML=deskConvHTML();
+  refreshDeskConvSel();
+  /* v1.40.1：innerHTML 重寫會清掉側滑包裝，每次畫完要重新掛 */
+  try{ cwSwipeAll(); }catch(e){}
+}
+/* v1.40.1：桌面會話列表的「選中」狀態。
+   以前只有開頁那一刻畫一次，所以在右邊聊天區切來切去，左邊高亮一直不動。
+   現在只切 class、不重建 DOM，隨時叫都便宜。 */
+function refreshDeskConvSel(){
+  const el=document.getElementById('dcList'); if(!el)return;
+  el.querySelectorAll('.dc-item').forEach(function(it){
+    const act=it.dataset.action||'';
+    let on=false;
+    if(act==='openSystemNotice')on=(currentPageKey==='systemNotice');
+    else if(act==='deskOpenClass')on=(!currentGroupKey&&currentPageKey!=='systemNotice');
+    else on=!!(currentGroupKey&&it.dataset.arg===currentGroupKey);
+    it.classList.toggle('on',on);
+  });
+}
+function deskOpenConv(key){
+  if(isDmKey(key)){ const p=dmPeerOf(key); openDmChat(p.username); }
+  else openGroupChat(key);
+}
+function deskShowChat(){
+  closePage();
+  document.querySelectorAll('#deskRail .dr-btn').forEach(b=>b.classList.remove('on'));
+  const b=document.querySelector('#deskRail [data-action="deskShowChat"]'); if(b)b.classList.add('on');
+}
+/* v1.40.1 桌面窄導覽列展開／收起（只改寬度與文字顯示，手機端完全不影響） */
+function toggleDeskRail(){
+  const rail=document.getElementById('deskRail'); if(!rail)return;
+  const on=rail.classList.toggle('expanded');
+  /* v1.40.1：body 上的 class 話俾 CSS 知窄導覽列而家幾闊（64 / 172），
+     對話頁的 left 偏移靠 --desk-rail-w 跟住變，展開時唔會被導覽列壓住。 */
+  document.body.classList.toggle('desk-rail-open',on);
+  const t=rail.querySelector('.dr-toggle'); if(t)t.title=on?'收起導覽列':'展開導覽列';
+  try{ localStorage.setItem('chat_desk_rail',on?'1':'0'); }catch(e){}
+}
+(function(){ try{ if(localStorage.getItem('chat_desk_rail')==='1'){const r=document.getElementById('deskRail'); if(r){r.classList.add('expanded');document.body.classList.add('desk-rail-open');}} }catch(e){} })();
+window.__deskTest={render:renderDeskConvList,html:deskConvHTML,open:deskOpenConv,rail:toggleDeskRail};
+window.__msgTest={continuity:msgContinuity,sepHTML:msgSepHTML,unreadHTML:msgUnreadHTML,receipt:function(readAt,createdAt){return (readAt&&readAt>=createdAt)?'read':'sent';}};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.40.1 · UI 手法層 JS（2026-12-10 夜）
+   ───────────────────────────────────────────────────────────────────────────
+   五個動作，每個都係「桌面先開、觸控先關」或者相反，唔會左右手打架：
+     ① cwSpotlight   卡片聚光燈（視頻 174-11）
+     ② cwMagnet      磁吸按鈕（視頻 141-16 / 177-4）
+     ③ cwSwipe       會話列表側滑刪除（視頻 209-02，只對一對一對話）
+     ④ cwPullRefresh 聊天室下拉載入更早（視頻 209-01）
+     ⑤ cwEdgeBack    左邊緣右滑返回（視頻 209-06）
+   每一個都係獨立 try{}catch{}，其中一個出事唔會拖死其他；
+   window.__uiKit 方便測試逐個叫。
+   ═══════════════════════════════════════════════════════════════════════════ */
+let cwHoverOK=false;
+try{ cwHoverOK=!!(window.matchMedia&&!matchMedia('(hover:none)').matches); }catch(e){}
+
+/* ① 聚光燈：光跟住滑鼠，卡片邊一齊亮。rAF 合併，唔會每個 move 都寫 style。 */
+function cwSpotlight(){
+  if(!cwHoverOK)return;
+  let raf=0,cur=null;
+  document.addEventListener('pointermove',function(e){
+    const c=(e.target&&e.target.closest)?e.target.closest('.card,.gcard,.sn-card'):null;
+    if(!c)return;
+    cur={el:c,x:e.clientX,y:e.clientY};
+    if(raf)return;
+    raf=requestAnimationFrame(function(){
+      raf=0; if(!cur)return;
+      const r=cur.el.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      cur.el.style.setProperty('--mx',((cur.x-r.left)/r.width*100).toFixed(1)+'%');
+      cur.el.style.setProperty('--my',((cur.y-r.top)/r.height*100).toFixed(1)+'%');
+    });
+  },{passive:true});
+}
+
+/* ② 磁吸：靠近時按鈕微微跟手，離開彈回。用獨立 translate 屬性，
+      唔碰 transform，所以按鈕原本嘅 scale／位移動畫照舊。 */
+function cwMagnet(){
+  if(!cwHoverOK)return;
+  const els=[];
+  ['sendBtn','loginBtn','vmGoBtn','pairLoginBtn'].forEach(function(id){
+    const el=document.getElementById(id); if(el)els.push(el);
+  });
+  if(!els.length)return;
+  const R=54,MAX=5;
+  function reset(el){ if(el.style.translate)el.style.translate=''; }
+  document.addEventListener('pointermove',function(e){
+    for(let i=0;i<els.length;i++){
+      const el=els[i], r=el.getBoundingClientRect();
+      if(!r.width){ continue; }
+      const cx=r.left+r.width/2, cy=r.top+r.height/2;
+      const dx=e.clientX-cx, dy=e.clientY-cy, d=Math.sqrt(dx*dx+dy*dy);
+      const lim=r.width/2+R;
+      if(d>lim){ reset(el); continue; }
+      const k=(1-d/lim)*MAX;
+      el.style.translate=(d?dx/d*k:0).toFixed(2)+'px '+(d?dy/d*k:0).toFixed(2)+'px';
+    }
+  },{passive:true});
+  document.addEventListener('pointerleave',function(){ els.forEach(reset); },{passive:true});
+}
+
+/* ③ 長按／右鍵選單（視頻 209-03）：只對「一對一對話」開，
+      群聊同班級聊天室唔會出現「刪除」——退群係另一個量級嘅操作。 */
+function cwMenuClose(){ const m=document.getElementById('cwMenu'); if(m)m.remove(); }
+function cwMenuDocClose(e){ if(!(e.target&&e.target.closest&&e.target.closest('#cwMenu')))cwMenuClose(); }
+function cwOpenConvMenu(it,x,y){
+  cwMenuClose();
+  const key=it.dataset.cwKey||'';
+  const nmEl=it.querySelector('.dc-name');
+  const nm=nmEl?nmEl.textContent:'對話';
+  const m=document.createElement('div');
+  m.id='cwMenu'; m.className='cw-menu';
+  m.innerHTML='<div class="cw-menu-t">'+escapeHtml(nm)+'</div>'
+    +'<button type="button" data-cw-act="dm">發私人訊息</button>'
+    +'<button type="button" data-cw-act="del" class="danger">刪除對話</button>';
+  document.body.appendChild(m);
+  const r=m.getBoundingClientRect();
+  const vw=window.innerWidth||360, vh=window.innerHeight||640;
+  m.style.left=Math.max(8,Math.min(x,vw-r.width-8))+'px';
+  m.style.top=Math.max(8,Math.min(y,vh-r.height-8))+'px';
+  m.addEventListener('click',function(e){
+    const b=e.target&&e.target.closest?e.target.closest('button[data-cw-act]'):null;
+    if(!b)return;
+    const act=b.getAttribute('data-cw-act');
+    cwMenuClose();
+    if(act==='del'){ try{ removeDm(key); }catch(err){ showNotif('刪除失敗'); } }
+    if(act==='dm'){ try{ const p=dmPeerOf(key); if(p&&p.username)openDmChat(p.username); }catch(err){} }
+  });
+  setTimeout(function(){ document.addEventListener('pointerdown',cwMenuDocClose,{once:true}); },0);
+}
+function cwLongPressOne(it){
+  if(it.dataset.cwLp)return;
+  const act=it.getAttribute('data-action'), key=it.getAttribute('data-arg')||'';
+  if(act!=='deskOpenConv'||!isDmKey(key))return;
+  it.dataset.cwLp='1'; it.dataset.cwKey=key;
+  let t=null,sx=0,sy=0,moved=false;
+  it.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    moved=false; sx=e.clientX; sy=e.clientY;
+    clearTimeout(t);
+    t=setTimeout(function(){
+      if(moved)return;
+      try{ cwOpenConvMenu(it,sx,sy); it.dataset.cwLpOpen='1'; }catch(err){}
+    },480);
+  },{passive:true});
+  it.addEventListener('pointermove',function(e){
+    if(!t)return;
+    if(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8){ moved=true; clearTimeout(t); }
+  },{passive:true});
+  it.addEventListener('pointerup',function(){ clearTimeout(t); },{passive:true});
+  it.addEventListener('pointercancel',function(){ clearTimeout(t); },{passive:true});
+  /* 長按彈完選單之後，手指離開會再發一次 click，唔可以順手開對話 */
+  it.addEventListener('click',function(e){
+    if(it.dataset.cwLpOpen==='1'){ e.preventDefault(); e.stopPropagation(); it.dataset.cwLpOpen=''; }
+  },true);
+  it.addEventListener('contextmenu',function(e){
+    e.preventDefault(); try{ cwOpenConvMenu(it,e.clientX,e.clientY); }catch(err){}
+  });
+}
+function cwSwipeAll(){
+  const list=document.getElementById('dcList'); if(!list)return;
+  const items=list.querySelectorAll('.dc-item');
+  for(let i=0;i<items.length;i++)cwLongPressOne(items[i]);
+}
+/* 舊名保留：外面如果仲有呼叫 cwSwipeAll 唔會爆 */
+
+/* ④ 下拉載入更早：只在聊天室頂部、單指、垂直向下超過 70px 才算，
+      唔會影響正常掃訊息（passive，唔 preventDefault）。 */
+function cwPullRefresh(){
+  const box=chatBox; if(!box)return;
+  let sy=0,active=false;
+  box.addEventListener('touchstart',function(e){
+    active=(box.scrollTop<=0&&e.touches.length===1);
+    sy=active?e.touches[0].clientY:0;
+  },{passive:true});
+  box.addEventListener('touchend',function(e){
+    if(!active)return;
+    const dy=(e.changedTouches[0]?e.changedTouches[0].clientY:0)-sy;
+    active=false; sy=0;
+    if(dy>70){ try{ loadEarlier(); }catch(err){} }
+  },{passive:true});
+}
+
+/* ⑤ 邊緣返回：由螢幕最左 26px 起手、向右拖超過 72px，等於上一頁。
+      只在有頁可以退（popPage 自己會判斷）時才有反應。 */
+function cwEdgeBack(){
+  let ex=0,on=false;
+  document.addEventListener('touchstart',function(e){
+    on=(e.touches.length===1&&e.touches[0].clientX<=26);
+    ex=on?e.touches[0].clientX:0;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(!on)return; on=false;
+    const x=e.changedTouches[0]?e.changedTouches[0].clientX:0;
+    if(x-ex>72){ try{ popPage(); }catch(err){} }
+  },{passive:true});
+}
+
+function cwUiInit(){
+  try{ cwSpotlight(); }catch(e){}
+  try{ cwMagnet(); }catch(e){}
+  try{ cwSwipeAll(); }catch(e){}
+  try{ cwPullRefresh(); }catch(e){}
+  try{ cwEdgeBack(); }catch(e){}
+}
+try{ cwUiInit(); }catch(e){}
+window.__uiKit={spot:cwSpotlight,magnet:cwMagnet,swipe:cwSwipeAll,pull:cwPullRefresh,edge:cwEdgeBack,hover:function(){return cwHoverOK;}};
+
+/* ═══════════ v1.40.1 長按訊息 → 直接彈操作選單（引用／表情／刪除）═══════════ */
+(function(){
+  let lpTimer=null,lpStart=null,lpMoved=false;
+  document.addEventListener('touchstart',function(e){
+    const m=e.target&&e.target.closest&&e.target.closest('.msg[data-msgid]');
+    if(!m)return;
+    lpMoved=false;lpStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+    clearTimeout(lpTimer);
+    lpTimer=setTimeout(function(){
+      if(lpMoved)return;
+      try{ openMsgMenu(m.dataset.msgid); }catch(err){}
+      lpStart=null;
+    },520);
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!lpStart)return;
+    const dx=e.touches[0].clientX-lpStart.x,dy=e.touches[0].clientY-lpStart.y;
+    if(Math.abs(dx)>9||Math.abs(dy)>9){lpMoved=true;clearTimeout(lpTimer);}
+  },{passive:true});
+  document.addEventListener('touchend',function(){clearTimeout(lpTimer);lpStart=null;},{passive:true});
+})();
+
+/* ═══════════ v1.40.1 桌面右側資料抽屜（仿 WhatsApp 點頭像開資料頁）═══════════ */
+function openDeskProfile(username){
+  const u=allUsers[username]; if(!u){ openProfilePage(username,false); return; }
+  const old=document.getElementById('deskProfileDrawer'); if(old)old.remove();
+  const color=safeColor(u.color,'#3b82f6');
+  const lv=levelOf(u.exp);
+  const rows=[
+    ['班別',u.class||'—'],['學號',u.seat?'#'+u.seat:'—'],['帳號',u.username],
+    ['等级','Lv.'+lv],['職位',u.role==='superadmin'?'超級管理員':(u.role==='admin'?'管理員':'學生')]
+  ].filter(r=>r[1]&&r[1]!=='—').map(r=>`<div class="dp-row"><span>${r[0]}</span><b>${escapeHtml(String(r[1]))}</b></div>`).join('');
+  const bio=u.bio?`<div class="dp-bio">${escapeHtml(u.bio)}</div>`:'';
+  const div=document.createElement('div');
+  div.id='deskProfileDrawer';
+  div.innerHTML=`<div class="dpd-mask" data-action="closeDeskProfile"></div><div class="dpd-card">`
+    +`<button class="dpd-x" data-action="closeDeskProfile" title="關閉">✕</button>`
+    +`<div class="dpd-hero"><div class="dpd-av" style="background:${color}">${avatarHTML(u)}</div>`
+    +`<div class="dpd-name">${escapeHtml(u.displayName||u.username)}</div>${bio}</div>`
+    +`<div class="dpd-rows">${rows}</div>`
+    +`<button class="btn-primary" data-action="dpdFull" data-arg="${escAttr(username)}">開啟完整主頁</button>`
+    +`<button class="dpd-dm" data-action="openDmChat" data-arg="${escAttr(username)}">發私人訊息</button>`
+    +`</div>`;
+  document.body.appendChild(div);
+}
+function closeDeskProfile(){ const d=document.getElementById('deskProfileDrawer'); if(d)d.remove(); }
+window.__deskProfile={open:openDeskProfile,close:closeDeskProfile};
+
 function navAlive(seq){ return seq===navSeq; }
 function beginPage(key){
   if(currentPageKey===null){ chatScrollMemo=chatBox?chatBox.scrollTop:0; currentPageKey=key; _pageSameKey=false; return; }
@@ -8011,6 +9627,8 @@ function popPage(){
      所以每次還原之後都要重新算一次。 */
   try{ refreshAllBadges(); }catch(e){}
   try{ syncPointNodes(); }catch(e){}
+  try{ renderBreadcrumb(); }catch(e){}   /* v1.40.1 返回上一層後重算麵包屑 */
+  try{ refreshDeskConvSel(); }catch(e){} /* v1.40.1 桌面會話列表高亮跟著返回走 */
 }
 function resetPageStack(){ ++navSeq; pageStack=[];currentPageKey=null;_pageSameKey=false;pageRoot.innerHTML=''; }
 
@@ -8038,6 +9656,7 @@ async function closePage(){
     const outs=[];
     const ps=document.getElementById('privateChatScreen');
     if(ps){
+      if(currentGroupKey)dmSaveSeen(currentGroupKey);
       if(unsubGroupMsgs){unsubGroupMsgs();unsubGroupMsgs=null;}
       if(unsubAIPrivate){unsubAIPrivate();unsubAIPrivate=null;}
       currentGroupKey=null;
@@ -8053,7 +9672,7 @@ async function closePage(){
 }
 function openPage({title,bodyHTML,heroHTML,key}){
   beginPage(key||('page:'+title));
-  setPageHTML(`<div class="fullPage"><div class="fp-header"><button class="fp-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button><div class="fp-title">${escapeHtml(title)}</div></div><div class="fp-body">${heroHTML||''}<div class="profile-content">${bodyHTML||''}</div></div></div>`);
+  setPageHTML(`<div class="fullPage${paneCls(key)}"><div class="fp-header"><button class="fp-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button><div class="fp-title">${escapeHtml(title)}</div></div><div class="fp-body">${heroHTML||''}<div class="profile-content">${bodyHTML||''}</div></div></div>`);
 }
 
 /* ═══ v1.36 班別名冊姓名 ═══
@@ -8140,8 +9759,73 @@ function paintPoints(v){
     if(el.textContent!==s)el.textContent=s;
   });
   const hero=document.getElementById('ptHeroNum');
-  if(hero){ if(hero.textContent!==s)hero.textContent=s; hero.classList.toggle('neg',neg); }
+  if(hero){
+    if(hero.textContent!==s){
+      hero.innerHTML='<span class="roll-val">'+s+'</span>';
+      hero.classList.remove('rolling'); void hero.offsetWidth; hero.classList.add('rolling');
+      /* 等級跨檔：跨過里程碑時金線沖刺一次 */
+      if(typeof ptLevelUpdate==='function')ptLevelUpdate(Number(v),true);
+    }else{
+      hero.classList.toggle('neg',neg);
+    }
+  }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v1.40.1 積分中心四動效（視頻037）
+   ═══════════════════════════════════════════════════════════════════ */
+/* ① 等級跨檔金線：依目前積分落在哪個里程碑區間，填金色進度 */
+function ptLevelUpdate(v,ascend){
+  const box=document.getElementById('ptLevel'); if(!box)return;
+  const marks=BADGE_MARKS||[1000,5000,10000,50000,100000,500000];
+  let lo=0,hi=marks[0];
+  for(let i=0;i<marks.length;i++){ if(v>=marks[i]){ lo=marks[i]; hi=marks[i+1]||marks[i]*2; } }
+  const pct=Math.max(0,Math.min(100,(v-lo)/Math.max(1,hi-lo)*100));
+  const fill=box.querySelector('.pt-level-fill');
+  const lab=box.querySelector('.pt-level-hi');
+  if(lab)lab.textContent=hi.toLocaleString();
+  if(fill){
+    fill.style.width=pct+'%';
+    if(ascend){ box.classList.remove('ascend'); void box.offsetWidth; box.classList.add('ascend'); }
+  }
+}
+/* 注入金線 HTML（在開啟積分頁後呼叫） */
+function ptLevelInject(){
+  if(document.getElementById('ptLevel'))return;
+  const hero=document.querySelector('.pt-hero');
+  if(!hero)return;
+  const wrap=document.createElement('div');
+  wrap.className='pt-level'; wrap.id='ptLevel';
+  wrap.innerHTML='<div class="pt-level-track"><div class="pt-level-fill"></div></div>'
+    +'<div class="pt-level-labels"><b>'+pointsOf(me||{}).toLocaleString()+'</b><span>下一級 <span class="pt-level-hi">—</span></span></div>';
+  hero.appendChild(wrap);
+  ptLevelUpdate(pointsOf(me||{}),false);
+}
+/* ③ 兌換抵扣行：短暫長出「-N 分」再縮回 */
+function ptShowOffset(n){
+  const box=document.getElementById('ptOffset'); if(!box)return;
+  const v=box.querySelector('.pt-off-v'); if(v)v.textContent='-'+n.toLocaleString()+' 分（已抵扣）';
+  box.classList.add('show');
+  setTimeout(()=>box.classList.remove('show'),2200);
+}
+/* ④ 兌換券沿弧線吸入兌換鍵 */
+function ptCouponFly(n){
+  const btn=document.getElementById('redeemBtn'); if(!btn)return;
+  const b=btn.getBoundingClientRect();
+  const c=document.createElement('div');
+  c.className='pt-coupon'; c.textContent='+'+n;
+  const sx=b.left+b.width/2-70, sy=b.bottom+40;
+  c.style.left=sx+'px'; c.style.top=sy+'px';
+  c.style.setProperty('--dx',(b.left+b.width/2-sx)+'px');
+  c.style.setProperty('--dy',(b.top+b.height/2-sy)+'px');
+  c.style.setProperty('--mx',((b.left+b.width/2-sx)*0.45)+'px');
+  c.style.setProperty('--my',((b.top+b.height/2-sy)*0.35-40)+'px');
+  document.body.appendChild(c);
+  btn.classList.remove('pt-redeem-flash'); void btn.offsetWidth; btn.classList.add('pt-redeem-flash');
+  setTimeout(()=>{ try{c.remove();}catch(e){} },760);
+}
+/* 測試鉤子（唯讀狀態 + 手動觸發） */
+window.__ptFxTest={level:ptLevelUpdate,inject:ptLevelInject,offset:ptShowOffset,coupon:ptCouponFly};
 /* ═══════════════════════════════════════════════════════════════════
    積分自動回正（只對 stu14 一個帳戶生效）
    ───────────────────────────────────────────────────────────────────
@@ -8242,9 +9926,10 @@ function openPointsPage(){
   const seq=navStart();
   beginPage('points');
   setPageHTML(`<div class="fullPage"><div class="fp-header"><button class="fp-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button><div class="fp-title">積分</div></div><div class="fp-body"><div class="profile-content">
-    <div class="pt-hero"><div class="pt-hero-label">目前積分</div><div class="pt-hero-num"><svg class="ico"><use href="#i-score"/></svg><span id="ptHeroNum">${pointsOf(me)}</span></div></div>
+    <div class="pt-hero"><div class="pt-hero-label">目前積分</div><div class="pt-hero-num"><svg class="ico"><use href="#i-score"/></svg><span id="ptHeroNum"><span class="roll-val">${pointsOf(me)}</span></span></div></div>
     <div class="section-title">兌換積分</div>
     <div class="pt-code"><input type="text" id="redeemInput" placeholder="輸入兌換碼" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn-primary" data-action="redeemCode" id="redeemBtn">兌換</button></div>
+    <div class="pt-offset" id="ptOffset"><span>積分抵扣</span><span class="pt-off-v"></span></div>
     <div class="pt-msg" id="redeemMsg"></div>
     <div class="section-title">積分商店</div>
     <div class="shop-grid" id="shopList"><div class="empty">正在載入商品…</div></div>
@@ -8254,6 +9939,8 @@ function openPointsPage(){
   /* 輸入框按 Enter 直接兌換 */
   const inp=document.getElementById('redeemInput');
   if(inp)inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); redeemCode(); } });
+  /* v1.40.1：注入等級跨檔金線 */
+  try{ ptLevelInject(); }catch(e){}
   loadShopAndHistory(seq);
 }
 async function loadShopAndHistory(seq){
@@ -8364,6 +10051,9 @@ async function redeemCode(){
     try{ await push(ref(db,'redeemLog/'+me.username),{code:code,points:got,at:Date.now()}); }catch(e){}
     renderPoints(); syncPointNodes();
     inp.value='';
+    /* v1.40.1：抵扣行伸縮 + 兌換券弧線吸入（視頻037） */
+    try{ ptShowOffset(got); }catch(e){}
+    try{ ptCouponFly(got); }catch(e){}
     say('兌換成功，已加入 '+got+' 分',true);
     try{ writeLog('redeem','兌換碼 '+code+' +'+got+' 分'); }catch(e){}
     if(typeof showNotif==='function')showNotif('已兌換 '+got+' 分');
@@ -8419,6 +10109,8 @@ async function buyShopItem(id){
     }
     try{ await push(ref(db,'shopOrders/'+me.username),{item:id,name:it.name||'',cost:cost,at:Date.now()}); }catch(e){}
     renderPoints(); syncPointNodes();
+    /* v1.40.1：商店扣分也顯示抵扣行伸縮（視頻037） */
+    try{ ptShowOffset(cost); }catch(e){}
     showNotif('已兌換「'+(it.name||'')+'」');
     try{ writeLog('shopbuy','兌換 '+String(it.name||'')+' -'+cost+' 分'); }catch(e){}
     loadShopAndHistory(seq);
@@ -11458,7 +13150,7 @@ async function openProfilePage(username,isSelf,fromAdmin){
              MD3 的建議是「以內的內容不要折疊」，但這裡有 10 項，
              而且全部屬於「出事才會用」的工具，折起來反而更清爽。
              折疊摘要寫清楚有幾項，讓用戶知道裡面有東西。 ── */
-      +'<details class="pg-grp-det"><summary class="pg-sum"><span>關於與工具</span><span class="pg-n">10</span><span class="pg-chev">›</span></summary>'
+      +'<details class="pg-grp-det"><summary class="pg-sum"><span>關於與工具</span><span class="pg-n">11</span><span class="pg-chev">›</span></summary>'
       +'<div class="pg-card">'
       +aiRow('在線查詢', '', 'openOnlineQuery', 'user')
       +aiRow('我的日誌', '', 'openMyLogs', 'file')
@@ -11469,6 +13161,7 @@ async function openProfilePage(username,isSelf,fromAdmin){
       +aiRow('感謝清單', '', 'openThanks', 'heart')
       +aiRow('版本資訊', escapeHtml(CURRENT_VERSION||''), 'openVersion', 'info')
       +aiRow('產生一次性登入連結', '給自己在另一部裝置快速登入', 'openLoginLink', 'settings')
+      +aiRow('登入其他裝置', '用 6 位配對碼讓新裝置直接登入', 'openPairDevicePage', 'settings')
       +'<a class="about-item" data-action="linkCheck" data-arg="'+ANDROID_APK_URL+'" style="text-decoration:none;color:inherit"><div class="ai-left"><div class="ai-icon"><svg class="ico"><use href="#i-download"/></svg></div><div><div class="ai-title">安卓版 App</div><div class="ai-sub">下載最新 APK</div></div></div><div class="ai-arrow">›</div></a>'
       +'</div></details>'
       /* 管理員專用：單獨放最後，只有管理員見到，不會干擾一般用戶 */
@@ -11514,6 +13207,16 @@ async function openProfilePage(username,isSelf,fromAdmin){
     if(PERM.canManagePoints()){
       const curPts=Number(u.points)||0;
       bodyHTML+=`<div class="section-title">積分管理</div><div class="pts-admin"><div class="pa-now">目前積分<b id="paNow">${curPts}</b></div><div class="form-row"><input type="number" id="pa_val" placeholder="輸入分數" min="0" step="1" inputmode="numeric"></div><div class="pa-btns"><button class="btn-ok" data-action="adminPtsAdd" data-arg="${escAttr(u.username)}">加</button><button class="btn-warn" data-action="adminPtsSub" data-arg="${escAttr(u.username)}">減</button><button class="btn-primary" data-action="adminPtsSet" data-arg="${escAttr(u.username)}">設為</button></div><div class="err" id="paErr"></div></div>`;
+    }
+    /* ═══ v1.40.1 以該用戶身份進入 ═══
+       跟「看密碼」同一套權限（PERM.canLoginLink）：超管可任何人、
+       普通管理員只可普通用戶。自己的帳號不用模擬，直接不顯示。 */
+    if(PERM.canLoginLink(u)&&username!==me.username){
+      bodyHTML+=`<div class="section-title">模擬登入</div>
+      <div class="imp-box">
+        <div class="imp-sub">在新分頁以「${escapeHtml(u.displayName||username)}」的身份登入，用他的視角看同一頁。<br>你原本這個分頁不受影響，關掉新分頁就回來。</div>
+        <button class="btn-ghost imp-btn" data-action="impersonateUser" data-arg="${escAttr(username)}">以該用戶身份進入</button>
+      </div>`;
     }
     if(canAccount){bodyHTML+=`<div class="section-title">帳號管理</div><div class="ban-block">`;if(u.disabled)bodyHTML+=`<button class="btn-ok" data-action="enableAccount" data-arg="${escAttr(u.username)}">恢復</button>`;else bodyHTML+=`<button class="btn-warn" data-action="disableAccount" data-arg="${escAttr(u.username)}">停用</button>`;bodyHTML+=`<button class="btn-danger" data-action="deleteAccount" data-arg="${escAttr(u.username)}">徹底刪除</button></div>`;}
     if(canBan){
@@ -11637,7 +13340,7 @@ function toggleFeedbackBox(){ const box=$('feedbackBox'); if(box)box.classList.t
      * 每月下載：上面那個數字 × 本月實際開頁次數（meta/stats/monthly）
    這是估算值。真正的帳單數字只有 Firebase Console 有，但趨勢跟「誰造成的」
    在這裡就看得出來。 */
-const USAGE_NODES=['messages','logs','notices','users','meta','aiMemory','aiPrivateChat','requests','systemNotices','groupMessages','feedbacks','noticeReads','aiDailySummary','groups','thanks','deviceInfo','aiMode','trails','aiChatMode','presence','devices','pendingNotices','loginTokens'];
+const USAGE_NODES=['messages','logs','notices','users','meta','aiMemory','aiPrivateChat','requests','systemNotices','groupMessages','feedbacks','noticeReads','aiDailySummary','groups','thanks','deviceInfo','aiMode','trails','aiChatMode','presence','devices','pendingNotices','loginTokens','loginRequests'];
 const QUOTA_STORE_BYTES=1024*1048576;      // 免費方案：1 GB 儲存
 const QUOTA_DOWN_BYTES=10*1024*1048576;    // 免費方案：每月 10 GB 下載
 /* PERF: 首屏窗口 300 → 40。
@@ -12652,7 +14355,8 @@ async function openSystemNotice(){
   const tip=`<span class="sn-sub-tip">${left>0?`還有 ${left} 條未確定`:'全部已確定'}</span>`;
   const ackAll=`<button class="sn-ackall" data-action="ackAllSystemNotices"${left>0?'':' disabled'}>全部確定</button>`;
   beginPage('systemNotice');
-  setPageHTML(`<div class="fullPage" id="systemNoticeOverlay"><div class="sn-header"><button class="sn-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button><div class="sn-title">${SYS_NOTICE_ICON} ${SYS_NOTICE_NAME}</div>${tip}${ackAll}</div><div class="sn-body">${bodyHTML}</div></div>`);
+  setPageHTML(`<div class="fullPage desk-pane-page" id="systemNoticeOverlay"><div class="sn-header"><button class="sn-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button><div class="sn-title">${SYS_NOTICE_ICON} ${SYS_NOTICE_NAME}</div>${tip}${ackAll}</div><div class="sn-body">${bodyHTML}</div></div>`);
+  try{ refreshDeskConvSel(); }catch(e){}
 }
 async function adminSendSystemNotice(){ if(me.role!=='superadmin'&&me.role!=='admin')return; const target=prompt('發送給（all 或 username）：'); if(!target)return; const title=prompt('標題：'); if(!title)return; const body=prompt('內容：'); if(!body)return; const targets=target==='all'?Object.keys(allUsers).filter(u=>u!==AI_NAME):[target]; for(const t of targets){ await pushSystemNotice(t,{type:'admin_system',title,body,createdAt:Date.now(),read:false}); } showNotif('已發送'); }
 async function adminDeleteSystemNotice(key){ await remove(ref(db,'systemNotices/'+me.username+'/'+key)); showNotif('已刪除'); openSystemNotice(); }
@@ -12734,12 +14438,15 @@ async function openGroupChat(groupKey){
   const g=snap.val();
   if(!g.members||!g.members[me.username]){showNotif('你不在這個群聊');return;}
   currentGroupKey=groupKey;
+  try{ refreshDeskConvSel(); }catch(e){}
   if(unsubGroupMsgs)unsubGroupMsgs();
   unsubGroupMsgs=onValue(ref(db,'groupMessages/'+groupKey),snap2=>{
     const val=snap2.val()||{};
     currentGroupMsgs=Object.keys(val).map(k=>({_key:k,...val[k]})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
     groupMsgsReady=true;
     renderGroupChat(groupKey,g);
+    /* v1.40.1 私聊已讀：訊息一到就標記已讀，對方即時見到雙勾 */
+    if(isDmKey(groupKey))dmMarkRead(groupKey);
   },function(){
     /* 訂閱失敗（權限／網絡）—— 至少讓畫面知道不是「沒有訊息」 */
     renderGroupChat(groupKey,g);
@@ -12802,8 +14509,14 @@ function renderGroupChat(groupKey,g){
     ? (groupMsgsReady
         ? `<div class="empty">${dm?'還沒有訊息，說點什麼吧！':'還沒有訊息，說點什麼吧！'}</div>`
         : `<div class="empty" style="line-height:2">正在載入訊息…<br><span style="color:var(--text-muted);font-size:12px">網絡慢的話會久一點</span></div>`)
-    : currentGroupMsgs.map(m0=>{
+    : (function(){
+    const _seenTs=dm?Number(localStorage.getItem('dm_seen_'+groupKey)||0):0;
+    const _cont=msgContinuity(currentGroupMsgs,_seenTs);
+    return currentGroupMsgs.map((m0,mi)=>{
     const m=Object.assign({},m0,liveWho(m0)||{});   // v1.36 群聊也一樣：名稱／頭像取最新
+    const _sep=msgSepHTML((_cont[mi]||{}).sep);
+    const _unread=(_cont[mi]||{}).unread?msgUnreadHTML():'';
+    const _cmp=(_cont[mi]||{}).compact?' compact':'';
     const isMe=m.username===me.username;
     const time=new Date(m.createdAt).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
     const color=safeColor(m.color,'#3b82f6');
@@ -12813,8 +14526,17 @@ function renderGroupChat(groupKey,g){
     const gReal=(gChi&&gChi!==String(m.displayName||m.username))?`<span class="meta-realname">${escapeHtml(gChi)}</span>`:'';
     /* v1.40：群聊／私人對話裡面點頭像，同樣即刻開私人對話 */
     const avAct=isMe?'':` data-action="openUserProfile" data-arg="${escAttr(m.username)}"`;
-    return `<div class="msg ${isMe?'me':''}" data-msgid="${escAttr(m.id)}"><div class="avatar" style="background:${color}"${avAct}>${av}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)}${gReal} · ${time}</div><div class="bubble" style="background:${color}">${inner}</div></div></div>`;
-  }).join('');
+    /* v1.40.1 私聊已讀：自己發的訊息，對方 readAt ≥ 訊息時間 → 雙勾（已讀），否則單勾 */
+    let _receipt='';
+    if(dm&&isMe){
+      const _peerRead=dmPeerReadAt(groupKey);
+      _receipt=(_peerRead&&_peerRead>=Number(m.createdAt))
+        ? '<span class="msg-receipt read" title="已讀">✓✓</span>'
+        : '<span class="msg-receipt" title="已送達">✓</span>';
+    }
+    return _sep+_unread+`<div class="msg ${isMe?'me':''}${_cmp}" data-msgid="${escAttr(m.id)}"><div class="avatar" style="background:${color}"${avAct}>${av}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)}${gReal} · ${time}${_receipt}</div><div class="bubble" style="background:${color};--bb:${color}">${inner}</div></div></div>`;
+    }).join('');
+    })();
   /* 由群聊跳去私人對話時，同一個 #privateChatScreen 會被重用，
      但頂欄按鈕（通話／退出 vs 資料／刪除）同 + 面板內容都唔同，
      所以 key 一變就整個重砌，避免殘留上一條對話的按鈕。 */
@@ -12831,7 +14553,9 @@ function renderGroupChat(groupKey,g){
     const div=document.createElement('div');
     div.id='privateChatScreen';
     div.dataset.gk=groupKey;
-    div.classList.add('anim-in-page');
+    /* v1.40.1：桌面三欄時只佔右邊聊天區（跟大廳聊天室同一個位置），
+       手機／平板 CSS 唔會生效，仍然係整頁。 */
+    div.classList.add('anim-in-page','desk-pane-page');
     div.innerHTML=`<div class="pc-header"><button class="pc-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button><div style="flex:1;min-width:0"><div${titleAttrs}>${escapeHtml(headTitle)}</div><div class="pc-info">${escapeHtml(headInfo)}</div></div>${headRight}</div>${dm?'':groupNoticeHTML(g)}<div class="pc-body" id="pcBody">${msgsHTML}</div><div class="pc-input-bar" id="groupInputBar">${groupPlusPanelHTML(dm)}<button class="gp-btn" id="groupPlusBtn" data-action="toggleGroupPlus" title="更多功能">+</button><button class="gp-btn gp-mic" id="groupMicBtn" title="按住說話">語音</button><input type="text" id="pcInput" placeholder="輸入訊息..." maxlength="5000"><button data-action="submitGroupMessage">送出</button></div>`;
     document.body.appendChild(div);
     const inp=document.getElementById('pcInput');
@@ -13092,23 +14816,26 @@ function renderAIPrivate(){
   let msgsHTML='';
   if(aiPrivateMsgs.length===0){msgsHTML=`<div style="text-align:center;padding:30px 20px;color:var(--text-sub);font-size:14px;line-height:1.7">你好！我是小喆AI。這裡是我們單獨的對話，只有你能看到。</div>`;}
   else{
-    msgsHTML=aiPrivateMsgs.map(m=>{
+    const _cont=msgContinuity(aiPrivateMsgs);
+    msgsHTML=aiPrivateMsgs.map((m,mi)=>{
+      const _sep=msgSepHTML((_cont[mi]||{}).sep);
+      const _cmp=(_cont[mi]||{}).compact?' compact':'';
       const isMe=m.username===me.username;
       const isAI=m.role==='ai';
       const time=new Date(m.createdAt).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
-      if(isAI&&m.thinking){return `<div class="msg thinking"><div class="avatar">${aiFaceHTML()}</div><div class="bubble-wrap"><div class="meta">小喆AI · ${time}</div><div class="bubble" style="background:transparent;padding:0"><span class="aild-wrap"><span class="aild"><span class="aild-ball"></span><span class="aild-t">A</span><span class="aild-t">I</span></span><span class="aild-txt">Thinking</span></span></div></div></div>`;}
+      if(isAI&&m.thinking){return _sep+`<div class="msg thinking"><div class="avatar">${aiFaceHTML()}</div><div class="bubble-wrap"><div class="meta">小喆AI · ${time}</div><div class="bubble" style="background:transparent;padding:0"><span class="aild-wrap"><span class="aild"><span class="aild-ball"></span><span class="aild-t">A</span><span class="aild-t">I</span></span><span class="aild-txt">Thinking</span></span></div></div></div>`;}
       const color=safeColor(isAI?AI_COLOR:me.color,'#3b82f6');
       const av=isAI?'AI':escapeHtml((me.displayName||me.username).charAt(0).toUpperCase());
       const iu=String(m.imageUrl==null?'':m.imageUrl);
       const bodyInner=(m.type==='image'&&iu)?`<img class="msg-img" src="${escAttr(iu)}" data-action="viewAIPrivateImage" data-arg="${escAttr(iu)}">${m.text?escapeHtml(m.text).replace(/\n/g,'<br>'):''}`:escapeHtml(m.text||'').replace(/\n/g,'<br>');
-      return `<div class="msg ${isMe?'me':''}" ${isMe?`data-aikey="${escAttr(m._key)}"`:''}><div class="avatar" style="background:${color}">${av}</div><div class="bubble-wrap"><div class="meta">${isAI?'小喆AI':escapeHtml(m.displayName||m.username)} · ${time}</div><div class="bubble" style="background:${color}">${bodyInner}${isAI&&m.sponsor?'<span class="ai-sponsor">'+AI_SPONSOR+'</span>':''}</div></div></div>`;
+      return _sep+`<div class="msg ${isMe?'me':''}${_cmp}" ${isMe?`data-aikey="${escAttr(m._key)}"`:''}><div class="avatar" style="background:${color}">${av}</div><div class="bubble-wrap"><div class="meta">${isAI?'小喆AI':escapeHtml(m.displayName||m.username)} · ${time}</div><div class="bubble" style="background:${color};--bb:${color}">${bodyInner}${isAI&&m.sponsor?'<span class="ai-sponsor">'+AI_SPONSOR+'</span>':''}</div></div></div>`;
     }).join('');
   }
   if(!document.getElementById('privateChatScreen')){
     beginPage('aiPrivate');
     const div=document.createElement('div');
     div.id='privateChatScreen';
-    div.classList.add('anim-in-page');
+    div.classList.add('anim-in-page','desk-pane-page');
     div.innerHTML=`<div class="pc-header"><button class="pc-back" data-action="closePage"><svg class="ico"><use href="#i-back"/></svg></button><div style="flex:1;min-width:0"><div class="pc-title">AI 私人聊天</div><div class="pc-info">只有你看到</div></div><button class="hbtn" data-action="aiChatHistory">記錄</button><button class="hbtn" data-action="aiSaveSession">存檔</button></div><div class="pc-body" id="pcBody">${msgsHTML}</div><div id="aiPrivateImgPreview"><img id="aiPrivateImgThumb" alt="" data-action="viewAIPrivateImage"><div class="aip-text">這張圖會一起給小喆AI 看（不會貼到公共聊天室）</div><button class="aip-clear" data-action="clearAIPrivateImage">移除</button></div><div class="pc-input-bar"><button class="gp-btn" id="aiPrivateImgBtn" data-action="pickAIPrivateImage" title="傳圖片給 AI 看"><svg class="ico" style="width:20px;height:20px"><use href="#i-image"/></svg></button><input type="text" id="pcInput" placeholder="跟小喆AI聊天..." maxlength="5000"><button class="aibtn" data-action="submitAIPrivateMessage"><svg class="aibtn-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg><span class="aibtn-l">S</span><span class="aibtn-l">E</span><span class="aibtn-l">N</span><span class="aibtn-l">D</span></button></div>`;
     document.body.appendChild(div);
     const inp=document.getElementById('pcInput');
@@ -13531,6 +15258,23 @@ function closeTrailMap(){
    就算連續幾次部署都是修 bug，也只是 v1.38.1、v1.38.2、v1.38.3，不要跳。
    所以下面一版就是一版，不要把同一次部署拆成兩條記錄。 */
 const VERSION_HISTORY=[
+{ver:'v1.40.1',date:'2026-12-10',changes:[
+'【介面】全站動效改用阻尼彈簧：彈窗、一次性登入卡、暱稱卡不再用固定時長，改成約 15% 過沖的彈簧曲線；細徽章用 25%，大面板用 1.5%（大面積過沖會暈，所以分三條）',
+'【介面】進場一律「快入慢停」、離場「慢起快走」；導航、會話列這些小元件時長收短到 180ms，按下去即刻有反應',
+'【介面】頁面轉場改成 0.4 秒接力：舊頁淡出微微上移、新頁接著進來，中間不會白屏閃一下',
+'【介面】玻璃風（ui-glass）卡片加液態玻璃折射邊與 1px 頂部內高光；滑鼠移到卡片上有跟著走的聚光，邊框一齊亮',
+'【介面】霓虹風（ui-neo）卡片加同一款聚光；重點卡可以用 cw-hero 開漸變描邊（預留，不預設開啟）',
+'【介面】擬物風（ui-neu）卡片加 115° 拉絲金屬細紋與壓印字；高光層壓在內容下面，標題不會發灰',
+'【介面】位圖風（ui-bmp）入場改 steps(4) 一格一格跳；所有圓角強制 2px 方角，連連續曲率都關掉，像素才不會溶',
+'【介面】野獸派（ui-brutal）卡片按下去真的會陷落（硬陰影位移 4px），不再只有主按鈕有反應',
+'【介面】WhatsApp 風（ui-wa）新訊息氣泡用 25% 過沖彈一下；舊訊息不會重播',
+'【介面】連續曲率圓角收尾：內層圓角 = 外層 − 內距，裡外兩條弧線平行；不支援 corner-shape 的瀏覽器維持原本圓角',
+'【功能】桌面會話列表長按（桌面右鍵）彈選單：發私人訊息／刪除對話。只有一對一對話會出現，群聊與班級聊天室不會誤刪',
+'【功能】發送鍵、登入鍵加磁吸：滑鼠靠近微微跟手，離開彈回原位（用獨立 translate，不影響按鈕本身的動畫）',
+'【功能】聊天室頂部向下拉超過 70px 直接載入更早訊息；螢幕最左邊緣向右拖可返回上一頁',
+'【無障礙】系統開啟「減少動態」時，所有彈入／飛入收成 0.16 秒淡入，元素不會消失也不會彈',
+'小遊戲清單新增「鋼琴」：可自由彈奏，音由 Web Audio 即時合成（不用下載音檔），上方音符由上往下落、到線出聲，內建小星星、歡樂頌、小蜜蜂、生日快樂四首示範曲',
+]},
 {ver:'v1.40',date:'2026-12-07',changes:[
 '【介面】全站改用 Material Design 3（Google 設計規範）：主聊天室、個人主頁、管理員後台、群聊、小程式、公告、投票、積分、設定、登入頁，全部統一成同一套配色、圓角、字級與間距。舊版 UI 完整保留，個人主頁「介面風格」或網址加 ?ui=old 即時切回，不會影響任何人',
 '【介面】主聊天室頂欄改成單行：以前手機上「登出」會被擠到第三行，現在標題左、動作右，窄屏自動收起版本號／語言／主題燈（設定頁仍可改），不會再爆版',
@@ -14011,7 +15755,11 @@ function verPaint(){
       ${list.length?`<button class="vlink" data-action="verAll">${allOpen?'全部收起':'全部展開'}</button>`:''}</div>
     <div class="verlist">${list.length?list.map((v,i)=>verRow(v,i===0)).join(''):'<div class="empty">暫時沒有記錄</div>'}</div>`;
 }
-function uiStyleName(m){ return m==='old'?'經典':(m==='neo'?'玻璃霓虹':(m==='apple'?'蘋果玻璃':'Google 風')); }
+function uiStyleName(m){
+  const N={old:'經典',new:'Google 風',neo:'玻璃霓虹',apple:'蘋果玻璃',wa:'WhatsApp',
+    bmp:'點陣位圖',glass:'玻璃擬態',neu:'新擬物',brutal:'野獸派'};
+  return N[m]||'Google 風';
+}
 /* v1.40.1 外觀頁：頂欄三點直接打開。以前三點第一項是「設定」，一點就跳去個人主頁，
    用戶覺得沒有道理；現在三點給的是真正的外觀設定（風格＋深淺色），不再亂跳。 */
 async function openAppearancePage(){
@@ -14019,7 +15767,12 @@ async function openAppearancePage(){
     ['old','經典','原來的 v1.39 樣式'],
     ['new','Google 風','Material Design 3'],
     ['neo','玻璃霓虹','半透明玻璃＋紫青光暈'],
-    ['apple','蘋果玻璃','iOS 毛玻璃＋多彩漸層（新增）']
+    ['apple','蘋果玻璃','iOS 毛玻璃＋多彩漸層'],
+    ['wa','WhatsApp','米黃塗鴉背景＋綠色氣泡'],
+    ['bmp','點陣位圖','1px 硬邊＋橙紅阴影＋點陣網底（＝視頻的像素風）'],
+    ['glass','玻璃擬態','暖橙半透明玻璃＋白邊高光＋背景模糊'],
+    ['neu','新擬物','米灰同色底＋浮雕雙陰影＋寶藍強調'],
+    ['brutal','野獸派','純色塊＋粗黑邊＋硬陰影＋黃藍高亮']
   ];
   const list=styles.map(s=>'<button class="ap-opt'+(uiMode===s[0]?' on':'')+'" data-action="setUiStyle" data-arg="'+s[0]+'">'
     +'<span class="ap-dot ap-'+s[0]+'"></span>'
@@ -14178,6 +15931,10 @@ window.addEventListener('load',()=>{ setTimeout(checkVersion,500); });
   await checkVersion();
   // 網址帶了 ?t=<權杖>：一次性登入，優先於帳密與上次留下的 session
   if(urlLoginToken){
+    /* 新分頁會繼承開啟者（管理員）的 sessionStorage 副本。
+       先把 chat_me 清掉，權杖萬一失效就老實回到登入頁，
+       不會莫名其妙變成「以管理員身份」開著。 */
+    try{ sessionStorage.removeItem('chat_me'); sessionStorage.removeItem('chat_as'); }catch(e){}
     if(await consumeLoginToken(urlLoginToken))return;
     // 權杖過期／用過了 → 當作沒帶，往下走正常流程。
     // 但如果是「這台裝置本來就沒登入」，要講清楚是連結失效，不然使用者只會看著登入頁發呆。
@@ -14193,7 +15950,16 @@ window.addEventListener('load',()=>{ setTimeout(checkVersion,500); });
     return;
   }
   const saved=sessionStorage.getItem('chat_me');
-  if(!saved){try{await ensureAIUser();}catch(e){}return;}
+  if(!saved){
+    /* 帶 ?pair= 進來但未登入（手機用相機掃 QR 會開新分頁，新分頁冇 session）：
+       講清楚要先登入，登入後會自動跳去確認頁。 */
+    if(urlPairRid){
+      const sb=document.querySelector('#loginCard .sub');
+      if(sb)sb.textContent='請先登入，登入後會繼續確認這部新裝置';
+    }
+    try{await ensureAIUser();}catch(e){}
+    return;
+  }
   try{
     const u=JSON.parse(saved);
     const snap=await get(child(ref(db),'users/'+u.username));
@@ -14233,6 +15999,7 @@ const FEATURES = {
   games:{n:'小遊戲'}, call:{n:'視訊通話'},
   notices:{n:'公告'}, trail:{n:'痕跡地圖'}, online:{n:'在線查詢'},
   mylogs:{n:'我的日誌'}, feedback:{n:'問題反饋'}, loginlink:{n:'一次性登入連結'},
+  pairlogin:{n:'手機掃碼登入'},
   send:{n:'發送訊息'}, voice:{n:'語音訊息'},
   tools:{n:'小程式'}, live:{n:'共享地圖'}
 };
@@ -14247,6 +16014,7 @@ const ACT_FEATURE = {
   openNoticeCreate:'notices', submitNotice:'notices', noticeCarousel:'notices', openNoticeDetail:'notices',
   openTrailMap:'trail', openOnlineQuery:'online',
   submitFeedback:'feedback', openLoginLink:'loginlink',
+  openPairLogin:'pairlogin', openPairDevicePage:'pairlogin', submitPairCode:'pairlogin',
   send:'send', pickImage:'send', pickFile:'send', pickLocation:'send', submitPoll:'send',
   playVoice:'voice', playGroupVoice:'voice',
   openTools:'tools', openLiveMap:'live'
