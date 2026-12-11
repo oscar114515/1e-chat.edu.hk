@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-kC8UMDmH+t0ygK+DJE81HB4GSilO2rljGMgAXY7EjHk=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-YHNuSRFch2YGgmbgAYGKboUnvfdOPHh/Pdpi0byhN+0=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
 <!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
 <link rel="stylesheet" href="fa/fa.css">
 <!-- PWA：加到主畫面後全屏運行，離線可開 -->
@@ -946,8 +946,8 @@ html.font-sys body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Ping
    body 沒有 ui-m3 這個 class 時，畫面跟 v1.39 完全一樣。
    切換入口：個人主頁 →「介面風格」，或網址加 ?ui=new / ?ui=old。 */
 /* ── 舊 UI（預設，保持原樣） ── */
-#loginScreen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg-app);padding:20px;overflow-y:auto;height:100vh;height:100dvh}
-#loginCard{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-3);padding:32px 26px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#loginScreen{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;background:var(--bg-app);padding:20px;overflow-y:auto;height:100vh;height:100dvh}
+#loginCard{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-3);padding:32px 26px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.2);margin-block:auto}
 #loginCard h1{font-size:22px;text-align:center;margin-bottom:6px}
 #loginCard .sub{font-size:13px;text-align:center;color:var(--text-sub);margin-bottom:20px}
 .top-controls{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
@@ -963,7 +963,7 @@ body:not(.ui-m3) .lg-label{display:none}
 body:not(.ui-m3) .lg-field{margin-bottom:14px}
 /* ── 新 UI：Material Design 3 ── */
 /* 整頁 surface，不用浮起卡片：Google 登入頁是「內容置中、無邊框」 */
-body.ui-m3 #loginScreen{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+body.ui-m3 #loginScreen{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px}
 body.ui-m3 #loginCard{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;width:100%;max-width:400px}
 body.ui-m3 #loginCard h1{font-size:26px;font-weight:500;line-height:1.3;text-align:center;margin:0 0 8px;letter-spacing:.3px}
 body.ui-m3 #loginCard .sub{font-size:14px;line-height:1.5;text-align:center;color:var(--text-sub);margin:0 0 24px}
@@ -3950,9 +3950,21 @@ body.theme-light .pq-ov{background:rgba(236,240,246,.82)}
   from{opacity:0;transform:scale(.92) translateY(6px)}
   to{opacity:1;transform:none}
 }
-.pq-card,.vm-card,.ncard{
+.pq-card,.vm-card{
   animation:cwSpringIn .5s var(--spring-ui) both !important;
   transform-origin:50% 60%;
+}
+/* ⚠ v1.40.2 修（2026-12-11，用戶報「手機上簽到卡跑到右下角、右邊切一半」）：
+   .ncard 是靠 left:50%/top:50% + translate(-50%,-50%) 置中的（見上面 .ncard 定義）。
+   上面那條彈簧的 to{transform:none} 會把 translate 一併抹掉 → 卡片的「左上角」貼在螢幕中心，
+   手機闊 390px 時右邊就直接穿出畫面。所以 .ncard 要自己一條保留 translate 的彈簧。 */
+.ncard{
+  animation:cwNcardIn .5s var(--spring-ui) both !important;
+  transform-origin:50% 60%;
+}
+@keyframes cwNcardIn{
+  from{opacity:0;transform:translate(-50%,-52%) scale(.94)}
+  to{opacity:1;transform:translate(-50%,-50%)}
 }
 /* 彈窗遮罩淡入要跟住，唔好一齊「跳」 */
 .pq-ov,.ncard-mask{animation:cwFadeIn .18s var(--ease-out) both}
@@ -4363,7 +4375,7 @@ import { getAuth, signInWithPopup, GoogleAuthProvider, signOut } from "https://w
 const firebaseConfig={apiKey:"AIzaSyCO0QP8S01jrmSeTWg2_UxOwDM4jsFya0o",authDomain:"e-fb-a5b1d.firebaseapp.com",databaseURL:"https://e-fb-a5b1d-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"e-fb-a5b1d",storageBucket:"e-fb-a5b1d.firebasestorage.app",messagingSenderId:"88151080220",appId:"1:88151080220:web:f524696c3cac1618d68ed9"};
 const app=initializeApp(firebaseConfig);const db=getDatabase(app);
 const auth=getAuth(app);   // v1.40：外部登入用（RTDB 仍用原本的 db）
-const CURRENT_VERSION='v1.40.1';   // v1.40.1：WhatsApp 式 UI 改造（本機）。用戶明確要求升這一個尾數。
+const CURRENT_VERSION='v1.40.2';   // v1.40.2：修手機上簽到卡跑到右下角、短屏登入頁頂部被切。
 /** 標題與登入頁的版本號一律跟著 CURRENT_VERSION，不要寫死在 HTML（以前就是這樣停在 v1.21）。 */
 function syncVersionText(){
   try{
@@ -15258,6 +15270,10 @@ function closeTrailMap(){
    就算連續幾次部署都是修 bug，也只是 v1.38.1、v1.38.2、v1.38.3，不要跳。
    所以下面一版就是一版，不要把同一次部署拆成兩條記錄。 */
 const VERSION_HISTORY=[
+{ver:'v1.40.2',date:'2026-12-11',changes:[
+'【修正】每日簽到、確認框那張小白卡在手機上會跑到右下角、右邊被切掉一半：新動效層的彈簧把卡片自身的置中位移一併抹掉，改成專用的置中彈簧，卡片回到螢幕正中',
+'【修正】螢幕較矮時（例如 320×568、360×640、手機橫放）登入頁頂部被切、看不到校徽與帳號欄：改成有空間才置中，空間不夠就由頂部排起並可捲動',
+]},
 {ver:'v1.40.1',date:'2026-12-10',changes:[
 '【介面】全站動效改用阻尼彈簧：彈窗、一次性登入卡、暱稱卡不再用固定時長，改成約 15% 過沖的彈簧曲線；細徽章用 25%，大面板用 1.5%（大面積過沖會暈，所以分三條）',
 '【介面】進場一律「快入慢停」、離場「慢起快走」；導航、會話列這些小元件時長收短到 180ms，按下去即刻有反應',
