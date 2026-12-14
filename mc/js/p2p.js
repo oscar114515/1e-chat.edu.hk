@@ -659,14 +659,20 @@ class LocalRoomStatusScreen extends MenuScreen {
   PauseScreen.prototype.layout = function () {
     lay.call(this);
     const g = this.game;
-    if (g.net || g.p2pGuest) return;
+    // 自己开的本地房间（p2pHost）必须一直有这个入口，否则开了房关不掉：
+    // 以前这里一看到 g.net.room 就 return，用户只能关网页。
+    if (g.p2pGuest) return;
+    if (g.net && g.net.room && !g.p2pHost) return;
     const b = this.widgets.find((w) => typeof w.label === 'function' && String(w.label()).startsWith('模式：'));
     if (!b) return;
-    // (the game-mode button gives up half of its width)
-    b.w = 48;
+    /* 2026-12-14：以前是把「模式」按钮压成 48 宽、右边塞一个 48 宽的小按钮，
+       字被挤到看不见，用户根本找不到哪里开房。改成下面单独一整行，
+       并把「保存并退回到标题屏幕」往下挪一行让出位置。 */
+    const save = this.widgets.find((w) => w.label === '保存并退回到标题屏幕');
+    if (save) save.y = b.y + 48;
     // (LZTX Studio 本地版：联机维护中，「开房间」改为打开维护说明页)
     const maint = (typeof MULTIPLAYER_MAINTENANCE !== 'undefined') && MULTIPLAYER_MAINTENANCE;
-    this.widgets.push({ x: b.x + 50, y: b.y, w: 48, h: 20, gold: !g.p2pHost, label: g.p2pHost ? '房间…' : '开房间', tip: maint ? ['联机功能维护中，暂不开放'] : (g.p2pHost ? ['本地房间：邀请码、在场的人'] : ['开一个本地房间，朋友用邀请码加入你的世界（最多 4 人）']),
+    this.widgets.push({ x: b.x - 106, y: b.y + 24, w: 204, h: 20, gold: !g.p2pHost, label: g.p2pHost ? '本地房间（已开放）…' : '开放房间（让同学进来）', tip: maint ? ['联机功能维护中，暂不开放'] : (g.p2pHost ? ['本地房间：邀请码、在场的人、关闭房间'] : ['用这台设备跑世界，同学在「多人游戏」列表里就能看到你', '有人点进来时，你的游戏里会弹出提示，按「允许」他才能进']),
       onClick: () => { if (maint) { g.ui.open(new MultiplayerScreen(g, this)); return; } onlineGate(g, () => g.ui.open(g.p2pHost ? new LocalRoomStatusScreen(g, this) : new LocalRoomScreen(g, this)), this); } });
   };
   // joining by code: a local room when one is open under it, else a room on the service

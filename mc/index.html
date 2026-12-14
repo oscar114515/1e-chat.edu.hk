@@ -465,6 +465,8 @@ else{W.addEventListener("load",arm,false);}
 <!-- 雲端存檔：要等 Firebase SDK 同 MCLogin 都載好，所以放最後 -->
 <script src="js/cloudsave-firebase.js"></script>
 <script src="js/cloudsave.js"></script>
+<!-- 直接进游戏：跳过协议 / 选玩家类型 / 选画质 / 标题页，一进来就是世界 -->
+<script src="js/autostart.js"></script>
 <script>
   // hide boot splash once the title screen is up
   (function wait() { if (window.game && window.game.state !== 'boot') document.getElementById('boot').style.display = 'none'; else setTimeout(wait, 100); })();
@@ -507,6 +509,7 @@ else{W.addEventListener("load",arm,false);}
       }
       (async function(){
         try {
+          var ok = false;
           if (wantId) {
             /* 雲端如果比較新，先抓下來。失敗也照樣進（本機可能已有）。 */
             try {
@@ -517,7 +520,19 @@ else{W.addEventListener("load",arm,false);}
                 await CloudSave.download(wantId);
               }
             } catch (e) { console.warn('[embed] 雲端存檔同步略過', e); }
-            await window.game.loadWorld(wantId);
+            ok = !!(await window.game.loadWorld(wantId));
+            /* v1.40.3（2026-12-11）：本機沒有這個存檔（例如只在雲端）時，
+               loadWorld 會回 false。以前就靜靜留喺標題畫面，玩家以為「入唔到世界」。
+               這裡先由雲端補下載一次，仍然失敗就講清楚，唔好再扮入咗。 */
+            if (!ok) {
+              try { await CloudSave.download(wantId); } catch (e) {}
+              ok = !!(await window.game.loadWorld(wantId));
+            }
+            if (!ok) {
+              var b0 = document.getElementById('boot');
+              if (b0) { b0.style.display = 'flex'; b0.textContent = '這個存檔還未同步到本機，請返回小遊戲，重新點一次「進入」再試'; }
+              return;
+            }
           } else {
             await window.game.createWorld('新的世界', '', 'survival', false);
           }

@@ -117,7 +117,7 @@ class TitleScreen extends MenuScreen {
       { x: cx - 100, y: l + 84, w: 98, h: 20, label: '选项…', onClick: () => g.ui.open(new OptionsScreen(g, this)) },
       { x: cx + 2, y: l + 84, w: 98, h: 20, label: '退出游戏', onClick: () => quitGame(g) },
       { x: cx + 104, y: l + 84, w: 20, h: 20, icon: 'icon_accessibility', tip: ['全屏'], onClick: () => toggleFullscreen() },
-      { x: cx - 100, y: l + 108, w: 200, h: 20, label: '模组中心', tip: ['模组中心：Modrinth 版式，搜索 / 分类筛选，点卡片看详情', '卡片右下角 + 可直接加载；MTR 3.0 / 4.0 在详情页选版本', '停用不会删除存档，重新加载即刻还原'], onClick: () => g.ui.open(new ModsScreen(g, this)) },
+      // 模组中心入口已移除（2026-12-14 用户要求：我的世界不要那些模组的东西）
     ];
     // the account (top left) and, until everything is unlocked, the way to unlock it (top right)
     // 本地副本：左上角的金色「登录」入口已移除（登录系统本身仍然保留，只是首页不再有入口）
@@ -185,7 +185,11 @@ class WorldListScreen extends MenuScreen {
       { x: cx - 154, y: u.h - 76, w: 150, h: 20, label: '导入原版存档（文件夹）', onClick: () => this.pick(true), tip: ['选择原版 Java 版存档的世界文件夹', '（里面有 level.dat），支持 1.18 及以上'] },
       { x: cx + 4, y: u.h - 76, w: 150, h: 20, label: '导入原版存档（.zip）', onClick: () => this.pick(false), tip: ['选择打包成 .zip 的原版世界存档', '手机上请用这个'] },
       { x: cx - 154, y: u.h - 52, w: 150, h: 20, label: '进入选中的世界', enabled: has, onClick: () => this.play() },
-      { x: cx + 4, y: u.h - 52, w: 150, h: 20, label: '创建新的世界', onClick: () => g.ui.open(new CreateWorldScreen(g, this)) },
+      /* v1.40.3（2026-12-11 用戶要求）：點一下世界只係「選定」，唔會即刻入去；
+         選定之後下面呢顆由「创建新的世界」變成「进入世界」，入去要再撳一下。 */
+      has
+        ? { x: cx + 4, y: u.h - 52, w: 150, h: 20, label: '进入世界', gold: true, onClick: () => this.play() }
+        : { x: cx + 4, y: u.h - 52, w: 150, h: 20, label: '创建新的世界', onClick: () => g.ui.open(new CreateWorldScreen(g, this)) },
       { x: cx - 154, y: u.h - 28, w: 72, h: 20, label: '编辑', enabled: has, onClick: () => g.ui.open(new EditWorldScreen(g, this, list[this.sel])) },
       { x: cx - 76, y: u.h - 28, w: 72, h: 20, label: '删除', enabled: has, onClick: () => this.del() },
       { x: cx + 4, y: u.h - 28, w: 72, h: 20, label: '重建', enabled: has, onClick: () => g.ui.open(new CreateWorldScreen(g, this, list[this.sel])) },
@@ -263,10 +267,11 @@ class WorldListScreen extends MenuScreen {
     if (this.worlds && my >= this.listTop && my < this.listBottom && mx >= x0 - 2 && mx < x0 - 2 + this.rowW) {
       const i = Math.floor((my - this.listTop - 4 + 2) / 36) + this.scroll;
       if (i < list.length && i >= 0) {
-        const now = performance.now();
+        /* 2026-12-11：以前點頭像（左邊 32px）或者連點兩下會即刻入世界，
+           好多人（尤其手機）一按就衝咗入去，想揀都揀唔到。
+           現在一律只係選定；入世界要撳下面嘅「进入世界」。 */
         Sound.init(); Sound.click();
-        if (mx - x0 < 32 || (this.sel === i && now - (this.lastT || 0) < 250)) { this.sel = i; this.play(); return; }
-        this.sel = i; this.lastT = now; this.layout();
+        this.sel = i; this.layout();
       }
       return;
     }
@@ -527,8 +532,11 @@ class PauseScreen extends MenuScreen {
       { x: cx + 4, y: y + 48, w: 98, h: 20, label: '反馈问题', tip: ['遇到 bug、卡顿，或者有建议，发给我们（会附上现在的画面）'], onClick: () => g.ui.open(new FeedbackScreen(g, this, feedbackShot(g))) },
       room && !roomMode ? null : { x: roomMode ? cx - 102 : cx + 4, y: roomMode ? y + 96 : y + 72, w: roomMode ? 204 : 98, h: 20, label: () => '模式：' + MODE_NAMES[g.mode], enabled: !!g.cheats || !!g.net, tip: g.cheats || g.net ? ['生存 → 创造 → 旁观（也可按 F3 + F4）'] : ['需要开启“允许命令”'], onClick: () => g.requestMode(MODE_NEXT[g.mode]) },
       { x: cx - 102, y: y + 72, w: 98, h: 20, label: '选项…', onClick: () => g.ui.open(new OptionsScreen(g, this)) },
-      g.net && g.net.room ? { x: cx + 4, y: y + 72, w: 98, h: 20, label: '房间…', tip: ['邀请朋友、看在场的玩家；房主可以踢人、封禁、禁言'], onClick: () => g.ui.open(new RoomScreen(g, this)) } : null,
-      { x: cx - 102, y: y + (roomMode ? 120 : 96), w: 204, h: 20, label: '保存并退回到标题屏幕', onClick: () => g.quitToTitle() },
+      // 连服务器的房间才用这个；自己开的本地房间走下面 p2p.js 那个「本地房间（已开放）…」
+      g.net && g.net.room && !g.p2pHost ? { x: cx + 4, y: y + 72, w: 98, h: 20, label: '房间…', tip: ['邀请朋友、看在场的玩家；房主可以踢人、封禁、禁言'], onClick: () => g.ui.open(new RoomScreen(g, this)) } : null,
+      // 开放房间按钮由 p2p.js 往暂停菜单里加（见 PauseScreen.prototype.layout 的钩子），
+      // 这里不再重复加一份 —— 两份会挤在同一行（2026-12-14 实测）。
+      { x: cx - 102, y: y + (roomMode ? 144 : 96), w: 204, h: 20, label: '保存并退回到标题屏幕', onClick: () => g.quitToTitle() },
     ].filter(Boolean);
   }
   onEsc() { this.game.ui.close(); }

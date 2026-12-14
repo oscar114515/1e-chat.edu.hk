@@ -137,9 +137,25 @@ class Game {
     if (this.world.proto) this.world.proto.clear();
     this.renderer.clearSections();
   }
-  startTitle() {
+  startTitle(keepWorld) {
     this.state = 'title';
     if (this.ui) this.ui.pinned = null; this.pendingPin = null;
+    /* v1.40.3（2026-12-11 修「退出世界之後主頁面一片黑」）：
+       以前退出一定會 throw 咗舊世界、再開一個新嘅標題場景世界 + 新嘅生成池。
+       個生成池換 seed 要 terminate 再開，慢機（尤其手機）上十幾秒都未有 chunk，
+       而標題畫面本身唔會畫天空以外的東西，結果就係全黑。
+       現在：如果係由世界「退出」上嚟，就保留啱啱玩嘅世界做背景（chunk 同 mesh 都仲喺），
+       標題即刻有畫面；只有冷啟動（未有任何世界）先行原本嘅隨機場景流程。 */
+    if (keepWorld && this.world && this.world.chunks.size && this.player) {
+      const p = this.player;
+      this.titleCam = [p.pos[0], p.pos[1] + 6, p.pos[2]];
+      this.titleGround = false;
+      this.titleYaw = p.yaw || 0;
+      this.panoAlpha = 0; this.panoT = 0; this.panoFading = false;
+      this.pendingMobs = [];
+      if (this.ui) this.ui.open(new TitleScreen(this));
+      return;
+    }
     // the title background is a vanilla-terrain world: the panorama's seed and camera, so the panorama is on
     // screen at once and fades into the live world when it is built (panorama.js)
     // (extras.js TITLE_SCENES: one of the chosen scenes each time - its seed, place, time of day and weather)
@@ -202,7 +218,12 @@ class Game {
   }
   async loadWorld(id) {
     const meta = await DB.getWorld(id);
-    if (!meta) return;
+    /* v1.40.3（2026-12-11）：以前存檔搵唔到就直接 return，外面（班級聊天室點「進入」）乜都唔知，
+       畫面就停喺標題／桌面，睇落好似「入唔到世界」。現在至少講一句，並回傳 false 俾呼叫方重試。 */
+    if (!meta) {
+      if (this.ui) this.ui.message('找不到這個存檔（可能未同步到這部裝置），請返回後再試或重新建立', '#FF5555');
+      return false;
+    }
     this.ui.open(new LoadingScreen(this, '正在载入世界…'));
     this.worldMeta = meta;
     if (this.world) this.unloadAll();
@@ -240,6 +261,7 @@ class Game {
     }
     this.state = 'loading';
     this.loadStart = performance.now();
+    return true;
   }
   // vanilla spawn_bonus_chest: a chest on the surface near spawn, a torch on each side
   placeBonusChest(sx, sz) {
@@ -290,7 +312,8 @@ class Game {
     await this.saveWorld(true);
     this.worldMeta = null;
     this.ui.cursor = null;
-    this.startTitle();
+    // true：保留啱啱玩嘅世界做標題背景，唔重建世界（見 startTitle 開頭註解）
+    this.startTitle(true);
   }
 
   // ---- chunk streaming ------------------------------------------------------------
@@ -303,7 +326,11 @@ class Game {
   chunkBudget() { return this.pacer ? this.pacer.budget() : 6; }
   updateChunksIn(budgetMs) {
     const w = this.world, R = this.state === 'title' ? 6 : this.settings.renderDist;
-    const center = this.state === 'title' ? this.titleCam : this.player.pos;
+    /* 2026-12-14：直接进游戏时 state 会先变成 'loading' 才建出 player，
+       这中间主循环已经在跑 updateChunks，读 this.player.pos 会抛
+       "Cannot read properties of undefined (reading 'pos')"（画面上就是一行红字）。
+       没有 player 就用标题镜头 / 原点兜底。 */
+    const center = (this.state === 'title' || !this.player) ? (this.titleCam || [0.5, 80, 0.5]) : this.player.pos;
     const pcx = Math.floor(center[0]) >> 4, pcz = Math.floor(center[2]) >> 4;
     const t0 = performance.now();
     this.workDone = 0;
@@ -509,8 +536,16 @@ class Game {
     if (this.state === 'play' || this.state === 'loading') {
       // restore saved mobs
       if (this.pendingMobs && this.pendingMobs.length) {
+        // 被動動物全局上限：老存檔可能已堆了成百上千隻，恢復時只保留前 cap 隻，超出直接丟棄（一次性瘦身，救弱手機）
+        const cap = this.settings.animalCap !== undefined ? this.settings.animalCap : 30;
+        let passiveRestored = 0;
         this.pendingMobs = this.pendingMobs.filter(m => {
           if ((Math.floor(m.pos[0]) >> 4) === cx && (Math.floor(m.pos[2]) >> 4) === cz) {
+            const tt = m.type;
+            if (tt && MOB_TYPES[tt] && MOB_TYPES[tt].passive) {
+              if (passiveRestored >= cap) return false; // 超出上限的被動動物：不恢復
+              passiveRestored++;
+            }
             this.entities.push(this.restoreMob(m)); return false;
           }
           return true;
@@ -523,6 +558,10 @@ class Game {
     }
   }
   spawnAnimals(ch) {
+    // 全局被動動物上限：動物 persistent 且按 chunk 永久累加，不加蓋子弱手機會被成百上千隻動物拖死
+    const cap = this.settings.animalCap !== undefined ? this.settings.animalCap : 30;
+    let passiveTotal = 0;
+    for (const e of this.entities) if (e instanceof Mob && e.T && e.T.passive) { if (++passiveTotal >= cap) return; }
     const r = RNG(hashStr('animals' + this.world.seed + ch.cx + ':' + ch.cz));
     if (r() > 0.1) return;
     // like vanilla, only when the chunk is first generated: chunks the player never changed are not saved, so
@@ -1133,6 +1172,11 @@ class Game {
         m.persistent = false;
         if (!m.collides(m.box())) this.entities.push(m);
       } else if (passives < 12 && day > 0.8 && w.getBlock(x, y - 1, z) === 2 && sky >= 9 && Math.random() < 0.02) {
+        // 全局被動動物上限（與 spawnAnimals 一致），防止動物無上限累加拖死弱手機
+        const cap = this.settings.animalCap !== undefined ? this.settings.animalCap : 30;
+        let passiveTotal = 0;
+        for (const e of this.entities) if (e instanceof Mob && e.T && e.T.passive) passiveTotal++;
+        if (passiveTotal >= cap) continue;
         const t = ['pig', 'cow', 'sheep', 'chicken'][(Math.random() * 4) | 0];
         for (let i = 0; i < 2 + Math.random() * 2; i++) this.entities.push(new Mob(this, t, x + 0.5 + Math.random(), y, z + 0.5 + Math.random()));
       }
