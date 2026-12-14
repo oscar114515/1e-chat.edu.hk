@@ -111,19 +111,9 @@ class LocalHost {
       ws.onopen = () => ws.send(JSON.stringify({ t: 'host', code: this.code, token: Account.token || undefined, name: (Account.loggedIn && Account.name) || this.g.settings.netName || 'Host', world: wn }));
       ws.onmessage = (e) => {
         let m; try { m = JSON.parse(e.data); } catch (err) { return; }
-        if (m.t === 'hosted') {
-          this.ice = m.ice; this.sponsor = m.sponsorText ? { text: m.sponsorText, seconds: m.sponsorSeconds } : null; this.state = 'open';
-          // 挂到大厅列表：别人打开「多人游戏 → 附近的房间」直接看见，不用问邀请码
-          try {
-            const gg = this.g;
-            const hw = (gg.worldMeta && gg.worldMeta.name) || (gg.world && gg.world.name) || '世界';
-            const hn = (Account.loggedIn && Account.name) || gg.settings.netName || 'Host';
-            if (window.P2PSignal && P2PSignal.publishRoom) P2PSignal.publishRoom(this.code, { name: hn, world: hw, players: 1, max: 4 });
-          } catch (e) { }
-          res();
-        }
+        if (m.t === 'hosted') { this.ice = m.ice; this.sponsor = m.sponsorText ? { text: m.sponsorText, seconds: m.sponsorSeconds } : null; this.state = 'open'; res(); }
         else if (m.t === 'error') { this.state = 'closed'; rej(new Error(m.reason)); }
-        else if (m.t === 'peer') this.addPeer(m.id, m.name);
+        else if (m.t === 'peer') this.askPeer(m.id, m.name);
         else if (m.t === 'signal') { const p = this.peers.get(m.from); if (p) p.link.signal(m.data, (d) => this.sig(p.id, d)).catch((err) => console.warn('p2p signal', err)); }
         else if (m.t === 'gone') this.dropPeer(m.id, '离开了');
       };
@@ -131,6 +121,41 @@ class LocalHost {
     });
   }
   sig(id, data) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify({ t: 'signal', to: id, data })); }
+  // 有人要进来：先问房主（我的世界中国版那样，弹提示问允许不允许）
+  askPeer(id, name) {
+    if (!this.pending) this.pending = [];
+    if (this.peers.has(id)) return;
+    if (this.pending.some((q) => q.id === id)) return;
+    if (this._asking && this._asking.id === id) return;
+    this.pending.push({ id, name: String(name || 'Guest') });
+    this.askNext();
+  }
+  askNext() {
+    if (this._asking) return;
+    if (!this.pending || !this.pending.length) return;
+    const q = this.pending.shift();
+    this._asking = q;
+    let answered = false;
+    const done = (ok) => {
+      if (answered) return;
+      answered = true;
+      this._asking = null;
+      if (ok) {
+        this.g.ui.message(q.name + ' 正在进入你的世界…', '#55FF55');
+        this.addPeer(q.id, q.name);
+      } else {
+        // 让客人立刻收到「被拒绝」，而不是干等超时
+        try { this.sig(q.id, { t: 'rejected' }); } catch (e) { }
+        try { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify({ t: 'leave', id: q.id })); } catch (e) { }
+        this.g.ui.message('已拒绝 ' + q.name + ' 的加入请求', '#FFAA00');
+      }
+      setTimeout(() => this.askNext(), 250);
+    };
+    try { this.g.ui.open(new JoinRequestScreen(this.g, q, done)); }
+    catch (e) { done(true); }   // 界面出错就放行，别把玩家卡住
+  }
+  // 房主正在考虑要不要放人进来（暂停菜单里显示一下，免得忘了）
+  get askingName() { return this._asking ? this._asking.name : ''; }
   async addPeer(id, name) {
     const p = { id, name, avatar: null, state: null, look: null, joined: false };
     p.link = new P2PLink(this.ice, (m) => this.onMsg(p, m), (st) => {
@@ -152,7 +177,6 @@ class LocalHost {
     if (p.avatar) p.avatar.dead = true;
     if (p.joined) { this.g.ui.message(`${p.name} ${why}`, '#FFFF55'); this.toAll({ t: 'chat', sys: true, text: `${p.name} ${why}` }); }
     if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify({ t: 'leave', id }));
-    try { if (window.P2PSignal && P2PSignal.updateRoom) P2PSignal.updateRoom(this.code, { players: this.peers.size + 1 }); } catch (e) { }
   }
   toAll(o, except) { for (const p of this.peers.values()) if (p.joined && p !== except) p.link.send(o); }
   // the first message: the world (seed, settings, the host's changed chunks and its block entities), the guest's own
@@ -184,7 +208,6 @@ class LocalHost {
     g.ui.message(`${p.name} 加入了游戏`, '#FFFF55');
     this.toAll({ t: 'chat', sys: true, text: `${p.name} 加入了游戏` }, p);
     Telemetry.count && Telemetry.count('p2p_guest');
-    try { if (window.P2PSignal && P2PSignal.updateRoom) P2PSignal.updateRoom(this.code, { players: this.peers.size + 1 }); } catch (e) { }
   }
   onMsg(p, m) {
     const g = this.g;
@@ -275,11 +298,26 @@ class LocalHost {
   kick(id) { const p = this.peers.get(id); if (!p) return; p.link.send({ t: 'kicked', reason: '房主请你离开了房间' }); setTimeout(() => this.dropPeer(id, '被房主请出了房间'), 300); }
   close() {
     this.state = 'closed';
-    try { if (window.P2PSignal && P2PSignal.unpublishRoom) P2PSignal.unpublishRoom(this.code); } catch (e) { }
     for (const p of this.peers.values()) { p.link.send({ t: 'closed' }); p.link.close(); if (p.avatar) p.avatar.dead = true; }
     this.peers.clear();
     try { this.ws && this.ws.close(); } catch (e) { }
     if (this.g.p2pHost === this) this.g.p2pHost = null;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 有人要加入：房主确认（跟我的世界中国版一样，弹提示问「允许 / 拒绝」）
+// 房主在游戏里也能看到；允许之后对方才开始连，拒绝就立刻回绝，不用对方干等。
+// 用游戏自带的 ConfirmScreen，所以样式和其他确认框一致。
+// ---------------------------------------------------------------------------
+class JoinRequestScreen extends ConfirmScreen {
+  constructor(game, req, done) {
+    super(game, '有人想加入', String(req.name || 'Guest') + ' 想加入你的世界，允许吗？', '允许', done);
+    this.pauses = false;          // 房主的世界继续跑，不因为有人敲门就暂停
+  }
+  layout() {
+    super.layout();
+    if (this.widgets[1]) this.widgets[1].label = '拒绝';
   }
 }
 
@@ -301,7 +339,11 @@ class LocalGuest {
           const pc = this.link.make((d) => ws.send(JSON.stringify({ t: 'signal', data: d })));
           pc.ondatachannel = (ev) => this.link.wire(ev.channel);
           setTimeout(() => { if (this.state === 'connecting') this.lost('连接超时：房主的网络可能不通'); }, 30000);
-        } else if (m.t === 'signal') this.link && this.link.signal(m.data, (d) => ws.send(JSON.stringify({ t: 'signal', data: d }))).catch((err) => console.warn('p2p', err));
+        } else if (m.t === 'signal') {
+          // 房主点了「拒绝」：立刻告诉他，不用等 30 秒超时
+          if (m.data && m.data.t === 'rejected') { this.lost('房主拒绝了你的加入请求'); return; }
+          this.link && this.link.signal(m.data, (d) => ws.send(JSON.stringify({ t: 'signal', data: d }))).catch((err) => console.warn('p2p', err));
+        }
         else if (m.t === 'error') { this.state = 'left'; rej(new Error(m.reason)); }
         else if (m.t === 'closed') this.lost('房主关闭了房间');
       };

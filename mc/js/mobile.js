@@ -139,9 +139,10 @@ Object.assign(TOUCH_ICONS, {
     const top = L.pause.y, ts = L.pause.w;
     L.emote = { x: L.view.x - ts - gp, y: top, w: ts, h: ts };
     if (g.mode !== 'spectator' && !bedrockTouch(g)) {
-      L.attack = { x: L.jump.x - B - gp, y: L.jump.y - B - gp, w: B, h: B };
-      L.use = { x: L.jump.x, y: L.jump.y - B - gp, w: B, h: B };
-      if (L.interact) L.interact.y = L.use.y - L.interact.h - gp;
+      // 跳跃在右下角，攻击 / 使用排在它左边（同一行），别压到上面的疾跑
+      L.attack = { x: L.jump.x - B - gp, y: L.jump.y, w: B, h: B };
+      L.use = { x: L.jump.x - 2 * B - 2 * gp, y: L.jump.y, w: B, h: B };
+      if (L.interact) { L.interact.x = Math.max(0, L.use.x - L.interact.w - gp); L.interact.y = L.jump.y; }
     }
     // kept clear of the safe area (the Toy capsule top right, a notch, the home bar)
     const sf = this.ui.safe();

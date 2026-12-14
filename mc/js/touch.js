@@ -236,23 +236,18 @@ class TouchControls {
     L.cells = { up: cell(0, 1), left: cell(1, 0), right: cell(1, 2), down: cell(2, 1) };
     if (th.forward) { L.cells.ul = cell(0, 0); L.cells.ur = cell(0, 2); }
     if (!p.flying) L.cells.sneak = cell(1, 1);
-    const jx = W - m - B, jy = H - m - 2 * B - gp;
-    // 6 颗功能键全部搬到左边竖排（暂停 / 聊天 / 视角 / 跳跃 / 下降 / 疾跑），
-    // 尺寸按 dpad 上方可用高度自适应，避免压住左下方向键。
-    const ts = Math.round(B * 0.7);
-    // y0 异常（未进世界 / 玩家未就绪）时按屏幕高度兜底，避免按钮缩到点不中
-    const usable = Math.max(L.y0, Math.floor(H * 0.55));
-    const room = Math.max(0, usable - 8);
-    const side = Math.max(20, Math.min(ts, Math.floor((room - 5 * gp) / 6)));
-    const sideRect = (i) => ({ x: 4, y: 4 + i * (side + gp), w: side, h: side });
-    let si = 0;
-    L.pause = sideRect(si++);
-    L.chat = sideRect(si++);
-    L.view = sideRect(si++);
-    L.jump = sideRect(si++);
-    if (p.flying) L.descend = sideRect(si++);
-    if (st.touchSprintBtn !== false && g.mode !== 'spectator') L.sprint = sideRect(si++);
-    void jx;
+    const jy = H - m - 2 * B - gp;
+    // 标准手机版位置：暂停 / 聊天 / 视角 在右上角（从右往左排），
+    // 跳跃在最右下角，它上面依次是下降（飞行时）和疾跑。
+    // （旧版把六颗键全塞到屏幕最左边竖排，手机上看起来位置全乱，已改回）
+    const ts = Math.round(B * 0.85);
+    L.pause = { x: W - m - ts, y: m, w: ts, h: ts };
+    L.chat = { x: W - m - 2 * ts - gp, y: m, w: ts, h: ts };
+    L.view = { x: W - m - 3 * ts - 2 * gp, y: m, w: ts, h: ts };
+    let sy = H - m - B;
+    L.jump = { x: W - m - B, y: sy, w: B, h: B };
+    if (p.flying) { sy -= B + gp; L.descend = { x: W - m - B, y: sy, w: B, h: B }; }
+    if (st.touchSprintBtn !== false && g.mode !== 'spectator') { sy -= B + gp; L.sprint = { x: W - m - B, y: sy, w: B, h: B }; }
     const te = g.targetEntity;
     if (te && g.mode !== 'spectator' && !(te.T && te.T.hostile)) {
       L.interactText = typeof Villager !== 'undefined' && te instanceof Villager ? '交易' : '互动';

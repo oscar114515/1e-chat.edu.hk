@@ -340,47 +340,6 @@ const P2PSignal = {
     out.sort((a, b) => b.ts - a.ts);
     return out;
   },
-
-  // ---- 大厅写入：房主开房时把自己的房间挂上去，别人在列表里就能看见 ----
-  // 每 25 秒心跳一次；关页面 / 断网由 onDisconnect 自动清掉。
-  _lobbyTimers: {},
-  _lobbyInfo: {},
-  publishRoom(code, info) {
-    if (!this.available()) return;
-    const c = sigNormCode(code);
-    if (!c) return;
-    this._lobbyInfo[c] = Object.assign({}, this._lobbyInfo[c] || {}, info || {});
-    const beat = () => {
-      const i = this._lobbyInfo[c] || {};
-      try {
-        this.db().ref(LOBBY_ROOT + '/' + c).set({
-          code: c,
-          name: String(i.name || 'Host').slice(0, 16),
-          world: String(i.world || '世界').slice(0, 24),
-          players: Math.max(1, Number(i.players) || 1),
-          max: Math.max(2, Number(i.max) || 4),
-          ts: Date.now(),
-        });
-      } catch (e) { }
-    };
-    beat();
-    try { this.db().ref(LOBBY_ROOT + '/' + c).onDisconnect().remove(); } catch (e) { }
-    if (this._lobbyTimers[c]) clearInterval(this._lobbyTimers[c]);
-    this._lobbyTimers[c] = setInterval(beat, 25000);
-  },
-  // 人数变了（有人进 / 有人走），下一次心跳带上新数字
-  updateRoom(code, info) {
-    const c = sigNormCode(code);
-    if (!c) return;
-    this._lobbyInfo[c] = Object.assign({}, this._lobbyInfo[c] || {}, info || {});
-  },
-  unpublishRoom(code) {
-    const c = sigNormCode(code);
-    if (!c) return;
-    if (this._lobbyTimers[c]) { clearInterval(this._lobbyTimers[c]); delete this._lobbyTimers[c]; }
-    delete this._lobbyInfo[c];
-    try { this.db().ref(LOBBY_ROOT + '/' + c).remove(); } catch (e) { }
-  },
 };
 
 // ---------------------------------------------------------------------------
