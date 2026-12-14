@@ -58,6 +58,29 @@
     this.autoEnterWorld();
   };
 
+  // ---------------------------------------------------------------------------
+  // 云端自动同步（2026-12-14）
+  // 实测发现：原本「退出世界时上传」的钩子在这套自动进游戏的流程里没有触发，
+  // 云端 mcCloud 一直是空的 —— 手机玩得到（本机存档），电脑却看不到（云端没有）。
+  // 因此在「进入世界成功后」补一次强制同步：整个世界上传到 Firebase，
+  // 同一个账号在别的设备打开就能在存档列表看到并下载。
+  // 只上传、不下载：下载仍由存档列表的「更新 / 下载」按钮处理，避免覆盖本机的新改动。
+  // ---------------------------------------------------------------------------
+  function autoCloudSync(g) {
+    const logged = (typeof MCLogin !== 'undefined' && MCLogin.loggedIn)
+      || (typeof Account !== 'undefined' && Account.loggedIn);
+    if (!logged || typeof CloudSave === 'undefined' || !g.worldMeta) return;
+    setTimeout(async () => {
+      try {
+        // 等世界真正可玩、区块都建好再传；force:true 保证第一次就把整个世界送上去
+        if (g.state !== 'play' || !g.worldMeta) return;
+        const r = await CloudSave.sync(g.worldMeta, { force: true, game: g });
+        if (r && r.ok) console.log('[云存档] 已自动上传', r.sent, '个区块');
+        else console.warn('[云存档] 自动上传未成功', r);
+      } catch (e) { console.warn('[云存档] 自动上传出错', e); }
+    }, 6000);
+  }
+
   Game.prototype.autoEnterWorld = async function () {
     const g = this;
     // 关掉所有模组（用户要求：我的世界那边不要模组那些东西）
@@ -72,17 +95,28 @@
       if (list && list.length) {
         const ok = await g.loadWorld(list[0].id);
         if (!ok) throw new Error('存档读不到：' + list[0].id);
+        autoCloudSync(g);
         return;
       }
       // 本地没有存档、但云端有：交给玩家在标题屏幕自己选，
       // 不要在他不知道的情况下建一个空世界把云端那条挤掉
-      if (window.Account && Account.loggedIn && window.CloudSave) {
+      if (typeof CloudSave !== 'undefined') {
         try {
           const c = await CloudSave.list();
-          if (c && c.worlds && c.worlds.length) { origTitle.call(g, false); return; }
+          if (c && c.worlds && c.worlds.length) {
+            // 云端有而本机没有：直接下载第一份，不用玩家自己去标题屏幕找
+            try {
+              await CloudSave.download(c.worlds[0].id);
+              const ok = await g.loadWorld(c.worlds[0].id);
+              if (ok) { autoCloudSync(g); return; }
+            } catch (e) { console.warn('[云存档] 自动下载失败', e); }
+            origTitle.call(g, false);
+            return;
+          }
         } catch (e) { }
       }
       await g.createWorld('世界', '', 'survival', false);
+      autoCloudSync(g);
     } catch (e) {
       console.warn('[直接进游戏失败]', e);
       try { if (g.ui) g.ui.close(); } catch (x) { }
