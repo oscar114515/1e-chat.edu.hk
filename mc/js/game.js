@@ -602,7 +602,11 @@ class Game {
     }
     if (this.state === 'loading') {
       this.updateChunks(30);
-      const p = this.player, pcx = Math.floor(p.pos[0]) >> 4, pcz = Math.floor(p.pos[2]) >> 4;
+      const p = this.player;
+      /* 2026-12-14：直接进游戏时 state 会先变 'loading'，存档读到一半 player 还没 new 出来，
+         这里直接读 p.pos 就是第二条 "Cannot read properties of undefined (reading 'pos')"。 */
+      if (!p) return;
+      const pcx = Math.floor(p.pos[0]) >> 4, pcz = Math.floor(p.pos[2]) >> 4;
       // (the ring waited for stays inside the view: at a view distance of 2 the 5 x 5's corners never got their
       // neighbours to be meshed and a new world stayed at「区块: 37」for good - players' feedback 2026-10-31)
       let ready = 0, need = 0;
