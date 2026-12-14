@@ -1,5 +1,17 @@
 'use strict';
 // ---------------------------------------------------------------------------
+// 班级服务器（1E 共用世界）的公网地址。页面会先读 mc/server.json 覆盖这里，
+// 所以换隧道地址时只改 server.json，不必重新部署脚本。
+var CLASS_SERVER_WSS = 'wss://oscar-nas.taila1f9c2.ts.net:8443';
+(function () {
+  try {
+    fetch('server.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && typeof j.ws === 'string' && /^wss?:\/\//.test(j.ws)) window.CLASS_SERVER_WSS = j.ws; })
+      .catch(function () { });
+  } catch (e) { }
+})();
+// ---------------------------------------------------------------------------
 // Playing on a vanilla Java server through the proxy (multiplayer/proxy, a WebSocket <-> Java protocol bridge).
 // The server's terrain, block changes and light, the other players and the mobs (with what they hold), dropped
 // items, day time, rain and chat. This player walks, flies, digs, places, attacks and uses items: each action is
@@ -1415,12 +1427,13 @@ class MyRoomsScreen extends FormScreen {
 }
 
 // 直接连接: a proxy's address (multiplayer/proxy on this computer, the LAN or Radmin: 开服给朋友.bat), not the room service.
-// Only on pages opened over http (local / LAN); the published (https) game has rooms only.
+// 默认地址：http 页面用本机/LAN 的 ws://主机:8780；https 页面用 server.json 里的公网 wss。
 class DirectConnectScreen extends MenuScreen {
   constructor(game, parent) {
     super(game, '直接连接'); this.parent = parent; this.titleY = 20;
     const s = game.settings;
-    this.url = s.netUrl || ('ws://' + (location.hostname || 'localhost') + ':8780');
+    const wss = (location.protocol === 'https:' && typeof CLASS_SERVER_WSS === 'string' && CLASS_SERVER_WSS) ? CLASS_SERVER_WSS : '';
+    this.url = s.netUrl || wss || ('ws://' + (location.hostname || 'localhost') + ':8780');
     this.name = s.netName || ('Web' + Math.floor(Math.random() * 9000 + 1000));
     this.field = 'name';
   }

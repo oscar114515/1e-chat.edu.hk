@@ -1,0 +1,5 @@
+{
+  "ws": "wss://oscar-nas.taila1f9c2.ts.net:8443",
+  "note": "班级服务器公网地址（Tailscale Funnel 固定域名，NAS 开机自动生效）。换地址只改这一行。",
+  "updated": "2026-12-14T20:58+08:00"
+}

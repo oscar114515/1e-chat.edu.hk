@@ -106,10 +106,22 @@ class LocalHost {
   open() {
     return new Promise((res, rej) => {
       const ws = this.ws = p2pSignalConnect();
-      ws.onopen = () => ws.send(JSON.stringify({ t: 'host', code: this.code, token: Account.token || undefined, name: (Account.loggedIn && Account.name) || this.g.settings.netName || 'Host' }));
+      // 世界名一起报上去，大厅列表里显示「谁的世界」，光有邀请码看不出是哪个存档
+      const wn = (this.g.worldMeta && this.g.worldMeta.name) || (this.g.world && this.g.world.name) || '';
+      ws.onopen = () => ws.send(JSON.stringify({ t: 'host', code: this.code, token: Account.token || undefined, name: (Account.loggedIn && Account.name) || this.g.settings.netName || 'Host', world: wn }));
       ws.onmessage = (e) => {
         let m; try { m = JSON.parse(e.data); } catch (err) { return; }
-        if (m.t === 'hosted') { this.ice = m.ice; this.sponsor = m.sponsorText ? { text: m.sponsorText, seconds: m.sponsorSeconds } : null; this.state = 'open'; res(); }
+        if (m.t === 'hosted') {
+          this.ice = m.ice; this.sponsor = m.sponsorText ? { text: m.sponsorText, seconds: m.sponsorSeconds } : null; this.state = 'open';
+          // 挂到大厅列表：别人打开「多人游戏 → 附近的房间」直接看见，不用问邀请码
+          try {
+            const gg = this.g;
+            const hw = (gg.worldMeta && gg.worldMeta.name) || (gg.world && gg.world.name) || '世界';
+            const hn = (Account.loggedIn && Account.name) || gg.settings.netName || 'Host';
+            if (window.P2PSignal && P2PSignal.publishRoom) P2PSignal.publishRoom(this.code, { name: hn, world: hw, players: 1, max: 4 });
+          } catch (e) { }
+          res();
+        }
         else if (m.t === 'error') { this.state = 'closed'; rej(new Error(m.reason)); }
         else if (m.t === 'peer') this.addPeer(m.id, m.name);
         else if (m.t === 'signal') { const p = this.peers.get(m.from); if (p) p.link.signal(m.data, (d) => this.sig(p.id, d)).catch((err) => console.warn('p2p signal', err)); }
@@ -140,6 +152,7 @@ class LocalHost {
     if (p.avatar) p.avatar.dead = true;
     if (p.joined) { this.g.ui.message(`${p.name} ${why}`, '#FFFF55'); this.toAll({ t: 'chat', sys: true, text: `${p.name} ${why}` }); }
     if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify({ t: 'leave', id }));
+    try { if (window.P2PSignal && P2PSignal.updateRoom) P2PSignal.updateRoom(this.code, { players: this.peers.size + 1 }); } catch (e) { }
   }
   toAll(o, except) { for (const p of this.peers.values()) if (p.joined && p !== except) p.link.send(o); }
   // the first message: the world (seed, settings, the host's changed chunks and its block entities), the guest's own
@@ -171,6 +184,7 @@ class LocalHost {
     g.ui.message(`${p.name} 加入了游戏`, '#FFFF55');
     this.toAll({ t: 'chat', sys: true, text: `${p.name} 加入了游戏` }, p);
     Telemetry.count && Telemetry.count('p2p_guest');
+    try { if (window.P2PSignal && P2PSignal.updateRoom) P2PSignal.updateRoom(this.code, { players: this.peers.size + 1 }); } catch (e) { }
   }
   onMsg(p, m) {
     const g = this.g;
@@ -261,6 +275,7 @@ class LocalHost {
   kick(id) { const p = this.peers.get(id); if (!p) return; p.link.send({ t: 'kicked', reason: '房主请你离开了房间' }); setTimeout(() => this.dropPeer(id, '被房主请出了房间'), 300); }
   close() {
     this.state = 'closed';
+    try { if (window.P2PSignal && P2PSignal.unpublishRoom) P2PSignal.unpublishRoom(this.code); } catch (e) { }
     for (const p of this.peers.values()) { p.link.send({ t: 'closed' }); p.link.close(); if (p.avatar) p.avatar.dead = true; }
     this.peers.clear();
     try { this.ws && this.ws.close(); } catch (e) { }
@@ -524,18 +539,24 @@ class LocalGuest {
 // ================================== the screens ==================================
 // 开本地房间: the warning, the device check, the invite code
 class LocalRoomScreen extends FormScreen {
+  static genCode() {
+    const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    let s = '';
+    for (let i = 0; i < 8; i++) s += A[(Math.random() * A.length) | 0];
+    return s;
+  }
   constructor(game, parent) {
-    super(game, '开本地房间', parent); this.pauses = false; this.titleY = 8; this.code = ''; this.busy = false;
+    super(game, '开房间', parent); this.pauses = false; this.titleY = 8; this.code = LocalRoomScreen.genCode(); this.busy = false;
     const fps = game.fps || 0, mem = navigator.deviceMemory || 8;
     this.weak = (fps && fps < 30) || mem <= 2 || TouchDevice.kind === 'phone';
   }
   layout() {
     const u = this.game.ui, cx = u.w / 2;
     this.fields = {};
-    this.addField('code', cx - 100, u.h - 82, 200, '邀请码（6–12 位英文字母或数字，朋友输入它来加入）', 12, (v) => v.replace(/[^A-Za-z0-9]/g, '').slice(0, 12));
+    this.addField('code', cx - 100, u.h - 82, 200, '邀请码（已自动生成；同学在同一网络里会自动看到，不用手输）', 12, (v) => v.replace(/[^A-Za-z0-9]/g, '').slice(0, 12));
     this.widgets = [
-      { x: cx - 100, y: u.h - 54, w: 98, h: 20, gold: true, label: () => (this.busy ? '正在开房间…' : '我知道了，开房间'), enabled: !this.busy, onClick: () => this.submit() },
-      { x: cx + 2, y: u.h - 54, w: 98, h: 20, label: '随机邀请码', onClick: () => { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 8; i++) s += A[(Math.random() * A.length) | 0]; this.code = s; this.layout(); } },
+      { x: cx - 100, y: u.h - 54, w: 98, h: 20, gold: true, label: () => (this.busy ? '正在开房间…' : '开房间'), enabled: !this.busy, onClick: () => this.submit() },
+      { x: cx + 2, y: u.h - 54, w: 98, h: 20, label: '换一个码', onClick: () => { this.code = LocalRoomScreen.genCode(); this.layout(); } },
       { x: cx - 100, y: u.h - 28, w: 200, h: 20, label: '返回', onClick: () => this.back() },
     ];
     this.focus('code');
@@ -643,26 +664,62 @@ class LocalPlayScreen extends FormScreen {
     this.code = '';
     this.names = Nicknames.load();
     this.busy = false;
+    this.rooms = null;      // 大厅里开着的房间（null＝还在读）
+    this.online = null;     // 现在在网页版里的人
+    this.lobbyErr = '';
     const why = p2pSignalReady() ? '' : p2pSignalWhy();
     if (why) this.say(why, true);
     else if (window.P2PSignal && P2PSignal.probe) {
       P2PSignal.probe().then((bad) => { if (bad) { this.say(bad, true); this.layout(); } }, () => { });
     }
+    this.tickLobby();
+  }
+
+  // ---- 大厅轮询 ----
+  myName() {
+    return nameOnly(this.name || '') || nameOnly(this.game.settings.netName || '') || (Account.loggedIn && Account.name) || '';
+  }
+  // 只刷新数据，不重建控件：重建会把焦点抢回「名字」，正在打邀请码的人会被打断
+  tickLobby() {
+    const g = this.game;
+    if (window.P2PLobby) P2PLobby.start(this.myName());
+    if (p2pSignalReady() && window.P2PSignal && P2PSignal.lobby) {
+      P2PSignal.lobby().then((r) => { this.rooms = r; }, (e) => { this.rooms = []; this.lobbyErr = (typeof sigReason === 'function' ? sigReason(e) : String(e)); });
+      if (window.P2PLobby) P2PLobby.list().then((o) => { this.online = o; }, () => { });
+    } else this.rooms = [];
+    clearTimeout(this._lt);
+    this._lt = setTimeout(() => { if (g.ui.screen === this) this.tickLobby(); }, 8000);
+  }
+  lobbyLabel() {
+    if (this.rooms === null) return '正在找开着的房间…';
+    const n = this.rooms.length, on = this.online ? this.online.length : 0;
+    if (!n) return on ? `附近的房间 · 在线 ${on} 人` : '附近的房间 · 暂无人开房';
+    return `附近的房间（${n} 个开放 · 在线 ${on} 人）`;
   }
   layout() {
     const u = this.game.ui, cx = u.w / 2;
     this.fields = {};
-    this.addField('name', cx - 100, 94, 200, '你的名字（英文、数字、下划线）', 16, nameOnly);
-    this.addField('code', cx - 100, 138, 200, '房主给你的邀请码', 12, (v) => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12));
+    this.addField('name', cx - 100, 100, 200, '你的名字（英文、数字、下划线）', 16, nameOnly);
+    this.addField('code', cx - 100, 146, 200, '房主给你的邀请码', 12, (v) => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12));
     const ok = p2pSignalReady() && !this.busy;
     this.widgets = [
-      { x: cx - 100, y: 166, w: 98, h: 20, gold: true, label: () => (this.busy ? '正在进入…' : '加入'), enabled: ok, onClick: () => this.join() },
-      { x: cx + 2, y: 166, w: 98, h: 20, label: '开一个房间', enabled: ok, onClick: () => this.openRoom() },
+      // v1.41：附近开着的房间（大厅）——不用问邀请码，看见就能进
+      { x: cx - 100, y: 62, w: 200, h: 20, label: () => this.lobbyLabel(), enabled: ok, onClick: () => this.openLobby(),
+        tip: ['现在开着房的人都在这里：点进去直接加入', '房间是房主的浏览器在跑，房主关网页房间就消失'] },
+      { x: cx - 100, y: 172, w: 98, h: 20, gold: true, label: () => (this.busy ? '正在进入…' : '加入'), enabled: ok, onClick: () => this.join() },
+      { x: cx + 2, y: 172, w: 98, h: 20, label: '开一个房间', enabled: ok, onClick: () => this.openRoom() },
+      // 1E 班共用世界：连我们自己的服务端（mc-server/），所有人进同一个世界
+      // （http 页面用本机地址；线上 https 页面用 mc/server.json 里的公网 wss 地址）
+      ...((location.protocol === 'http:' || (typeof CLASS_SERVER_WSS === 'string' && CLASS_SERVER_WSS)) ? [{
+        x: cx - 100, y: 196, w: 200, h: 20, gold: true, label: '班级服务器（1E 共用世界）',
+        tip: ['连到我们自己开的服务器：全班在同一个世界', '地址：' + ((location.protocol === 'https:' && typeof CLASS_SERVER_WSS === 'string' && CLASS_SERVER_WSS) || ('ws://' + (location.hostname || 'localhost') + ':8780')), '进去之后按 Esc 可以解除鼠标锁定'],
+        onClick: () => { this.rememberName(); this.game.ui.hideInput && this.game.ui.hideInput(); this.game.ui.open(new DirectConnectScreen(this.game, this)); },
+      }] : []),
       { x: cx - 100, y: u.h - 28, w: 200, h: 20, label: '返回', onClick: () => this.back() },
     ];
-    // 用过的名字：点一下就填进去
+    // 用过的名字：一行横排，点一下就填进去
     this.names.filter((n) => n !== nameOnly(this.name)).slice(0, 3).forEach((n, i) => {
-      this.widgets.push({ x: cx - 100, y: 116 + i * 14, w: 96, h: 12, label: () => fitText(n, 92), tip: ['用这个昵称'], onClick: () => { this.name = n; this.layout(); this.focus('name'); } });
+      this.widgets.push({ x: cx - 100 + i * 68, y: 124, w: 64, h: 14, label: () => fitText(n, 58), tip: ['用这个昵称'], onClick: () => { this.name = n; this.layout(); this.focus('name'); } });
     });
     this.focus('name');
   }
@@ -698,13 +755,18 @@ class LocalPlayScreen extends FormScreen {
     this.game.ui.hideInput();
     this.game.ui.open(new LocalRoomScreen(this.game, this));
   }
+  openLobby() {
+    this.rememberName();
+    this.game.ui.hideInput();
+    this.game.ui.open(new RoomBrowserScreen(this.game, this));
+  }
+  back() { clearTimeout(this._lt); this.game.ui.open(this.parent); }
   drawExtra(ui) {
     const c = ui.ctx, cx = ui.w / 2, w = Math.min(360, ui.w - 16), x = Math.floor(cx - w / 2);
-    drawCard(c, x, 20, w, 64, true);
+    drawCard(c, x, 20, w, 40, true);
     const lines = [
       ['房主的设备在跑整个世界，其他人直连房主', '#FFD24A'],
       ['同一个 WiFi、手机热点、或者各自在家里都可以', '#FFFFFF'],
-      ['最多 4 人。房主关掉游戏，大家都会被断开。', '#A0A0A0'],
     ];
     let y = 26;
     for (const [t, col] of lines) {
@@ -713,4 +775,78 @@ class LocalPlayScreen extends FormScreen {
     }
     this.drawFields(ui);
   }
+}
+
+// ---------------------------------------------------------------------------
+// 附近的房间：现在开着房的人，点一下直接进，不用问邀请码
+// 数据来自 Firebase 的 opusmc/lobby，房主开房时写一条、关房时删掉
+// ---------------------------------------------------------------------------
+class RoomBrowserScreen extends MenuScreen {
+  constructor(game, parent) {
+    super(game, '附近的房间', parent);
+    this.pauses = false;
+    this.titleY = 8;
+    this.rooms = null;     // null＝还在读
+    this.online = null;
+    this.note = '';
+    this.refresh();
+  }
+  myName() {
+    return nameOnly(this.game.settings.netName || '') || (Account.loggedIn && Account.name) || '';
+  }
+  refresh() {
+    const g = this.game;
+    if (window.P2PLobby) P2PLobby.start(this.myName());
+    if (p2pSignalReady() && window.P2PSignal && P2PSignal.lobby) {
+      P2PSignal.lobby().then((r) => { this.rooms = r; if (g.ui.screen === this) this.layout(); },
+        (e) => { this.rooms = []; this.note = (typeof sigReason === 'function' ? sigReason(e) : String(e)); if (g.ui.screen === this) this.layout(); });
+    } else { this.rooms = []; this.note = p2pSignalWhy(); }
+    if (window.P2PLobby) P2PLobby.list().then((o) => { this.online = o; if (g.ui.screen === this) this.layout(); }, () => { });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => { if (g.ui.screen === this) this.refresh(); }, 8000);
+  }
+  close() { clearTimeout(this._t); }
+  layout() {
+    const u = this.game.ui, cx = u.w / 2;
+    this.widgets = [];
+    const top = 40, rowH = 22, bottom = u.h - 32;
+    const maxRows = Math.max(1, Math.floor((bottom - top) / rowH));
+    const list = this.rooms || [];
+    list.slice(0, maxRows).forEach((r, i) => {
+      this.widgets.push({
+        x: cx - 150, y: top + i * rowH, w: 300, h: 20,
+        label: () => fitText(r.name + ' · ' + r.world + '　' + r.players + '/' + r.max, 288),
+        tip: ['房主 ' + r.name + ' 的世界：' + r.world, '现在 ' + r.players + ' / ' + r.max + ' 人', '点一下直接进去'],
+        onClick: () => this.join(r),
+      });
+    });
+    this.widgets.push({ x: cx - 100, y: u.h - 26, w: 98, h: 20, label: '刷新', onClick: () => this.refresh() });
+    this.widgets.push({ x: cx + 2, y: u.h - 26, w: 98, h: 20, label: '返回', onClick: () => this.back() });
+  }
+  async join(r) {
+    const g = this.game;
+    const nm = this.myName();
+    if (!nm) { this.note = '先回去填一个名字，再点房间'; this.layout(); return; }
+    g.settings.netName = nm;
+    try { g.saveSettings && g.saveSettings(); } catch (e) { }
+    Nicknames.remember(nm);
+    clearTimeout(this._t);
+    g.ui.hideInput && g.ui.hideInput();
+    await joinLocalRoom(g, r.code, this);
+  }
+  back() { clearTimeout(this._t); this.game.ui.open(this.parent); }
+  drawExtra(ui) {
+    const c = ui.ctx, cx = ui.w / 2;
+    if (this.online && this.online.length) {
+      const names = this.online.map((o) => o.name).join('、');
+      Font.center(c, fitText('在线 ' + this.online.length + ' 人：' + names, ui.w - 12), cx, 24, '#A0A0A0');
+    } else Font.center(c, '现在没有别人在线', cx, 24, '#808080');
+    if (this.rooms === null) Font.center(c, '正在读取…', cx, ui.h / 2, '#A0A0A0');
+    else if (!this.rooms.length) {
+      Font.center(c, '现在没有开着的房间', cx, ui.h / 2, '#A0A0A0');
+      Font.center(c, '让朋友开一个房间，这里几秒内就会出现', cx, ui.h / 2 + 12, '#808080');
+    }
+    if (this.note) Font.center(c, fitText(this.note, ui.w - 12), cx, ui.h - 38, '#FF8080');
+  }
+  onEsc() { this.back(); }
 }
