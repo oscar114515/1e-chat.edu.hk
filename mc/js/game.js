@@ -310,6 +310,14 @@ class Game {
   async quitToTitle() {
     if (this.net) { this.leaveServer(); return; }
     await this.saveWorld(true);
+    /* 2026-12-15 用戶改稿：唔要標題畫面；如果係喺班級聊天室／遊戲 iframe 入面，
+       保存完直接叫外殼關掉 MC，返去小遊戲首頁（「我的世界」流程）。 */
+    if (window.parent && window.parent !== window) {
+      this.worldMeta = null;
+      try { this.ui.close(); } catch (e) { }
+      try { window.parent.postMessage({ type: 'closeGames' }, '*'); } catch (e) { }
+      return;
+    }
     this.worldMeta = null;
     this.ui.cursor = null;
     // true：保留啱啱玩嘅世界做標題背景，唔重建世界（見 startTitle 開頭註解）

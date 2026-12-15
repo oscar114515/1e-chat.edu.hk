@@ -500,6 +500,24 @@ else{W.addEventListener("load",arm,false);}
      直接開 mc/index.html（沒有這兩個參數）時完全不影響原本流程。 */
   var worldQ = /(?:^|[?&])world=([^&]+)/.exec(qs);
   var wantNew = /(?:^|[?&])new=1(?:&|$)/.test(qs);
+  var wantMulti = /(?:^|[?&])multi=1(?:&|$)/.test(qs);
+  window.__mcWantMulti = wantMulti;
+  /* 2026-12-15（v1.40.3）：從班級聊天室「外觀 → 我的世界 · 多人遊戲／雲端存檔」撳入嚟時帶 ?open=multi|cloud：
+     唔好行自動進世界嗰條路（唔係會 loading 完先返標題，好慢），直接由標題開多人大廳／雲端存檔頁。 */
+  var openQ = /(?:^|[?&])open=([a-z]+)/.exec(qs);
+  if (openQ && (openQ[1] === 'multi' || openQ[1] === 'cloud')) {
+    var triesO = 0;
+    (function waitOT(){
+      if (!window.game || window.game.state === 'boot' || window.game.state === 'loading') {
+        if (++triesO < 400) return setTimeout(waitOT, 100);
+      }
+      try {
+        if (openQ[1] === 'multi') window.game.ui.open(new LocalPlayScreen(window.game, null));
+        else window.game.ui.open(new CloudScreen(window.game, new TitleScreen(window.game)));
+      } catch (e) { console.warn('[open]', e); }
+    })();
+    return;
+  }
   if (worldQ || wantNew) {
     var wantId = worldQ ? decodeURIComponent(worldQ[1]) : '';
     var tries = 0;
@@ -538,6 +556,17 @@ else{W.addEventListener("load",arm,false);}
           }
           var boot = document.getElementById('boot');
           if (boot) boot.style.display = 'none';
+          /* 2026-12-15：開成多人世界 —— 進到世界之後自動開本地 P2P 房（房主），
+             同學喺「我的世界」存檔列表見到「有人開咗遊戲」就會有入口。 */
+          if (window.__mcWantMulti) {
+            try {
+              var g2 = window.game;
+              var host = new LocalHost(g2, (window.LocalRoomScreen && LocalRoomScreen.genCode) ? LocalRoomScreen.genCode() : String(Date.now()).slice(-8));
+              await host.open();
+              g2.p2pHost = host;
+              try { g2.ui.message('已開成多人世界：同學喺「小遊戲 → 我的世界」就會見到你開嘅遊戲（邀請碼 ' + host.code + '）', '#55FF55'); } catch (e) {}
+            } catch (e) { console.warn('[multi] 開房失敗', e); try { window.game.ui.message('開多人世界失敗：' + (e && e.message || e), '#FF5555'); } catch (x) {} }
+          }
         } catch (e) {
           console.error('[embed] 直接進世界失敗', e);
           var boot2 = document.getElementById('boot');

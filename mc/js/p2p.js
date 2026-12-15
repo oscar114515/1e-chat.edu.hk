@@ -568,7 +568,12 @@ class LocalGuest {
   // leaving: the host closes the room, a guest leaves it (its inventory stays with the host's world)
   const q = Game.prototype.quitToTitle;
   Game.prototype.quitToTitle = async function () {
-    if (this.p2pGuest) { const G = this.p2pGuest; G.leave(); this.p2pGuest = null; this.worldMeta = null; this.startTitle(); return; }
+    if (this.p2pGuest) {
+      const G = this.p2pGuest; G.leave(); this.p2pGuest = null; this.worldMeta = null;
+      /* 2026-12-15 用戶改稿：標題畫面唔要；喺 iframe 入面直接叫外殼關掉 MC 返小遊戲首頁 */
+      if (window.parent && window.parent !== window) { try { this.ui.close(); } catch (e) { } try { window.parent.postMessage({ type: 'closeGames' }, '*'); } catch (e) { } return; }
+      this.startTitle(); return;
+    }
     if (this.p2pHost) this.p2pHost.close();
     return q.call(this);
   };
@@ -668,12 +673,8 @@ class LocalRoomStatusScreen extends MenuScreen {
     /* 2026-12-14：以前是把「模式」按钮压成 48 宽、右边塞一个 48 宽的小按钮，
        字被挤到看不见，用户根本找不到哪里开房。改成下面单独一整行，
        并把「保存并退回到标题屏幕」往下挪一行让出位置。 */
-    const save = this.widgets.find((w) => w.label === '保存并退回到标题屏幕');
-    if (save) save.y = b.y + 48;
-    // (LZTX Studio 本地版：联机维护中，「开房间」改为打开维护说明页)
-    const maint = (typeof MULTIPLAYER_MAINTENANCE !== 'undefined') && MULTIPLAYER_MAINTENANCE;
-    this.widgets.push({ x: b.x - 106, y: b.y + 24, w: 204, h: 20, gold: !g.p2pHost, label: g.p2pHost ? '本地房间（已开放）…' : '开放房间（让同学进来）', tip: maint ? ['联机功能维护中，暂不开放'] : (g.p2pHost ? ['本地房间：邀请码、在场的人、关闭房间'] : ['用这台设备跑世界，同学在「多人游戏」列表里就能看到你', '有人点进来时，你的游戏里会弹出提示，按「允许」他才能进']),
-      onClick: () => { if (maint) { g.ui.open(new MultiplayerScreen(g, this)); return; } onlineGate(g, () => g.ui.open(g.p2pHost ? new LocalRoomStatusScreen(g, this) : new LocalRoomScreen(g, this)), this); } });
+    /* 2026-12-15 用戶改稿：遊戲內唔要「開放房間」「本地房間（已開放）…」兩個按鈕；
+       開多人世界改為喺存檔列表揀「開成多人世界」（game.html openMinecraftRooms → &multi=1）。 */
   };
   // joining by code: a local room when one is open under it, else a room on the service
   const sub = MultiplayerScreen.prototype.submit;

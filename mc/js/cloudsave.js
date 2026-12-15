@@ -228,29 +228,30 @@ class CloudScreen extends MenuScreen {
     const u = this.game.ui, cx = u.w / 2, W = (this.data && this.data.worlds) || [], n = this.rows();
     this.widgets = [];
     W.slice(0, n).forEach((w, i) => {
-      const y = 36 + i * 26, l = this.local.get(w.wid), newer = !l || !l.cloud || l.cloud.rev < w.rev;
+      const wid = w.id || w.wid; const y = 36 + i * 26, l = this.local.get(wid), newer = !l || !l.cloud || l.cloud.rev < w.rev;
       this.widgets.push(
         { x: cx + 62, y, w: 48, h: 20, label: l ? (newer ? '更新' : '已同步') : '下载', enabled: newer, tip: [l ? '用云端的版本替换这台设备上的' : '下载到这台设备'], onClick: () => this.down(w) },
-        { x: cx + 112, y, w: 48, h: 20, label: this.confirm === w.wid ? '确定？' : '删除', tip: ['只删云端的这一份，这台设备上的不动'], onClick: () => this.del(w) },
+        { x: cx + 112, y, w: 48, h: 20, label: this.confirm === wid ? '确定？' : '删除', tip: ['只删云端的这一份，这台设备上的不动'], onClick: () => this.del(w) },
       );
     });
     this.widgets.push({ x: cx - 100, y: u.h - 28, w: 200, h: 20, label: '完成', onClick: () => this.game.ui.open(this.parent) });
   }
   async down(w) {
-    const l = this.local.get(w.wid);
+    const wid = w.id || w.wid; const l = this.local.get(wid);
     const go = async () => {
       this.say('正在下载 ' + w.name + '…'); this.layout();
-      try { await CloudSave.download(w.wid, (f) => this.say(`正在下载 ${w.name}… ${Math.round(f * 100)}%`)); this.say('已下载：' + w.name); await this.load(); }
+      try { await CloudSave.download(wid, (f) => this.say(`正在下载 ${w.name}… ${Math.round(f * 100)}%`)); this.say('已下载：' + w.name); await this.load(); }
       catch (e) { this.say(e.message, true); }
       this.game.ui.open(this);
     };
-    if (l && CloudSave.dirtyCount(w.wid)) this.game.ui.open(new ConfirmScreen(this.game, '用云端的版本替换？', `这台设备上的“${l.name}”有还没上传的改动，替换后会丢失`, '替换', (yes) => (yes ? go() : this.game.ui.open(this))));
+    if (l && CloudSave.dirtyCount(wid)) this.game.ui.open(new ConfirmScreen(this.game, '用云端的版本替换？', `这台设备上的“${l.name}”有还没上传的改动，替换后会丢失`, '替换', (yes) => (yes ? go() : this.game.ui.open(this))));
     else go();
   }
   async del(w) {
-    if (this.confirm !== w.wid) { this.confirm = w.wid; this.layout(); return; }
+    const wid = w.id || w.wid;
+    if (this.confirm !== wid) { this.confirm = wid; this.layout(); return; }
     this.confirm = null;
-    try { await CloudSave.remove(w.wid); this.say('已从云端删除：' + w.name); await this.load(); } catch (e) { this.say(e.message, true); }
+    try { await CloudSave.remove(wid); this.say('已从云端删除：' + w.name); await this.load(); } catch (e) { this.say(e.message, true); }
   }
   drawExtra(ui) {
     const c = ui.ctx, cx = ui.w / 2, D = this.data;
@@ -299,7 +300,7 @@ class CloudConflictScreen extends MenuScreen {
   Game.prototype.loadWorld = async function (id, ...rest) {
     if (Account.loggedIn && RoomService.base() && !this.cloudChecked) {
       try {
-        const meta = await DB.getWorld(id), list = await CloudSave.list(), cw = list.worlds.find((w) => w.wid === id);
+        const meta = await DB.getWorld(id), list = await CloudSave.list(), cw = list.worlds.find((w) => (w.id || w.wid) === id);
         if (meta && cw && (!meta.cloud || cw.rev > meta.cloud.rev)) {
           const g = this;
           if (!meta.cloud || CloudSave.dirtyCount(id)) {

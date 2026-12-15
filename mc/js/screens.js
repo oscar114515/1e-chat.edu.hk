@@ -108,17 +108,13 @@ class TitleScreen extends MenuScreen {
       ];
       return;
     }
-    // 本地版（v1.40.3）：多人游戏入口改到班级聊天室的「设置 > 我的世界」，
-    // 标题画面不再放「多人游戏」按钮（用户明说：多人游戏不该在游戏里面）。
+    /* 2026-12-15 用戶改稿：標題畫面（原生桌面）唔要，撳「保存并返回首页」會直接返小遊戲首頁。
+       標題畫面只喺特殊情況（例如直接開 mc/index.html）出現；呢度保留一個「返回小遊戲首頁」掣。 */
     this.widgets = [
-      { x: cx - 100, y: l, w: 200, h: 20, label: '单人游戏', onClick: () => singleGate(g, () => g.ui.open(new WorldListScreen(g)), this) },
-      { x: cx - 100, y: l + 24, w: 98, h: 20, label: '皮肤和披风', gold: true, tip: ['换皮肤（也可以用正版玩家的皮肤）、穿上原创披风'], onClick: () => g.ui.open(new WardrobeScreen(g, this)) },
-      { x: cx + 2, y: l + 24, w: 98, h: 20, label: '反馈问题', tip: ['遇到 bug、卡顿，或者有建议，发给我们'], onClick: () => g.ui.open(new FeedbackScreen(g, this, null)) },
-      { x: cx - 124, y: l + 60, w: 20, h: 20, icon: 'icon_language', tip: ['游戏说明'], onClick: () => g.ui.open(new HelpScreen(g, this)) },
-      { x: cx - 100, y: l + 60, w: 98, h: 20, label: '选项…', onClick: () => g.ui.open(new OptionsScreen(g, this)) },
-      { x: cx + 2, y: l + 60, w: 98, h: 20, label: '退出游戏', onClick: () => quitGame(g) },
-      { x: cx + 104, y: l + 60, w: 20, h: 20, icon: 'icon_accessibility', tip: ['全屏'], onClick: () => toggleFullscreen() },
-      // 模组中心入口已移除（2026-12-14 用户要求：我的世界不要那些模组的东西）
+      { x: cx - 100, y: l, w: 200, h: 20, gold: true, label: '返回小遊戲首頁', tip: ['關閉我的世界，回去小遊戲清單'],
+        onClick: () => { try{ if (window.parent && window.parent !== window) window.parent.postMessage({type:'closeGames'}, '*'); else quitGame(g); }catch(e){ } } },
+      { x: cx - 100, y: l + 24, w: 98, h: 20, label: '单人游戏', onClick: () => singleGate(g, () => g.ui.open(new WorldListScreen(g)), this) },
+      { x: cx - 100, y: l + 24, w: 98, h: 20, label: '选项…', onClick: () => g.ui.open(new OptionsScreen(g, this)) },
     ];
     // the account (top left) and, until everything is unlocked, the way to unlock it (top right)
     // 本地副本：左上角的金色「登录」入口已移除（登录系统本身仍然保留，只是首页不再有入口）
@@ -537,7 +533,8 @@ class PauseScreen extends MenuScreen {
       g.net && g.net.room && !g.p2pHost ? { x: cx + 4, y: y + 72, w: 98, h: 20, label: '房间…', tip: ['邀请朋友、看在场的玩家；房主可以踢人、封禁、禁言'], onClick: () => g.ui.open(new RoomScreen(g, this)) } : null,
       // 开放房间按钮由 p2p.js 往暂停菜单里加（见 PauseScreen.prototype.layout 的钩子），
       // 这里不再重复加一份 —— 两份会挤在同一行（2026-12-14 实测）。
-      { x: cx - 102, y: y + (roomMode ? 144 : 96), w: 204, h: 20, label: '保存并退回到标题屏幕', onClick: () => g.quitToTitle() },
+      /* 2026-12-15 用戶改稿：唔要標題畫面（原生桌面），撳落去直接保存、關閉 MC、返去小遊戲首頁 */
+      { x: cx - 102, y: y + (roomMode ? 144 : 96), w: 204, h: 20, label: '保存并返回首页', onClick: () => g.quitToTitle() },
     ].filter(Boolean);
   }
   onEsc() { this.game.ui.close(); }

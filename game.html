@@ -2045,38 +2045,93 @@ async function openMinecraftRooms(){
   const addBtn=(id,label,cls)=>{
     const b=document.createElement('button');b.className=cls||'btn';b.id=id;b.textContent=label;inner.appendChild(b);return b;
   };
-  const go=addBtn('mcGoCreate','建立新世界');
+  /* v1.40.3（2026-12-15 用戶改稿）：存檔列表改成「先揀、後揀點入」——
+     點一行只係選定（藍框）；下面兩顆大按鈕跟住變：
+       · 未揀任何存檔：「建立新世界」＋「建立新世界（多人）」
+       · 揀咗某個存檔：「進入世界」＋「開成多人世界」
+     「多人」＝ 進入之後自動開放世界（&multi=1），同學喺呢個存檔列表就會見到有人開咗遊戲。 */
+  const btnRow=document.createElement('div'); btnRow.style.cssText='display:flex;gap:8px;margin-top:2px';
+  const go=document.createElement('button'); go.className='btn'; go.id='mcGoCreate'; go.style.flex='1';
+  const goMulti=document.createElement('button'); goMulti.className='btn'; goMulti.id='mcGoCreateMulti'; goMulti.style.flex='1';
+  btnRow.appendChild(go); btnRow.appendChild(goMulti); inner.appendChild(btnRow);
   const cancel=addBtn('mcCancel','取消','btn ghost');
   document.body.appendChild(sheet);
 
-  let worlds=[];
+  let worlds=[], picked='';
+  const hasPicked=()=>picked && worlds.some(w=>w.id===picked);
+  const syncBtns=()=>{
+    if(hasPicked()){ go.textContent='進入世界'; goMulti.textContent='開成多人世界'; }
+    else { go.textContent='建立新世界'; goMulti.textContent='建立新世界（多人）'; }
+  };
   const paint=()=>{
+    syncBtns();
     if(!worlds.length){
       sheet.querySelector('#mcRoomHead').textContent='現在還沒有存檔';
       list.innerHTML='<div class="empty" style="padding:14px">建立一個新世界，之後在同一帳號的其他裝置也可以接著玩</div>';
       return;
     }
     sheet.querySelector('#mcRoomHead').textContent='你的存檔（'+worlds.length+' 個）：';
-    list.innerHTML=worlds.map(w=>'<div class="pitem" style="margin-bottom:7px">'
+    list.innerHTML=worlds.map(w=>'<div class="pitem" data-pick="'+escAttr(w.id)+'" style="margin-bottom:7px;cursor:pointer;'+(picked===w.id?'outline:2px solid var(--accent,#3b82f6);outline-offset:-1px;':'')+'">'
       +'<div class="pav" style="'+pavStyle(safeColor('#4f8a3d'))+'">M</div>'
       +'<div class="pname" style="flex:1">'+escapeHtml(w.name)
       +'<div class="hint" style="margin:2px 0 0;text-align:left">'+escapeHtml(mcWorldLabel(w))+'</div></div>'
-      +'<div class="pbadge" data-open="'+escAttr(w.id)+'" style="cursor:pointer">進入</div>'
+      +(picked===w.id?'<div class="pbadge">已選</div>':'')
       +'</div>').join('');
   };
   paint();
   mcAllWorlds().then(all=>{ worlds=all; if(document.body.contains(sheet)) paint(); });
 
+  /* 2026-12-15：「其他同學開咗嘅遊戲」—— 讀 opusmc/lobby（同一份 Firebase 信令），
+     有房就喺存檔列表下面顯示；撳「加入」= joinLocalRoom（MC 自己嘅加入流程） */
+  const others=document.createElement('div'); others.id='mcOtherRooms'; others.style.cssText='margin:4px 0 8px';
+  inner.insertBefore(others,btnRow);
+  const paintOthers=async()=>{
+    try{
+      /* game.html 冇載 mc/js 嘅 P2PSignal，直接讀 Firebase REST：opusmc/lobby（同 signal-firebase.js 同一個節點，TTL 70 秒） */
+      let rs=[];
+      try{
+        const rr=await fetch('https://mcop-5f092-default-rtdb.asia-southeast1.firebasedatabase.app/opusmc/lobby.json',{cache:'no-store'});
+        const j=await rr.json();
+        if(j&&typeof j==='object'){
+          const now=Date.now();
+          rs=Object.keys(j).map(c=>Object.assign({code:c}, j[c])).filter(x=>x&&now-(Number(x.ts)||0)<70000);
+          rs.sort((a,b)=>(b.ts||0)-(a.ts||0));
+        }
+      }catch(e){}
+      const mine=(me&&me.username)||'';
+      const list=rs.filter(r=>String(r.name||'').toLowerCase()!==String((me&&me.displayName)||'').toLowerCase());
+      if(!list.length){ others.innerHTML='<div class="hint" style="text-align:left">暫時未有人開多人世界（同學喺存檔揀「開成多人世界」就會出現喺度）</div>'; return; }
+      others.innerHTML='<div class="hint" style="text-align:left;margin-bottom:4px">其他同學開咗嘅多人世界（'+list.length+'）：</div>'
+        +list.map(r=>'<div class="pitem" style="margin-bottom:6px"><div class="pav" style="'+pavStyle(safeColor('#0ea5e9'))+'">多</div>'
+          +'<div class="pname" style="flex:1">'+escapeHtml(r.name)+' · '+escapeHtml(r.world||'世界')
+          +'<div class="hint" style="margin:2px 0 0;text-align:left">'+r.players+'/'+r.max+' 人</div></div>'
+          +'<div class="pbadge" data-joinroom="'+escAttr(r.code)+'" style="cursor:pointer">加入</div></div>').join('');
+    }catch(e){ others.innerHTML=''; }
+  };
+  paintOthers();
+
   sheet.onclick=e=>{
     if(e.target===sheet){ sheet.remove(); return; }
-    const row=e.target.closest('[data-open]');
-    if(row){
-      const wid=row.dataset.open;
-      sheet.remove(); openMinecraft(wid); return;
+    const jr=e.target.closest('[data-joinroom]');
+    if(jr){
+      const code=jr.dataset.joinroom;
+      sheet.remove();
+      /* 由 game.html 開 MC iframe（embed=1），再叫 MC 自己用 joinLocalRoom 加入 */
+      openMinecraftJoin(code);
+      return;
     }
+    const row=e.target.closest('[data-pick]');
+    if(row){ picked=(picked===row.dataset.pick?'':row.dataset.pick); paint(); return; }
   };
   cancel.onclick=()=>sheet.remove();
-  go.onclick=()=>{ sheet.remove(); openMinecraft(''); };
+  go.onclick=()=>{
+    if(hasPicked()){ const wid=picked; sheet.remove(); openMinecraft(wid,'single'); return; }
+    sheet.remove(); openMinecraft('','single');
+  };
+  goMulti.onclick=()=>{
+    if(hasPicked()){ const wid=picked; sheet.remove(); openMinecraft(wid,'multi'); return; }
+    sheet.remove(); openMinecraft('','multi');
+  };
 }
 
 /* 賽車：同一個 sheet；它的多人／AI 由 LibreCorsa 自己的選單處理，
@@ -2614,21 +2669,42 @@ async function rcAfterFrame(frame,fn){
    postMessage({type:'closeGames'})，game.html 收到就把覆蓋層拆掉
    （跟 closeSelf() 用同一個協定，聊天室那層不需要改）。
    另外把目前主題推進去，聊天室淺色時裡面的外框也跟著亮。 */
-function openMinecraft(wid){
+/* 2026-12-15：撳「其他同學開咗嘅多人世界」→ 加入：開 MC iframe（標題頁），
+   等 game 初始化好再叫 MC 嘅 joinLocalRoom 加入（mc/index.html 的 mcJoinCode handler）。 */
+function openMinecraftJoin(code){
+  const _v=(new URLSearchParams(location.search).get('v'))||String(Date.now());
+  let url='mc/index.html?embed=1&noback=1&v='+encodeURIComponent(_v);
+  if(me&&me.username){
+    url+='&u='+encodeURIComponent(me.username);
+    if(me.displayName) url+='&n='+encodeURIComponent(me.displayName);
+  }
+  const f=embedShell('mcOverlay','mcFrame','我的世界 · 加入多人世界',url,'fullscreen; clipboard-write');
+  if(!f) return;
+  const t0=Date.now();
+  const iv=setInterval(()=>{
+    const fr=document.getElementById('mcFrame'); if(!fr){ clearInterval(iv); return; }
+    if(Date.now()-t0>30000){ clearInterval(iv); return; }
+    try{ if(fr.contentWindow && fr.contentWindow.game && fr.contentWindow.game.state === 'title'){ clearInterval(iv); fr.contentWindow.postMessage({type:'mcJoinCode', code}, '*'); } }catch(e){}
+  },400);
+}
+function openMinecraft(wid, mode){
   /* v1.39.16：
      · wid 有值 → 從列表點了某個存檔，帶 world= 進去，MC 會直接 loadWorld，
        跳過開機畫面同世界選單（見 mc/index.html 尾段）。
      · wid 空值 → 建立新世界，帶 new=1，MC 直接 createWorld 進去。
+     · mode='multi'（2026-12-15）→ 多帶 &multi=1：進入後自動開放世界俾人加入
+       （openMultiplayer=true；同學喺「我的世界」存檔列表會見到有人開咗遊戲）。
      兩種情況上面都有一樣的返回頂部條。 */
   const _v=(new URLSearchParams(location.search).get('v'))||String(Date.now());
   let url='mc/index.html?embed=1&noback=1&v='+encodeURIComponent(_v);
   if(wid) url+='&world='+encodeURIComponent(wid);
   else url+='&new=1';
+  if(mode==='multi') url+='&multi=1';
   if(me&&me.username){
     url+='&u='+encodeURIComponent(me.username);
     if(me.displayName) url+='&n='+encodeURIComponent(me.displayName);
   }
-  const f=embedShell('mcOverlay','mcFrame',wid?'我的世界 · 載入存檔':'我的世界 · 建立新世界',url,'fullscreen; clipboard-write');
+  const f=embedShell('mcOverlay','mcFrame',wid?(mode==='multi'?'我的世界 · 開成多人世界':'我的世界 · 載入存檔'):(mode==='multi'?'我的世界 · 建立新世界（多人）':'我的世界 · 建立新世界'),url,'fullscreen; clipboard-write');
   /* 載入後搶鍵盤焦點：不搶的話 WASD／空白鍵會留在父頁面 */
   if(f) f.addEventListener('load',()=>{ try{ f.focus(); }catch(e){} });
   /* 主題日後再切換也要同步進去 */
