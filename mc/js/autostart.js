@@ -71,6 +71,7 @@
   // ---------------------------------------------------------------------------
   // 诊断记录：让测试和玩家自己都看得到同步到底做到哪一步
   const diag = window.__mcCloudDiag = window.__mcCloudDiag || { runs: [] };
+  window.__mcAutoCloudSync = autoCloudSync;   // 2026-12-15：嵌入分支（小遊戲 → 我的世界）都要自動備份
   async function autoCloudSync(g) {
     const rec = { at: Date.now(), logged: false, hasCloudSave: (typeof CloudSave !== 'undefined'), hasDB: (typeof DB !== 'undefined'), result: null };
     try {

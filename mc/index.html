@@ -492,6 +492,9 @@ else{W.addEventListener("load",arm,false);}
 
   document.body.classList.add('embed');
   if (qs.indexOf('noback=1') >= 0) document.body.classList.add('noback');
+  /* 2026-12-15：直接開 ?embed=1&new=1（小遊戲 → 我的世界 → 建立新世界／建立新世界（多人））時，
+     game.js 的 autostart.js 會攔截 startTitle 自動進世界（唔係多帶 new=1 只係創一次）；
+     但唔帶 world= 時 createWorld 建新世界個路同 autostart 一樣。呢度為 ?open= 分支以外加多一個「直接開新世界」唔重覆。 */
 
   /* ═══ v1.39.16：從班級聊天室直接進指定存檔 ═══
      外面點了某個存檔 → ?world=世界id → 這裡等 game 初始化完成，
@@ -556,6 +559,10 @@ else{W.addEventListener("load",arm,false);}
           }
           var boot = document.getElementById('boot');
           if (boot) boot.style.display = 'none';
+          /* 2026-12-15 關鍵修復：embedding 分支（小遊戲 → 我的世界）之前直接 loadWorld/createWorld，
+             繞過咗 autostart.js 嘅 autoCloudSync，所以手機玩咗嘅存檔從未上傳雲端 → 電腦永遠看不到。
+             呢度補叫一次，令同一帳號喺任何裝置都見到同一份存檔。 */
+          try { if (window.__mcAutoCloudSync) window.__mcAutoCloudSync(window.game); } catch (e) { console.warn('[embed] 雲端同步', e); }
           /* 2026-12-15：開成多人世界 —— 進到世界之後自動開本地 P2P 房（房主），
              同學喺「我的世界」存檔列表見到「有人開咗遊戲」就會有入口。 */
           if (window.__mcWantMulti) {

@@ -14,16 +14,30 @@ const DB = {
   open() {
     return new Promise((res) => {
       const fallback = () => { this.backend = LS.ok ? 'local' : 'memory'; res(false); };
-      let req;
-      try { req = indexedDB.open('mc-js-clone', 1); } catch (e) { fallback(); return; }
-      req.onupgradeneeded = () => {
-        const db = req.result;
+      const ensure = (db) => (db.objectStoreNames.contains('worlds') && db.objectStoreNames.contains('chunks'));
+      const create = (db) => {
         if (!db.objectStoreNames.contains('worlds')) db.createObjectStore('worlds', { keyPath: 'id' });
         if (!db.objectStoreNames.contains('chunks')) db.createObjectStore('chunks');
       };
-      req.onsuccess = () => { this.db = req.result; this.ok = true; this.backend = 'idb'; res(true); };
-      req.onerror = fallback;
-      req.onblocked = fallback;
+      let bumped = 0;
+      const openV = (ver) => {
+        let req;
+        try { req = ver ? indexedDB.open('mc-js-clone', ver) : indexedDB.open('mc-js-clone'); } catch (e) { fallback(); return; }
+        req.onupgradeneeded = () => { create(req.result); };
+        req.onsuccess = () => {
+          const db = req.result;
+          if (ensure(db)) { this.db = db; this.ok = true; this.backend = 'idb'; res(true); return; }
+          /* 2026-12-15：電腦上舊 mc-js-clone DB 冇 worlds/chunks store（例如更早版本建咗空庫）→
+             開到但 tx 會 throw「object stores was not found」。升一個 version 再建回兩個 store
+             （最多試 3 次，唔好無限 recursion）。 */
+          const next = db.version + 1; try { db.close(); } catch (e) { }
+          if (++bumped > 3) { fallback(); return; }
+          openV(next);
+        };
+        req.onerror = fallback;
+        req.onblocked = fallback;
+      };
+      openV(0);
     });
   },
   tx(store, mode, fn) {
