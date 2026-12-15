@@ -582,7 +582,38 @@ else{W.addEventListener("load",arm,false);}
   /* 主題同步：父頁面開頁面時會先推一次，之後用家切換也會再推 */
   window.addEventListener('message', function(ev){
     var d = ev && ev.data;
-    if (!d || d.type !== 'theme') return;
+    if (!d) return;
+    /* 2026-12-15：班级聊天室设置里的「多人游戏」按钮：
+       - mcShowTitle：跳出当前世界回到标题页（= 单机世界的「返回」）
+       - mcJoinCode：直接从外部带邀请码进来，用 P2P 本地房间逻辑加入 */
+    if (d.type === 'mcShowTitle') {
+      try { if (window.game) { if (window.game.net) { window.game.leaveServer(); } else { window.game.quitToTitle(); } } } catch (e) {}
+      return;
+    }
+    if (d.type === 'mcJoinCode' && d.code) {
+      try { if (window.game && typeof joinLocalRoom === 'function') { joinLocalRoom(window.game, String(d.code).toUpperCase().replace(/[^A-Z0-9]/g, ''), null); } } catch (e) {}
+      return;
+    }
+    /* 班级聊天室设置页的两个入口：直接开「多人游戏」（LocalPlayScreen）或「云端存档」页。
+       自动进游戏的流程（autostart.js）会先把 state 由 boot → loading → play，
+       等到「标题」状态（state==='title'）先开 — 否则游戏还在 loading，ui.open 会被主循环覆盖。 */
+    if (d.type === 'mcOpenMultiplayer' || d.type === 'mcOpenCloudSave') {
+      var tries = 0;
+      (function waitG(){
+        if (!window.game || window.game.state === 'boot' || window.game.state === 'loading') { if (++tries < 400) return setTimeout(waitG, 100); }
+        try {
+          if (d.type === 'mcOpenMultiplayer') {
+            window.game.ui.open(new LocalPlayScreen(window.game, null));
+            window.__mcMultiplayerOpened = true;
+          } else {
+            window.game.ui.open(new CloudScreen(window.game, new TitleScreen(window.game)));
+            window.__mcCloudSaveOpened = true;
+          }
+        } catch (e) { console.warn('[mcOpen]', e); }
+      })();
+      return;
+    }
+    if (d.type !== 'theme') return;
     var light = d.theme === 'light';
     document.documentElement.setAttribute('data-mc-theme', light ? 'light' : 'dark');
     /* 只改外框（body 底色）。遊戲畫面本身由它自己的渲染邏輯處理，

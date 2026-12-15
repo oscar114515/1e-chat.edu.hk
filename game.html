@@ -1381,7 +1381,15 @@ window.addEventListener('message',e=>{ if(e.data&&e.data.type==='theme') applyGa
 /* 2026-12-06：我的世界的 iframe 按「返回」時會發 closeGames 過來（它自己就是
    game.html 的子頁，不是直接掛在聊天室底下），所以在這裡接住、拆掉覆蓋層。 */
 window.addEventListener('message',e=>{
-  if(!e.data||e.data.type!=='closeGames') return;
+  if(!e.data) return;
+  /* 2026-12-15：班级聊天室设置里的「我的世界 · 多人游戏」→ 先用 postMessage 叫 MC iframe
+     跳去标题页（多人按钮已经掉出游戏画面），再通知聊天室打开多人大厅。 */
+  if(e.data.type==='mcShowTitle'){
+    const mf=document.getElementById('mcFrame');
+    try{ if(mf&&mf.contentWindow) mf.contentWindow.postMessage({type:'mcShowTitle'},'*'); }catch(err){}
+    return;
+  }
+  if(e.data.type!=='closeGames') return;
   const ov=document.getElementById('mcOverlay');
   if(ov) ov.remove();
   const rc=document.getElementById('rcOverlay');
@@ -2095,6 +2103,26 @@ function openRacingRooms(){
 /* 整頁 iframe 的統一外殼：上面一條跟其他小遊戲一樣的 .topbar（返回＋標題），
    下面才是遊戲。返回鍵直接拆掉外殼，回到小遊戲清單，跟其他遊戲的
    data-act="home" 行為一致；不再讓遊戲自己浮一顆返回鍵在畫面上。 */
+/* 2026-12-15：聊天室設定頁 → 開一個「我的世界 · 多人遊戲」iframe，入面自己揀房。
+   照 openMinecraft() 嗰個 embedShell，但唔直接進世界（唔帶 world=/new=），
+   等 MC 載入完成（state 出標題）再 postMessage 叫佢開多人大廳／雲端存檔頁。 */
+function openMinecraftMultiplayerFromSettings(){
+  const _v=(new URLSearchParams(location.search).get('v'))||String(Date.now());
+  let url='mc/index.html?embed=1&noback=1&v='+encodeURIComponent(_v);
+  if(me&&me.username){
+    url+='&u='+encodeURIComponent(me.username);
+    if(me.displayName) url+='&n='+encodeURIComponent(me.displayName);
+  }
+  const f=embedShell('mcOverlay','mcFrame','我的世界 · 多人遊戲',url,'fullscreen; clipboard-write');
+  if(f) f.addEventListener('load',()=>{ try{ f.focus(); }catch(e){} });
+  if(!window._mcThemeHook){
+    window._mcThemeHook=setInterval(()=>{
+      const fr=document.getElementById('mcFrame');
+      if(!fr)return;
+      try{ fr.contentWindow.postMessage({type:'theme',theme:theme},'*'); }catch(e){}
+    },1200);
+  }
+}
 function embedShell(ovId,frameId,title,url,allow){
   let ov=document.getElementById(ovId);
   if(ov) ov.remove();
@@ -2612,6 +2640,58 @@ function openMinecraft(wid){
     },1200);
   }
 }
+
+/* ═══ v1.40.3（2026-12-15）：聊天室設定頁的「我的世界 · 多人遊戲 / 雲端存檔」入口 ═══
+   做法：照 openMinecraft() 開一個 MC iframe；等它載入完成（game 出到標題狀態），
+   再 postMessage 叫 MC iframe 做兩件事之一：
+     · mcOpenMultiplayer → ui.open(new LocalPlayScreen(game, null))（Firebase 信令的 P2P 房）
+     · mcOpenCloudSave   → 回標題頁再開 CloudSavesScreen（雲端存檔頁）
+   用 window.__mcMultiplayerOpened / __mcCloudSaveOpened 回報完成，聊天室嗰邊用嚟 break。 */
+function openMinecraftAction(action){
+  const _v=(new URLSearchParams(location.search).get('v'))||String(Date.now());
+  let url='mc/index.html?embed=1&noback=1&v='+encodeURIComponent(_v);
+  if(me&&me.username){
+    url+='&u='+encodeURIComponent(me.username);
+    if(me.displayName) url+='&n='+encodeURIComponent(me.displayName);
+  }
+  /* 先把 game.html 自己嗰層（小遊戲清單）用 closeSelf() 嘅路關掉，再喺聊天室層直接開 MC iframe：
+     如果留低 gamesOverlay，返回鍵會先撞到聊天室嘅 closeGames handler，一按就成層拆走；
+     而家咁做：按 MC 返回 = 只關 MC，返回班級聊天室。 */
+  try{
+    const top=window.parent&&window.parent!==window?window.parent:null;
+    if(top){
+      window.parent.postMessage({type:'closeGames'},'*');   /* 叫聊天室拆 gamesOverlay */
+      top.__mcOpenFromSettings && top.__mcOpenFromSettings(action);
+    }
+  }catch(e){}
+  return;
+  window.__mcMultiplayerOpened=false; window.__mcCloudSaveOpened=false;
+  if(!f) return;
+  f.addEventListener('load',()=>{ try{ f.focus(); }catch(e){} });
+  const t0=Date.now();
+  const iv=setInterval(()=>{
+    if(!document.getElementById('mcFrame')){ clearInterval(iv); return; }
+    try{ f.contentWindow.postMessage({type:action},'*'); }catch(e){}
+    if(Date.now()-t0>20000) clearInterval(iv);
+  },500);
+  if(!window._mcThemeHook){
+    window._mcThemeHook=setInterval(()=>{
+      const fr=document.getElementById('mcFrame');
+      if(!fr)return;
+      try{ fr.contentWindow.postMessage({type:'theme',theme:theme},'*'); }catch(e){}
+    },1200);
+  }
+}
+window.addEventListener('message',e=>{
+  if(!e.data) return;
+  if(e.data.type==='openMcMultiplayer' || e.data.type==='openMcCloudSave'){
+    /* 先讓 chat.html 那條「關小遊戲」的路做完（chat.html 自己 new 的 iframe 唔會再做），
+       再喺下一拍開 my世界；用 setTimeout 0 避免同一個 tick 內被清走 */
+    window.__mcMsgGot = (window.__mcMsgGot||0)+1;
+    setTimeout(()=>{ try{ openMinecraftAction(e.data.type==='openMcMultiplayer'?'mcOpenMultiplayer':'mcOpenCloudSave'); }catch(x){} }, 60);
+  }
+});
+try{ window.openMinecraftAction=openMinecraftAction; window.openGames=openGames; window.openMinecraft=openMinecraft; window.embedShell=embedShell; window.openMinecraftRooms=openMinecraftRooms; }catch(e){}
 function openGameRooms(gk){
   const g=gameDef(gk);
   if(g&&g.k==='minecraft'){ openMinecraftRooms(); return; }
@@ -14439,6 +14519,7 @@ function paintNetBadge(){
 try{ setInterval(paintNetBadge,1500); paintNetBadge(); }catch(e){}
 
 /* ===== 啟動 ===== */
+window.__mcHooked=true;
 window.addEventListener('message',e=>{ if(e.data&&e.data.type==='setUser'){ localStorage.setItem('game_user',e.data.username||''); if(e.data.username)location.reload(); } });
 loadUser();
 window.addEventListener('beforeunload',()=>{ if(curRoomId&&me){ try{ remove(ref(db,'games/'+curRoomId+'/players/'+me.username)); remove(ref(db,'games/'+curRoomId+'/spectators/'+me.username)); }catch(e){} } });

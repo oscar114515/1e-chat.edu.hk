@@ -69,16 +69,21 @@
   //   - 额度满 → 立刻停，不把剩余存档反复失败
   // 同一个账号在别的设备打开，存档列表就会出现并可直接进去。
   // ---------------------------------------------------------------------------
+  // 诊断记录：让测试和玩家自己都看得到同步到底做到哪一步
+  const diag = window.__mcCloudDiag = window.__mcCloudDiag || { runs: [] };
   async function autoCloudSync(g) {
-    const logged = (typeof MCLogin !== 'undefined' && MCLogin.loggedIn)
-      || (typeof Account !== 'undefined' && Account.loggedIn);
-    if (!logged || typeof CloudSave === 'undefined' || typeof DB === 'undefined') return;
-    // 等世界真正可玩、区块建好再传，避免跟进场初始化抢资源
-    await new Promise(r => setTimeout(r, 6000));
+    const rec = { at: Date.now(), logged: false, hasCloudSave: (typeof CloudSave !== 'undefined'), hasDB: (typeof DB !== 'undefined'), result: null };
     try {
+      const logged = (typeof MCLogin !== 'undefined' && MCLogin.loggedIn)
+        || (typeof Account !== 'undefined' && Account.loggedIn);
+      rec.logged = !!logged;
+      diag.runs.push(rec); if (diag.runs.length > 20) diag.runs.shift();
+      if (!logged || typeof CloudSave === 'undefined' || typeof DB === 'undefined') { rec.result = 'skip'; return; }
+      // 等世界真正可玩、区块建好再传，避免跟进场初始化抢资源
+      await new Promise(r => setTimeout(r, 6000));
       const list = await DB.listWorlds();
-      if (!list || !list.length) return;
-      let done = 0, full = 0;
+      if (!list || !list.length) { rec.result = 'no-local-worlds'; return; }
+      let done = 0, full = 0, fail = 0;
       for (const meta of list) {
         if (!meta || !meta.id) continue;
         try {
@@ -86,12 +91,13 @@
           const r = await CloudSave.sync(meta, { force: firstTime, game: g });
           if (r && r.full) { full++; console.warn('[云存档] 空间已满，停止备份余下存档', r); break; }
           if (r && (r.ok || r.upToDate)) done++;
-          else if (r && r.skipped) break;
-          else console.warn('[云存档] 备份未成功', meta.id, r);
-        } catch (e) { console.warn('[云存档] 备份出错', meta.id, e); }
+          else if (r && r.skipped) { rec.result = 'skipped'; break; }
+          else { fail++; console.warn('[云存档] 备份未成功', meta.id, r); }
+        } catch (e) { fail++; console.warn('[云存档] 备份出错', meta.id, e); }
       }
-      console.log('[云存档] 自动备份完成：' + done + '/' + list.length + ' 个存档' + (full ? '（空间已满）' : ''));
-    } catch (e) { console.warn('[云存档] 自动备份出错', e); }
+      rec.result = 'done ' + done + '/' + list.length + (full ? ' full' : '') + (fail ? ' fail ' + fail : '');
+      console.log('[云存档] 自动备份完成：' + done + '/' + list.length + ' 个存档' + (full ? '（空间已满）' : '') + (fail ? '（失败 ' + fail + '）' : ''));
+    } catch (e) { rec.result = 'error: ' + (e && e.message || e); console.warn('[云存档] 自动备份出错', e); }
   }
 
   Game.prototype.autoEnterWorld = async function () {
@@ -118,12 +124,20 @@
           const c = await CloudSave.list();
           if (c && c.worlds && c.worlds.length) {
             // 云端有而本机没有：直接下载第一份，不用玩家自己去标题屏幕找
-            try {
-              await CloudSave.download(c.worlds[0].id);
-              const ok = await g.loadWorld(c.worlds[0].id);
-              if (ok) { autoCloudSync(g); return; }
-            } catch (e) { console.warn('[云存档] 自动下载失败', e); }
-            origTitle.call(g, false);
+            let downloaded = false;
+            for (const w of c.worlds) {
+              try {
+                await CloudSave.download(w.id);
+                const ok = await g.loadWorld(w.id);
+                if (ok) { autoCloudSync(g); downloaded = true; break; }
+              } catch (e) { console.warn('[云存档] 自动下载失败', w.id, e); }
+            }
+            if (!downloaded) {
+              // 云端有但全部下载／载入失败：退回标题屏之前至少在同一画面提示，
+              // 不要只把玩家弹回标题屏当作「什么都没有发生」。
+              try { g.ui.message('云端存档下载失败，请返回后点击「云端存档」重试', '#FF5555'); } catch (e) { }
+              origTitle.call(g, false);
+            }
             return;
           }
         } catch (e) { }

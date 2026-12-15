@@ -108,15 +108,16 @@ class TitleScreen extends MenuScreen {
       ];
       return;
     }
+    // 本地版（v1.40.3）：多人游戏入口改到班级聊天室的「设置 > 我的世界」，
+    // 标题画面不再放「多人游戏」按钮（用户明说：多人游戏不该在游戏里面）。
     this.widgets = [
       { x: cx - 100, y: l, w: 200, h: 20, label: '单人游戏', onClick: () => singleGate(g, () => g.ui.open(new WorldListScreen(g)), this) },
-      { x: cx - 100, y: l + 24, w: 200, h: 20, label: '多人游戏', onClick: () => { g.ui.hideInput && g.ui.hideInput(); g.ui.open(new LocalPlayScreen(g, this)); }, tip: ['和朋友一起玩：自己开一个房间，或者输入朋友的邀请码'] },
-      { x: cx - 100, y: l + 48, w: 98, h: 20, label: '皮肤和披风', gold: true, tip: ['换皮肤（也可以用正版玩家的皮肤）、穿上原创披风'], onClick: () => g.ui.open(new WardrobeScreen(g, this)) },
-      { x: cx + 2, y: l + 48, w: 98, h: 20, label: '反馈问题', tip: ['遇到 bug、卡顿，或者有建议，发给我们'], onClick: () => g.ui.open(new FeedbackScreen(g, this, null)) },
-      { x: cx - 124, y: l + 84, w: 20, h: 20, icon: 'icon_language', tip: ['游戏说明'], onClick: () => g.ui.open(new HelpScreen(g, this)) },
-      { x: cx - 100, y: l + 84, w: 98, h: 20, label: '选项…', onClick: () => g.ui.open(new OptionsScreen(g, this)) },
-      { x: cx + 2, y: l + 84, w: 98, h: 20, label: '退出游戏', onClick: () => quitGame(g) },
-      { x: cx + 104, y: l + 84, w: 20, h: 20, icon: 'icon_accessibility', tip: ['全屏'], onClick: () => toggleFullscreen() },
+      { x: cx - 100, y: l + 24, w: 98, h: 20, label: '皮肤和披风', gold: true, tip: ['换皮肤（也可以用正版玩家的皮肤）、穿上原创披风'], onClick: () => g.ui.open(new WardrobeScreen(g, this)) },
+      { x: cx + 2, y: l + 24, w: 98, h: 20, label: '反馈问题', tip: ['遇到 bug、卡顿，或者有建议，发给我们'], onClick: () => g.ui.open(new FeedbackScreen(g, this, null)) },
+      { x: cx - 124, y: l + 60, w: 20, h: 20, icon: 'icon_language', tip: ['游戏说明'], onClick: () => g.ui.open(new HelpScreen(g, this)) },
+      { x: cx - 100, y: l + 60, w: 98, h: 20, label: '选项…', onClick: () => g.ui.open(new OptionsScreen(g, this)) },
+      { x: cx + 2, y: l + 60, w: 98, h: 20, label: '退出游戏', onClick: () => quitGame(g) },
+      { x: cx + 104, y: l + 60, w: 20, h: 20, icon: 'icon_accessibility', tip: ['全屏'], onClick: () => toggleFullscreen() },
       // 模组中心入口已移除（2026-12-14 用户要求：我的世界不要那些模组的东西）
     ];
     // the account (top left) and, until everything is unlocked, the way to unlock it (top right)
