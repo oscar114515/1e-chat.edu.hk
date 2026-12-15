@@ -59,26 +59,39 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 云端自动同步（2026-12-14）
+  // 云端自动同步（2026-12-14 建立，2026-12-15 改成「备份全部存档」）
   // 实测发现：原本「退出世界时上传」的钩子在这套自动进游戏的流程里没有触发，
-  // 云端 mcCloud 一直是空的 —— 手机玩得到（本机存档），电脑却看不到（云端没有）。
-  // 因此在「进入世界成功后」补一次强制同步：整个世界上传到 Firebase，
-  // 同一个账号在别的设备打开就能在存档列表看到并下载。
-  // 只上传、不下载：下载仍由存档列表的「更新 / 下载」按钮处理，避免覆盖本机的新改动。
+  // 云端 mcCloud 一直是空的 —— 手机玩得到（本机 8 个存档），电脑却一个都看不到。
+  // 2026-12-14 的修复只传「当前进入的那一个」，另外 7 个仍留在手机上，不够。
+  // 现在改成：进入世界后把本机所有存档依次备份到 Firebase。
+  //   - 没传过的（meta.cloud 没有 rev）→ force 全量传一次
+  //   - 传过的 → 只补增量，不每次重传整个世界，省流量也省 100MB 免费额度
+  //   - 额度满 → 立刻停，不把剩余存档反复失败
+  // 同一个账号在别的设备打开，存档列表就会出现并可直接进去。
   // ---------------------------------------------------------------------------
-  function autoCloudSync(g) {
+  async function autoCloudSync(g) {
     const logged = (typeof MCLogin !== 'undefined' && MCLogin.loggedIn)
       || (typeof Account !== 'undefined' && Account.loggedIn);
-    if (!logged || typeof CloudSave === 'undefined' || !g.worldMeta) return;
-    setTimeout(async () => {
-      try {
-        // 等世界真正可玩、区块都建好再传；force:true 保证第一次就把整个世界送上去
-        if (g.state !== 'play' || !g.worldMeta) return;
-        const r = await CloudSave.sync(g.worldMeta, { force: true, game: g });
-        if (r && r.ok) console.log('[云存档] 已自动上传', r.sent, '个区块');
-        else console.warn('[云存档] 自动上传未成功', r);
-      } catch (e) { console.warn('[云存档] 自动上传出错', e); }
-    }, 6000);
+    if (!logged || typeof CloudSave === 'undefined' || typeof DB === 'undefined') return;
+    // 等世界真正可玩、区块建好再传，避免跟进场初始化抢资源
+    await new Promise(r => setTimeout(r, 6000));
+    try {
+      const list = await DB.listWorlds();
+      if (!list || !list.length) return;
+      let done = 0, full = 0;
+      for (const meta of list) {
+        if (!meta || !meta.id) continue;
+        try {
+          const firstTime = !(meta.cloud && meta.cloud.rev);
+          const r = await CloudSave.sync(meta, { force: firstTime, game: g });
+          if (r && r.full) { full++; console.warn('[云存档] 空间已满，停止备份余下存档', r); break; }
+          if (r && (r.ok || r.upToDate)) done++;
+          else if (r && r.skipped) break;
+          else console.warn('[云存档] 备份未成功', meta.id, r);
+        } catch (e) { console.warn('[云存档] 备份出错', meta.id, e); }
+      }
+      console.log('[云存档] 自动备份完成：' + done + '/' + list.length + ' 个存档' + (full ? '（空间已满）' : ''));
+    } catch (e) { console.warn('[云存档] 自动备份出错', e); }
   }
 
   Game.prototype.autoEnterWorld = async function () {
