@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-RJLDAR7r4we6Ug96gFAwFUhi1WtxHTBO4UcpgSFjpys=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com https://challenges.cloudflare.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://oscar-nas.taila1f9c2.ts.net:8443 https://*.firebasedatabase.app wss://*.firebasedatabase.app https://challenges.cloudflare.com https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com https://challenges.cloudflare.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-176T9SugjmsbA6e6UwkmLSB2YfTogUUWi2SRCqADY0w=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com https://challenges.cloudflare.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://oscar-nas.taila1f9c2.ts.net:8443 https://*.firebasedatabase.app wss://*.firebasedatabase.app https://challenges.cloudflare.com https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com https://challenges.cloudflare.com;worker-src 'self' blob:">
 <!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
 <link rel="stylesheet" href="fa/fa.css">
 <!-- PWA：加到主畫面後全屏運行，離線可開 -->
@@ -4398,7 +4398,7 @@ import { getAuth, signInWithPopup, GoogleAuthProvider, signOut } from "https://w
 const firebaseConfig={apiKey:"AIzaSyCO0QP8S01jrmSeTWg2_UxOwDM4jsFya0o",authDomain:"e-fb-a5b1d.firebaseapp.com",databaseURL:"https://e-fb-a5b1d-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"e-fb-a5b1d",storageBucket:"e-fb-a5b1d.firebasestorage.app",messagingSenderId:"88151080220",appId:"1:88151080220:web:f524696c3cac1618d68ed9"};
 const app=initializeApp(firebaseConfig);const db=getDatabase(app);
 const auth=getAuth(app);   // v1.40：外部登入用（RTDB 仍用原本的 db）
-const CURRENT_VERSION='v1.40.3';   // v1.40.3：長按語音→語音轉文字、長按英文→翻譯成中文（NAS 本機模型）；群聊也支援長按選單。
+const CURRENT_VERSION='v1.40.3';   // v1.40.3：長按語音→語音轉文字、長按英文→翻譯（NAS 常駐模型，繁體中文）；群聊也支援長按選單。
 /** 標題與登入頁的版本號一律跟著 CURRENT_VERSION，不要寫死在 HTML（以前就是這樣停在 v1.21）。 */
 function syncVersionText(){
   try{
@@ -7950,7 +7950,7 @@ function openMsgMenu(msgId){
   if(!m.deleted) rows+=`<button class="mm-btn" data-mm="quote">引用回覆</button>`;
   if(m.text&&String(m.text).trim()) rows+=`<button class="mm-btn" data-mm="copyText">複製文字</button>`;
   if(m.type==='voice'&&m.audioUrl&&!m.deleted) rows+=`<button class="mm-btn" data-mm="voiceToText">語音轉文字</button>`;
-  if(m.text&&String(m.text).trim()&&!m.deleted&&_looksEnglish(m.text)) rows+=`<button class="mm-btn" data-mm="translateZh">翻譯成中文</button>`;
+  if(m.text&&String(m.text).trim()&&!m.deleted&&_looksEnglish(m.text)) rows+=`<button class="mm-btn" data-mm="translateZh">翻譯</button>`;
   if(m.text&&String(m.text).trim().length>=6&&!m.deleted) rows+=`<button class="mm-btn" data-mm="quoteIt">標為金句</button>`;
   if(isMe&&!isAI&&!m.deleted&&(Date.now()-(m.createdAt||0)<120000)) rows+=`<button class="mm-btn" data-mm="recall">撤回這則（2 分鐘內）</button>`;
   if(!isMe&&!isAI)rows+=`<button class="mm-btn" data-mm="follow">${myFollows[m.username]?'取消關注此同學':'關注此同學'}</button>`;
@@ -7992,7 +7992,7 @@ function closeMsgMenu(){ const el=document.getElementById('msgMenu'); if(el)el.r
 
 /* ═══ v1.40.3 長按訊息：語音轉文字 / 英文翻譯（仿微信；NAS 本地模型） ═══════════
    語音：長按語音訊息 → 選單「語音轉文字」→ 氣泡下方顯示辨識文字。
-   英文：長按英文文字訊息 → 選單「翻譯成中文」→ 氣泡下方顯示譯文。
+   英文：長按英文文字訊息 → 選單「翻譯」→ 氣泡下方顯示譯文（繁體中文，HY-MT 規範提示詞）。
    音訊在瀏覽器內用 Web Audio 轉成 16k 單聲道 16-bit WAV 再上傳，
    因為 NAS 沒有 ffmpeg，SenseVoice 只吃這個格式。 */
 const MODEL_API_BASE='https://oscar-nas.taila1f9c2.ts.net:8443';
@@ -8016,7 +8016,7 @@ function _aiExtraHTML(m){
   }
   const t=_aiTr[m.id];
   if(t){
-    if(t.state==='loading')h+=`<div class="ai-extra loading"><span class="ai-tag">翻譯中</span><span class="ai-tx">正在翻譯成中文…</span></div>`;
+    if(t.state==='loading')h+=`<div class="ai-extra loading"><span class="ai-tag">翻譯</span><span class="ai-tx">正在翻譯…</span></div>`;
     else if(t.state==='err')h+=`<div class="ai-extra err"><span class="ai-tag">翻譯</span><span class="ai-tx">${escapeHtml(t.text||'翻譯失敗')}</span></div>`;
     else h+=`<div class="ai-extra"><span class="ai-tag">翻譯</span><span class="ai-tx">${escapeHtml(t.text||'')}</span></div>`;
   }
@@ -8113,7 +8113,7 @@ function openGroupMsgMenu(msgId){
   const old=document.getElementById('msgMenu');if(old)old.remove();
   let rows='';
   if(m.type==='voice'&&m.audioUrl)rows+=`<button class="mm-btn" data-gmm="voiceToText">語音轉文字</button>`;
-  if(m.text&&String(m.text).trim()&&_looksEnglish(m.text))rows+=`<button class="mm-btn" data-gmm="translateZh">翻譯成中文</button>`;
+  if(m.text&&String(m.text).trim()&&_looksEnglish(m.text))rows+=`<button class="mm-btn" data-gmm="translateZh">翻譯</button>`;
   if(m.text&&String(m.text).trim())rows+=`<button class="mm-btn" data-gmm="copyText">複製文字</button>`;
   rows+=`<button class="mm-btn ghost" data-gmm="close">關閉</button>`;
   const div=document.createElement('div');
@@ -15563,8 +15563,8 @@ function closeTrailMap(){
 const VERSION_HISTORY=[
 {ver:'v1.40.3',date:'2026-12-15',changes:[
 '【功能】語音轉文字：長按（電腦右鍵）別人的語音訊息，選單多一個「語音轉文字」，點了之後在該語音氣泡正下方顯示辨識文字（本機 NAS 的 SenseVoice 模型辨識，中英混說都可以，不經第三方）',
-'【功能】翻譯成中文：長按英文句子，選單多一個「翻譯成中文」，氣泡下方直接顯示中文翻譯（本機 NAS 的 HY-MT 翻譯模型，長句自動分段）',
-'【功能】群聊、私人對話的訊息也可以用長按選單（複製文字／語音轉文字／翻譯成中文）；長按之後放開手指不會誤觸刪除訊息或誤播語音',
+'【功能】翻譯：長按英文句子，選單多一個「翻譯」，氣泡下方直接顯示繁體中文翻譯（本機 NAS 的 HY-MT 翻譯模型，長句自動分段）',
+'【功能】群聊、私人對話的訊息也可以用長按選單（複製文字／語音轉文字／翻譯）；長按之後放開手指不會誤觸刪除訊息或誤播語音',
 ]},
 {ver:'v1.40.2',date:'2026-12-11',changes:[
 '【修正】每日簽到、確認框那張小白卡在手機上會跑到右下角、右邊被切掉一半：新動效層的彈簧把卡片自身的置中位移一併抹掉，改成專用的置中彈簧，卡片回到螢幕正中',
