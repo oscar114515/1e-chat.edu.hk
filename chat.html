@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-YHNuSRFch2YGgmbgAYGKboUnvfdOPHh/Pdpi0byhN+0=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-RJLDAR7r4we6Ug96gFAwFUhi1WtxHTBO4UcpgSFjpys=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com https://challenges.cloudflare.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://oscar-nas.taila1f9c2.ts.net:8443 https://*.firebasedatabase.app wss://*.firebasedatabase.app https://challenges.cloudflare.com https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com https://challenges.cloudflare.com;worker-src 'self' blob:">
 <!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
 <link rel="stylesheet" href="fa/fa.css">
 <!-- PWA：加到主畫面後全屏運行，離線可開 -->
@@ -952,6 +952,19 @@ html.font-sys body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Ping
 #loginCard .sub{font-size:13px;text-align:center;color:var(--text-sub);margin-bottom:20px}
 .top-controls{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
 .lang-select{padding:6px 10px;border-radius:var(--r-1);border:1px solid var(--border-strong);background:var(--bg-input);color:var(--text-main);font-size:12px;font-family:inherit;outline:none;cursor:pointer}
+/* Cloudflare Turnstile 人機驗證（登入頁） */
+.cf-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;margin:16px 0 4px;min-height:72px}
+.cf-box #cfWidget{display:flex;justify-content:center;max-width:100%;overflow:hidden;border-radius:6px;transition:box-shadow var(--dur-1)}
+.cf-box.ok #cfWidget{box-shadow:0 0 0 2px rgba(34,197,94,.4)}
+.cf-hint{font-size:11.5px;line-height:1.4;color:var(--text-muted);text-align:center;letter-spacing:.2px}
+.cf-box.ok .cf-hint{color:#22c55e}
+.cf-box.shake{animation:cfShake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes cfShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-3px)}40%,60%{transform:translateX(3px)}}
+body.ui-m3 .cf-box{margin:18px 0 10px;min-height:76px}
+body.ui-m3 .cf-hint{font-size:12px;font-weight:500}
+body.ui-m3 .cf-box.ok #cfWidget{box-shadow:0 0 0 2px rgba(34,197,94,.45)}
+@media (max-width:360px){.cf-box{margin:10px 0 0;min-height:62px;gap:5px}.cf-hint{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.cf-box.shake{animation:none}}
 #loginBtn{width:100%;padding:13px;border:none;border-radius:var(--r-1);background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
 #loginBtn:disabled{opacity:.6}
 #loginError{color:var(--danger);font-size:13px;text-align:center;min-height:18px;margin-bottom:8px;white-space:pre-wrap}
@@ -1137,6 +1150,12 @@ body.ui-m3 .prov-btn:hover{background:rgba(148,163,184,.1)}
 .bubble .voice-msg .vp>div{height:100%;width:0;background:#fff;transition:width var(--dur-1)}
 .bubble .voice-msg .vd{width:8px;height:8px;border-radius:50%;background:#f87171;flex-shrink:0}
 .bubble .voice-msg.played .vd{display:none}
+/* v1.40.3 語音轉文字 / 英文翻譯：長按選單 → 氣泡下方顯示結果（仿微信） */
+.msg .ai-extra{display:inline-flex;align-items:flex-start;gap:6px;max-width:100%;margin-top:4px;padding:6px 10px;border-radius:10px;background:rgba(148,163,184,.16);border:1px solid rgba(148,163,184,.24);color:var(--text-main,#1f2937);font-size:12.5px;line-height:1.5;word-break:break-word;white-space:pre-wrap}
+.msg .ai-extra.loading{color:var(--text-sub,#64748b)}
+.msg .ai-extra.err{color:var(--warn-tx,#dc2626)}
+.msg .ai-extra .ai-tag{flex:0 0 auto;font-size:10.5px;font-weight:700;opacity:.65;padding-top:1px;white-space:nowrap}
+.msg .ai-extra .ai-tx{min-width:0;white-space:pre-wrap}
 .bubble .loc-msg{cursor:pointer;max-width:100%}
 .bubble .loc-msg .lm-map{position:relative;width:220px;max-width:100%;aspect-ratio:220/150;height:auto;
   border-radius:var(--r-1);overflow:hidden;background:#222;margin-bottom:6px}
@@ -4237,6 +4256,10 @@ body.ui-apple .gcard .gcard{border-radius:calc(var(--r-3) - 4px)}
     <div id="loginError"></div>
     <div class="lg-field"><label class="lg-label" id="lgUserLabel" for="loginUsername">帳號</label><input class="lg-input" id="loginUsername" placeholder="例如 1e14" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
     <div class="lg-field"><label class="lg-label" id="lgPassLabel" for="loginPassword">密碼</label><input class="lg-input" id="loginPassword" type="password" placeholder="請輸入密碼" autocomplete="current-password"></div>
+    <div id="cfBox" class="cf-box">
+      <div id="cfWidget"></div>
+      <div id="cfHint" class="cf-hint">請先完成人機驗證</div>
+    </div>
     <button id="loginBtn" data-action="login">登入</button>
     <button id="pairLoginBtn" data-action="openPairLogin">用手機掃碼登入</button>
     <div id="providerLogin" class="hidden">
@@ -4375,7 +4398,7 @@ import { getAuth, signInWithPopup, GoogleAuthProvider, signOut } from "https://w
 const firebaseConfig={apiKey:"AIzaSyCO0QP8S01jrmSeTWg2_UxOwDM4jsFya0o",authDomain:"e-fb-a5b1d.firebaseapp.com",databaseURL:"https://e-fb-a5b1d-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"e-fb-a5b1d",storageBucket:"e-fb-a5b1d.firebasestorage.app",messagingSenderId:"88151080220",appId:"1:88151080220:web:f524696c3cac1618d68ed9"};
 const app=initializeApp(firebaseConfig);const db=getDatabase(app);
 const auth=getAuth(app);   // v1.40：外部登入用（RTDB 仍用原本的 db）
-const CURRENT_VERSION='v1.40.2';   // v1.40.2：修手機上簽到卡跑到右下角、短屏登入頁頂部被切。
+const CURRENT_VERSION='v1.40.3';   // v1.40.3：長按語音→語音轉文字、長按英文→翻譯成中文（NAS 本機模型）；群聊也支援長按選單。
 /** 標題與登入頁的版本號一律跟著 CURRENT_VERSION，不要寫死在 HTML（以前就是這樣停在 v1.21）。 */
 function syncVersionText(){
   try{
@@ -5852,6 +5875,83 @@ async function openProvidersPage(){
   html+='<div style="font-size:11.5px;color:var(--text-muted);margin-top:12px;line-height:1.6">同一個 Google 帳號只能綁定一個班級帳號；解除後可以改綁其他帳號。</div>';
   openPage({title:'登入方式',bodyHTML:html,key:'providers'});
 }
+/* ══ Cloudflare Turnstile 人機驗證（登入頁）════════════════════════════
+   Site Key 是公開的，放前端無妨；Secret Key 絕對不可以進這個檔（本倉庫是公開的）。
+   Secret 只用在 Cloudflare Worker 的驗證端點，見 _cf/turnstile-worker.js。
+   CF_VERIFY_ENDPOINT 留空時，前端只做到「未完成驗證就不送出登入請求」這層門檻，
+   純前端阻擋、可被繞過；要擋住直接打 API 的腳本，必須填上 Worker 位址。 */
+const CF_SITEKEY='1x00000000000000000000AA';  /* TODO: 換成自己 Widget 的 Site Key；留空 = 整站不啟用驗證 */
+const CF_VERIFY_ENDPOINT='';                  /* TODO: 填 Worker 位址，例如 https://xxx.workers.dev/verify */
+let cfToken='',cfWidgetId=null,cfReady=false,cfLoadFailed=false;
+
+function initTurnstile(){
+  /* 沒填 Site Key 就整套跳過：寧可沒有驗證，也不可以因為漏填把全班鎖在門外 */
+  if(!CF_SITEKEY){
+    cfReady=true;
+    const b=document.getElementById('cfBox'); if(b) b.style.display='none';
+    return;
+  }
+  const host=document.getElementById('cfWidget'); if(!host) return;
+  if(window.turnstile){ cfRender(); return; }
+  const s=document.createElement('script');
+  s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  s.async=true;s.defer=true;
+  s.onload=cfRender;
+  s.onerror=function(){
+    /* 驗證服務自己掛了，不能把全班鎖在門外：放行，但標記出來以便統計 */
+    cfLoadFailed=true;cfReady=true;
+    const h=document.getElementById('cfHint');
+    if(h){h.textContent='人機驗證暫時無法載入，已放行';h.dataset.off='1'}
+  };
+  document.head.appendChild(s);
+}
+function cfRender(){
+  const host=document.getElementById('cfWidget'); if(!host||!window.turnstile) return;
+  try{
+    cfWidgetId=window.turnstile.render(host,{
+      sitekey:CF_SITEKEY,
+      theme:(theme==='light'?'light':'dark'),
+      language:(lang==='en'?'en':(lang==='zh-Hans'?'zh-cn':'zh-tw')),
+      size:(window.innerWidth<340?'compact':'flexible'),
+      callback:function(t){
+        cfToken=t;cfReady=true;
+        const b=document.getElementById('cfBox'),h=document.getElementById('cfHint');
+        if(b)b.classList.add('ok');
+        if(h)h.textContent='驗證通過';
+        /* 只清掉驗證相關的提示，別把「密碼錯誤」這類訊息一併抹掉 */
+        if(loginError&&/人機驗證/.test(loginError.textContent))loginError.textContent='';
+      },
+      'expired-callback':function(){cfToken='';cfReady=false;cfHintReset()},
+      'error-callback':function(){cfToken='';cfReady=false;cfHintReset()}
+    });
+  }catch(e){console.warn('turnstile render failed',e)}
+}
+function cfHintReset(){
+  const b=document.getElementById('cfBox'),h=document.getElementById('cfHint');
+  if(b)b.classList.remove('ok');
+  if(h&&!h.dataset.off)h.textContent='請先完成人機驗證';
+}
+function cfReset(){
+  cfToken='';cfReady=false;cfHintReset();
+  try{if(window.turnstile&&cfWidgetId!==null)window.turnstile.reset(cfWidgetId)}catch(e){}
+}
+function cfNudge(){
+  const b=document.getElementById('cfBox');
+  if(!b)return;
+  b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+  setTimeout(function(){b.classList.remove('shake')},600);
+}
+/* true = 通過。只有填了 Worker 才是真正的伺服器端驗證。 */
+async function cfVerify(){
+  if(!cfToken) return false;
+  if(!CF_VERIFY_ENDPOINT) return true;
+  try{
+    const r=await fetch(CF_VERIFY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:cfToken})});
+    const j=await r.json();
+    return !!(j&&j.success===true);
+  }catch(e){return false}
+}
+
 async function handleLogin(uArg,pArg){
   // uArg / pArg 是「網址登入」帶進來的；一般按登入鈕時不會傳，就讀輸入框
   let u=(uArg!==undefined?String(uArg):loginUsername.value).trim().toLowerCase(),
@@ -5865,6 +5965,24 @@ async function handleLogin(uArg,pArg){
   }catch(e){}
   loginError.textContent='';
   if(!u||!p){loginError.textContent='請輸入帳號與密碼';return;}
+  /* 人機驗證只在「手動輸入帳密」這條路要求。
+     網址直登（?u=&p=）本來就帶著明文密碼、掃碼配對走另一條流程，
+     替它們套驗證只會鎖住老使用者，卻擋不住真正會猜密碼的人。 */
+  if(uArg===undefined){
+    if(!cfReady){
+      loginError.textContent='請先完成人機驗證';
+      cfNudge();
+      return;
+    }
+    loginBtn.disabled=true;loginBtn.textContent='驗證中...';
+    const _cfOk=await cfVerify();
+    if(!_cfOk){
+      loginBtn.disabled=false;loginBtn.textContent='登入';
+      loginError.textContent='人機驗證未通過，請重新驗證';
+      cfReset();
+      return;
+    }
+  }
   loginBtn.disabled=true;loginBtn.textContent='登入中...';
   try{
     const snap=await get(child(ref(db),'users/'+u));
@@ -5890,7 +6008,11 @@ async function handleLogin(uArg,pArg){
     enterChat();
     try{ maybeOpenUrlPair(); }catch(e){}
   }catch(e){ console.error(e);loginError.textContent='登入失敗：'+(e.code||e.message); }
-  finally{loginBtn.disabled=false;loginBtn.textContent='登入';}
+  finally{
+    loginBtn.disabled=false;loginBtn.textContent='登入';
+    /* Turnstile 的 token 一次性，這輪流程走完就作廢，下次登入要重新點 */
+    if(uArg===undefined)cfReset();
+  }
 }
 /* 記錄這次登入的裝置，日後帳號出事查得到（只留最近 10 次） */
 async function recordLoginDevice(){
@@ -5930,6 +6052,7 @@ async function handleLogout(){
   try{[unsubMsg,unsubUsers,unsubPresence,unsubNotices,unsubAllNoticeReads,unsubPendingNotices,unsubRequests,unsubFeedbacks,unsubMyRejections,unsubSystemNotices,unsubThanks,unsubMeta,unsubAIModeMap,unsubMyGroups,unsubGroupMsgs,unsubAIPrivate].forEach(fn=>fn&&fn());}catch(e){}
   closePage();resetPageStack();chatScreen.classList.add('hidden');loginScreen.classList.remove('hidden');
   loginUsername.value='';loginPassword.value='';
+  try{ cfReset(); }catch(e){}   /* 登出後人機驗證要重新做 */
 }
 function enterChat(){
   loginScreen.classList.add('hidden');chatScreen.classList.remove('hidden');
@@ -7826,6 +7949,8 @@ function openMsgMenu(msgId){
   }).join('')}</div>`;
   if(!m.deleted) rows+=`<button class="mm-btn" data-mm="quote">引用回覆</button>`;
   if(m.text&&String(m.text).trim()) rows+=`<button class="mm-btn" data-mm="copyText">複製文字</button>`;
+  if(m.type==='voice'&&m.audioUrl&&!m.deleted) rows+=`<button class="mm-btn" data-mm="voiceToText">語音轉文字</button>`;
+  if(m.text&&String(m.text).trim()&&!m.deleted&&_looksEnglish(m.text)) rows+=`<button class="mm-btn" data-mm="translateZh">翻譯成中文</button>`;
   if(m.text&&String(m.text).trim().length>=6&&!m.deleted) rows+=`<button class="mm-btn" data-mm="quoteIt">標為金句</button>`;
   if(isMe&&!isAI&&!m.deleted&&(Date.now()-(m.createdAt||0)<120000)) rows+=`<button class="mm-btn" data-mm="recall">撤回這則（2 分鐘內）</button>`;
   if(!isMe&&!isAI)rows+=`<button class="mm-btn" data-mm="follow">${myFollows[m.username]?'取消關注此同學':'關注此同學'}</button>`;
@@ -7852,6 +7977,8 @@ function openMsgMenu(msgId){
         try{ navigator.clipboard.writeText(String(m.text||'')).then(function(){showNotif('已複製');},function(){showNotif('複製失敗');}); }catch(e){}
         return;
       }
+      if(a==='voiceToText'){ closeMsgMenu(); try{ transcribeVoice(msgId); }catch(e){} return; }
+      if(a==='translateZh'){ closeMsgMenu(); try{ translateMsg(msgId); }catch(e){} return; }
       if(a==='recall'){ closeMsgMenu(); recallMsg(msgId); return; }
       if(a==='quoteIt'){ closeMsgMenu(); markQuote(msgId); return; }
       if(a==='follow'){ closeMsgMenu(); toggleFollow(m.username); return; }
@@ -7862,6 +7989,149 @@ function openMsgMenu(msgId){
   });
 }
 function closeMsgMenu(){ const el=document.getElementById('msgMenu'); if(el)el.remove(); }
+
+/* ═══ v1.40.3 長按訊息：語音轉文字 / 英文翻譯（仿微信；NAS 本地模型） ═══════════
+   語音：長按語音訊息 → 選單「語音轉文字」→ 氣泡下方顯示辨識文字。
+   英文：長按英文文字訊息 → 選單「翻譯成中文」→ 氣泡下方顯示譯文。
+   音訊在瀏覽器內用 Web Audio 轉成 16k 單聲道 16-bit WAV 再上傳，
+   因為 NAS 沒有 ffmpeg，SenseVoice 只吃這個格式。 */
+const MODEL_API_BASE='https://oscar-nas.taila1f9c2.ts.net:8443';
+const _aiVtt={};     // msgId -> {state:'loading'|'ok'|'err', text, lang}
+const _aiTr={};      // msgId -> {state:'loading'|'ok'|'err', text}
+function _looksEnglish(text){
+  const s=String(text||'');
+  const latin=(s.match(/[A-Za-z]/g)||[]).length;
+  if(latin<3)return false;
+  const cjk=(s.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g)||[]).length;
+  return latin>cjk;
+}
+function _aiExtraHTML(m){
+  if(!m||!m.id)return '';
+  let h='';
+  const v=_aiVtt[m.id];
+  if(v){
+    if(v.state==='loading')h+=`<div class="ai-extra loading"><span class="ai-tag">語音轉文字</span><span class="ai-tx">正在辨識…</span></div>`;
+    else if(v.state==='err')h+=`<div class="ai-extra err"><span class="ai-tag">語音轉文字</span><span class="ai-tx">${escapeHtml(v.text||'轉文字失敗')}</span></div>`;
+    else h+=`<div class="ai-extra"><span class="ai-tag">語音轉文字</span><span class="ai-tx">${escapeHtml(v.text||'')}</span></div>`;
+  }
+  const t=_aiTr[m.id];
+  if(t){
+    if(t.state==='loading')h+=`<div class="ai-extra loading"><span class="ai-tag">翻譯中</span><span class="ai-tx">正在翻譯成中文…</span></div>`;
+    else if(t.state==='err')h+=`<div class="ai-extra err"><span class="ai-tag">翻譯</span><span class="ai-tx">${escapeHtml(t.text||'翻譯失敗')}</span></div>`;
+    else h+=`<div class="ai-extra"><span class="ai-tag">翻譯</span><span class="ai-tx">${escapeHtml(t.text||'')}</span></div>`;
+  }
+  return h;
+}
+function _findMsgForAi(msgId){
+  try{ const m=allMsgs().find(x=>x.id===msgId); if(m)return {m,scope:'main'}; }catch(e){}
+  try{ const g=(typeof currentGroupMsgs!=='undefined'&&currentGroupMsgs||[]).find(x=>String(x.id)===String(msgId)); if(g)return {m:g,scope:'group'}; }catch(e){}
+  return null;
+}
+function _rerenderAi(scope){
+  try{
+    if(scope==='group'&&typeof currentGroupKey!=='undefined'&&currentGroupKey)renderGroupChat(currentGroupKey,myGroups[currentGroupKey]);
+    else render();
+  }catch(e){}
+}
+function _audioBytesToBase64(bytes){
+  let binary='';const chunk=0x8000;
+  for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));
+  return btoa(binary);
+}
+async function _audioToWav16kBase64(dataUrl){
+  let ab;
+  const s=String(dataUrl||'');
+  if(s.startsWith('data:')){
+    const i=s.indexOf(','); if(i<0)throw new Error('音訊格式錯誤');
+    const bin=atob(s.slice(i+1)); const u8=new Uint8Array(bin.length);
+    for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
+    ab=u8.buffer;
+  }else{
+    ab=await (await fetch(s)).arrayBuffer();
+  }
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!AC||!OAC)throw new Error('瀏覽器不支援音訊轉換');
+  const actx=new AC();
+  let decoded;
+  try{ decoded=await actx.decodeAudioData(ab.slice(0)); }
+  finally{ try{actx.close();}catch(e){} }
+  const sr=16000;
+  const len=Math.max(1,Math.ceil(decoded.duration*sr));
+  const off=new OAC(1,len,sr);
+  const src=off.createBufferSource();src.buffer=decoded;src.connect(off.destination);src.start(0);
+  const rendered=await off.startRendering();
+  const ch=rendered.getChannelData(0);
+  const buf=new ArrayBuffer(44+ch.length*2);
+  const dv=new DataView(buf);
+  const wstr=(o,str)=>{for(let i=0;i<str.length;i++)dv.setUint8(o+i,str.charCodeAt(i));};
+  wstr(0,'RIFF');dv.setUint32(4,36+ch.length*2,true);wstr(8,'WAVE');wstr(12,'fmt ');
+  dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);
+  dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);wstr(36,'data');dv.setUint32(40,ch.length*2,true);
+  let o=44;
+  for(let i=0;i<ch.length;i++,o+=2){const s2=Math.max(-1,Math.min(1,ch[i]));dv.setInt16(o,s2<0?s2*0x8000:s2*0x7FFF,true);}
+  return _audioBytesToBase64(new Uint8Array(buf));
+}
+async function transcribeVoice(msgId){
+  const found=_findMsgForAi(msgId);if(!found)return;
+  const m=found.m;
+  if(!m.audioUrl){showNotif('找不到語音');return;}
+  if(_aiVtt[msgId]&&_aiVtt[msgId].state==='loading')return;
+  _aiVtt[msgId]={state:'loading'};
+  _rerenderAi(found.scope);
+  try{
+    const wav=await _audioToWav16kBase64(m.audioUrl);
+    const r=await fetch(MODEL_API_BASE+'/api/asr',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({wav})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));
+    _aiVtt[msgId]={state:'ok',text:j.text||'（沒有辨識到文字）',lang:j.lang||''};
+  }catch(e){
+    _aiVtt[msgId]={state:'err',text:'轉文字失敗：'+(e&&e.message||'網絡錯誤')};
+  }
+  _rerenderAi(found.scope);
+}
+async function translateMsg(msgId){
+  const found=_findMsgForAi(msgId);if(!found)return;
+  const text=String((found.m&&found.m.text)||'').trim();
+  if(!text){showNotif('沒有文字可翻譯');return;}
+  if(_aiTr[msgId]&&_aiTr[msgId].state==='loading')return;
+  _aiTr[msgId]={state:'loading'};
+  _rerenderAi(found.scope);
+  try{
+    const r=await fetch(MODEL_API_BASE+'/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,dir:'en2zh'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));
+    _aiTr[msgId]={state:'ok',text:j.text||''};
+  }catch(e){
+    _aiTr[msgId]={state:'err',text:'翻譯失敗：'+(e&&e.message||'網絡錯誤')};
+  }
+  _rerenderAi(found.scope);
+}
+function openGroupMsgMenu(msgId){
+  const m=(typeof currentGroupMsgs!=='undefined'&&currentGroupMsgs||[]).find(x=>String(x.id)===String(msgId));
+  if(!m)return;
+  const old=document.getElementById('msgMenu');if(old)old.remove();
+  let rows='';
+  if(m.type==='voice'&&m.audioUrl)rows+=`<button class="mm-btn" data-gmm="voiceToText">語音轉文字</button>`;
+  if(m.text&&String(m.text).trim()&&_looksEnglish(m.text))rows+=`<button class="mm-btn" data-gmm="translateZh">翻譯成中文</button>`;
+  if(m.text&&String(m.text).trim())rows+=`<button class="mm-btn" data-gmm="copyText">複製文字</button>`;
+  rows+=`<button class="mm-btn ghost" data-gmm="close">關閉</button>`;
+  const div=document.createElement('div');
+  div.id='msgMenu';
+  div.innerHTML=`<div class="mm-card anim-in-modal"><div class="mm-head">${escapeHtml(m.displayName||m.username)} 的訊息</div>${rows}</div>`;
+  document.body.appendChild(div);
+  div.addEventListener('click',e=>{if(e.target===div)closeMsgMenu();});
+  div.querySelectorAll('[data-gmm]').forEach(b=>{
+    b.onclick=()=>{
+      const a=b.dataset.gmm;
+      if(a==='close'){closeMsgMenu();return;}
+      if(a==='copyText'){closeMsgMenu();try{navigator.clipboard.writeText(String(m.text||'')).then(()=>showNotif('已複製'),()=>showNotif('複製失敗'));}catch(e){}return;}
+      closeMsgMenu();
+      if(a==='voiceToText')transcribeVoice(msgId);
+      if(a==='translateZh')translateMsg(msgId);
+    };
+  });
+}
 
 /* ═══ 表情回應 / 引用回覆 / 撤回 / 快捷回覆 / 打字中 ═══ */
 let allReactions={}, unsubReactions=null, replyToMsg=null, _typingSent=0;
@@ -8251,7 +8521,7 @@ function render(){
       return _sep+`<div class="msg ${isMe?'me':''}" data-msgid="${escAttr(m.id)}"><div class="${avatarCls}" style="background:${isDeletedUser?'#475569':shownColor}" data-action="openUserProfile" data-arg="${escAttr(m.username)}">${avatarHTML(m)}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)} · ${time}</div><div class="bubble" style="background:transparent;border:1px dashed rgba(148,163,184,.4);color:var(--text-muted);font-size:12px;font-style:italic">已撤回一則訊息</div></div></div>`;
     }
     const _bb=(m.type==='sticker'||m.type==='transfer'||m.type==='redpacket')?'transparent':shownColor;
-    return _sep+`<div class="msg ${isMe?'me':''}${_cmp}" data-msgid="${escAttr(m.id)}"><div class="${avatarCls}" style="background:${isDeletedUser?'#475569':shownColor}" data-action="openUserProfile" data-arg="${escAttr(m.username)}">${avatarHTML(m)}</div><div class="bubble-wrap"><div class="meta"><span class="${uvNm.trim()||'nm-none'}">${escapeHtml(m.displayName||m.username)}</span>${uvLvHtml}${uvTitle}${uvMood}${realNameTag}${classTag}${roleTag} · ${time}${deletedTag}${encTag}${aiTag}</div><div class="bubble${m.type==='sticker'?' sticker-bubble':''}${(m.type==='transfer'||m.type==='redpacket')?' card-bubble':''}" style="background:${_bb};--bb:${_bb}">${body}</div>${checkingHtml}${reactionsHTML(m.id)}</div></div>`;
+    return _sep+`<div class="msg ${isMe?'me':''}${_cmp}" data-msgid="${escAttr(m.id)}"><div class="${avatarCls}" style="background:${isDeletedUser?'#475569':shownColor}" data-action="openUserProfile" data-arg="${escAttr(m.username)}">${avatarHTML(m)}</div><div class="bubble-wrap"><div class="meta"><span class="${uvNm.trim()||'nm-none'}">${escapeHtml(m.displayName||m.username)}</span>${uvLvHtml}${uvTitle}${uvMood}${realNameTag}${classTag}${roleTag} · ${time}${deletedTag}${encTag}${aiTag}</div><div class="bubble${m.type==='sticker'?' sticker-bubble':''}${(m.type==='transfer'||m.type==='redpacket')?' card-bubble':''}" style="background:${_bb};--bb:${_bb}">${body}</div>${_aiExtraHTML(m)}${checkingHtml}${reactionsHTML(m.id)}</div></div>`;
   }).join('');
   /* v1.38.5：剛從別的頁面返回聊天室時，位置是刻意還原到原處的，
      不應該立刻被「新訊息自動捲到底」搶走，所以鎖 600ms。 */
@@ -9542,17 +9812,23 @@ function cwUiInit(){
 try{ cwUiInit(); }catch(e){}
 window.__uiKit={spot:cwSpotlight,magnet:cwMagnet,swipe:cwSwipeAll,pull:cwPullRefresh,edge:cwEdgeBack,hover:function(){return cwHoverOK;}};
 
-/* ═══════════ v1.40.1 長按訊息 → 直接彈操作選單（引用／表情／刪除）═══════════ */
+/* ═══════════ v1.40.1 長按訊息 → 操作選單；v1.40.3 群聊／私聊也支援長按 + 右鍵 ═══════════ */
 (function(){
-  let lpTimer=null,lpStart=null,lpMoved=false;
+  let lpTimer=null,lpStart=null,lpMoved=false,lpFired=false;
+  function openFor(m){
+    if(!m)return;
+    if(m.closest('#pcBody'))openGroupMsgMenu(m.dataset.msgid);
+    else openMsgMenu(m.dataset.msgid);
+  }
   document.addEventListener('touchstart',function(e){
     const m=e.target&&e.target.closest&&e.target.closest('.msg[data-msgid]');
     if(!m)return;
-    lpMoved=false;lpStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+    lpMoved=false;lpFired=false;lpStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
     clearTimeout(lpTimer);
     lpTimer=setTimeout(function(){
       if(lpMoved)return;
-      try{ openMsgMenu(m.dataset.msgid); }catch(err){}
+      lpFired=true;
+      try{ openFor(m); }catch(err){}
       lpStart=null;
     },520);
   },{passive:true});
@@ -9561,7 +9837,22 @@ window.__uiKit={spot:cwSpotlight,magnet:cwMagnet,swipe:cwSwipeAll,pull:cwPullRef
     const dx=e.touches[0].clientX-lpStart.x,dy=e.touches[0].clientY-lpStart.y;
     if(Math.abs(dx)>9||Math.abs(dy)>9){lpMoved=true;clearTimeout(lpTimer);}
   },{passive:true});
-  document.addEventListener('touchend',function(){clearTimeout(lpTimer);lpStart=null;},{passive:true});
+  document.addEventListener('touchend',function(){
+    clearTimeout(lpTimer);lpStart=null;
+    if(lpFired){lpFired=false;window.__lpSuppressUntil=Date.now()+350;}
+  },{passive:true});
+  document.addEventListener('touchcancel',function(){clearTimeout(lpTimer);lpStart=null;lpFired=false;},{passive:true});
+  /* 長按後手指離開會補一個 click（播語音／群聊直接刪除），要吞掉 */
+  document.addEventListener('click',function(e){
+    if(Date.now()<(window.__lpSuppressUntil||0)){e.preventDefault();e.stopPropagation();}
+  },true);
+  /* 桌面右鍵同樣開選單 */
+  document.addEventListener('contextmenu',function(e){
+    const m=e.target&&e.target.closest&&e.target.closest('.msg[data-msgid]');
+    if(!m)return;
+    e.preventDefault();
+    try{ openFor(m); }catch(err){}
+  });
 })();
 
 /* ═══════════ v1.40.1 桌面右側資料抽屜（仿 WhatsApp 點頭像開資料頁）═══════════ */
@@ -14546,7 +14837,7 @@ function renderGroupChat(groupKey,g){
         ? '<span class="msg-receipt read" title="已讀">✓✓</span>'
         : '<span class="msg-receipt" title="已送達">✓</span>';
     }
-    return _sep+_unread+`<div class="msg ${isMe?'me':''}${_cmp}" data-msgid="${escAttr(m.id)}"><div class="avatar" style="background:${color}"${avAct}>${av}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)}${gReal} · ${time}${_receipt}</div><div class="bubble" style="background:${color};--bb:${color}">${inner}</div></div></div>`;
+    return _sep+_unread+`<div class="msg ${isMe?'me':''}${_cmp}" data-msgid="${escAttr(m.id)}"><div class="avatar" style="background:${color}"${avAct}>${av}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)}${gReal} · ${time}${_receipt}</div><div class="bubble" style="background:${color};--bb:${color}">${inner}</div>${_aiExtraHTML(m)}</div></div>`;
     }).join('');
     })();
   /* 由群聊跳去私人對話時，同一個 #privateChatScreen 會被重用，
@@ -15270,6 +15561,11 @@ function closeTrailMap(){
    就算連續幾次部署都是修 bug，也只是 v1.38.1、v1.38.2、v1.38.3，不要跳。
    所以下面一版就是一版，不要把同一次部署拆成兩條記錄。 */
 const VERSION_HISTORY=[
+{ver:'v1.40.3',date:'2026-12-15',changes:[
+'【功能】語音轉文字：長按（電腦右鍵）別人的語音訊息，選單多一個「語音轉文字」，點了之後在該語音氣泡正下方顯示辨識文字（本機 NAS 的 SenseVoice 模型辨識，中英混說都可以，不經第三方）',
+'【功能】翻譯成中文：長按英文句子，選單多一個「翻譯成中文」，氣泡下方直接顯示中文翻譯（本機 NAS 的 HY-MT 翻譯模型，長句自動分段）',
+'【功能】群聊、私人對話的訊息也可以用長按選單（複製文字／語音轉文字／翻譯成中文）；長按之後放開手指不會誤觸刪除訊息或誤播語音',
+]},
 {ver:'v1.40.2',date:'2026-12-11',changes:[
 '【修正】每日簽到、確認框那張小白卡在手機上會跑到右下角、右邊被切掉一半：新動效層的彈簧把卡片自身的置中位移一併抹掉，改成專用的置中彈簧，卡片回到螢幕正中',
 '【修正】螢幕較矮時（例如 320×568、360×640、手機橫放）登入頁頂部被切、看不到校徽與帳號欄：改成有空間才置中，空間不夠就由頂部排起並可捲動',
@@ -15944,6 +16240,7 @@ window.addEventListener('load',()=>{ setTimeout(checkVersion,500); });
   applyUiMode();   // v1.40：套用 UI 風格（new=Material You／old=經典），必須最早執行避免閃一下
   tryOpenApp();   // 手機裝了 App 就把這一頁交給 App（失敗就留在這裡）
   renderProviderLogin();   // v1.40：外部登入區塊，未啟用時隱藏
+  initTurnstile();         // v1.41：登入頁 Cloudflare 人機驗證
   await checkVersion();
   // 網址帶了 ?t=<權杖>：一次性登入，優先於帳密與上次留下的 session
   if(urlLoginToken){
