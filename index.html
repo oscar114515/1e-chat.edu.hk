@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-xhPhLJ+CQsjBMKH1YR1YfbSqiCznDCZCOCHbBwgfCHI=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com https://challenges.cloudflare.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://oscar-nas.taila1f9c2.ts.net:8443 https://*.firebasedatabase.app wss://*.firebasedatabase.app https://challenges.cloudflare.com https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com https://challenges.cloudflare.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-b8cvi1lHwsDJMuLk/xf7zSZ4NA0HRI/OORLUdloXPmE=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com https://challenges.cloudflare.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://oscar-nas.taila1f9c2.ts.net:8443 https://*.firebasedatabase.app wss://*.firebasedatabase.app https://challenges.cloudflare.com https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com https://challenges.cloudflare.com;worker-src 'self' blob:">
 <!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
 <link rel="stylesheet" href="fa/fa.css">
 <!-- PWA：加到主畫面後全屏運行，離線可開 -->
@@ -16102,48 +16102,6 @@ async function openAppearancePage(){
   });
 }
 
-/* ═══ v1.40.3：我的世界多人入口搬到「外觀／設定」═══
-   用戶 2026-12-15 明說：「多人游戏不该在游戏里面，应该在我们的设置一下车」。
-   做法：由聊天室開 MC iframe（用現有小遊戲那條路），之後叫 iframe 去標題頁的
-   「多人遊戲」（LocalPlayScreen，Firebase 信令），唔使玩家自己進標題頁搵。
-   雲端存檔同樣由呢度一鍵拉回本機。 */
-function _mcFrameReady(){
-  const f=document.getElementById('mcFrame');
-  return !!(f&&f.contentWindow);
-}
-function _mcPost(msg){
-  const f=document.getElementById('mcFrame');
-  if(f&&f.contentWindow){ try{ f.contentWindow.postMessage(msg,'*'); return true; }catch(e){} }
-  return false;
-}
-/* 2026-12-15：聊天室「外觀／設定」→ 我的世界多人／雲端存檔。
-   以前要玩家先入 MC → 退標題頁 → 搵「多人遊戲」，而家一撳就喺聊天室層直接開 MC iframe
-   （唔經 game.html），入面自己 load 完會 postMessage 叫 MC 開多人頁／雲端存檔頁。 */
-function _mcOpenExt(mode){
-  const old=document.getElementById('mcExtOverlay'); if(old)old.remove();
-  let url='mc/index.html?embed=1&noback=1&open='+(mode==='cloud'?'cloud':'multi')+'&v='+encodeURIComponent(Date.now());
-  if(me&&me.username){ url+='&u='+encodeURIComponent(me.username); if(me.displayName) url+='&n='+encodeURIComponent(me.displayName); }
-  const ov=document.createElement('div');
-  ov.id='mcExtOverlay'; ov.style.cssText='position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column';
-  ov.innerHTML='<div id="mcExtTop" style="flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0b0d14;color:#e5e7eb;font:600 14px/1.2 system-ui,sans-serif">'
-    +'<button id="mcExtBack" style="border:0;background:transparent;color:inherit;cursor:pointer;font-size:18px;line-height:1;padding:2px 6px">‹</button>'
-    +'<span style="flex:1">'+(mode==='cloud'?'我的世界 · 雲端存檔':'我的世界 · 多人遊戲')+'</span></div>'
-    +'<iframe id="mcExtFrame" src="'+escAttr(url)+'" allow="fullscreen; clipboard-write" style="flex:1;width:100%;border:0;background:#000;display:block"></iframe>';
-  document.body.appendChild(ov);
-  const fr=ov.querySelector('#mcExtFrame');
-  ov.querySelector('#mcExtBack').onclick=()=>{ try{ ov.remove(); }catch(e){} };
-  /* MC 自己會按 ?open=multi|cloud 喺標題頁開 LocalPlayScreen／CloudScreen，
-     聊天室這邊只負責顯示 iframe，不用再 postMessage。 */
-  try{ fr.addEventListener('load',()=>{ try{ fr.focus(); }catch(e){} }); }catch(e){}
-}
-async function openMcMultiplayerFromSettings(){
-  if(!me){ showNotif('請先登入'); return; }
-  _mcOpenExt('multi');
-}
-async function openMcCloudSaveFromSettings(){
-  if(!me){ showNotif('請先登入'); return; }
-  _mcOpenExt('cloud');
-}
 async function openVersionPage(){
   if(verKind!=='web'&&verKind!=='android') verKind='web';
   verOpen={};
