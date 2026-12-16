@@ -47,6 +47,9 @@
   Game.prototype.startTitle = function (...a) {
     // 从世界里退出、或者已经不是第一次起来 → 照原样显示标题屏幕
     if (used || this.state !== 'boot') return origTitle.apply(this, a);
+    // 2026-12-16：嵌入直達（world= / new=1 / open=）由 mc/index.html 自己 loadWorld / createWorld，
+    // 这里不要再自動進世界，否則兩邊各建一個新世界（實測出現「世界」＋「新的世界」兩個空存檔）。
+    if (window.__mcEmbedDirect) return origTitle.apply(this, a);
     used = true;
     // 把首启向导全部标成「看过了」：任何一条旧钩子都不会再把协议页 /
     //「这个版本有什么不一样」弹出来

@@ -38,7 +38,11 @@ const MCCloud = (() => {
       if (!_app) {
         const cfg = (window.NET_CONFIG && NET_CONFIG.firebase) ? NET_CONFIG.firebase : null;
         if (!cfg || !cfg.databaseURL) return null;
-        _app = (firebase.apps && firebase.apps.length) ? firebase.app(cfg) : firebase.initializeApp(cfg);
+        /* 2026-12-16 修：firebase.app(name) 係傳「name 字串」，唔可以傳 cfg 物件。
+           多人模式（LocalHost 開咗 P2PSignal）會先 initializeApp，firebase.apps.length 變 1，
+           再行 firebase.app(cfg) 就 throw，db() 變 null → MCCloud.ready=false → 自動備份
+           「skipped」／done 0/1，成個新世界永遠上唔到雲端。用 firebase.app() 取預設 app。 */
+        _app = (firebase.apps && firebase.apps.length) ? firebase.app() : firebase.initializeApp(cfg);
       }
       return _app.database();
     } catch (e) { return null; }
