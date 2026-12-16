@@ -521,13 +521,17 @@ class PauseScreen extends MenuScreen {
     // in a room the right of the fourth row is 房间…; the game mode (owner, members, administrators) gets a row of its
     // own under it - both sat on the same place and the mode button, first in the list, took every click (10-31)
     const room = !!(g.net && g.net.room), roomMode = room && (g.net.opLevel | 0) >= 2;
+    // 2026-12-16：本地房间（p2p，开成多人世界）一律「混合模式」：生存/创造/旁观都能自由切，
+    // 不依赖存档的「允许命令」开关（那是单机/原版服务器才需要查的权限）。
+    const p2pHost = !!g.p2pHost, p2p = p2pHost || !!g.p2pGuest;
+    const modeEnabled = p2p || !!g.cheats || !!g.net;
     this.widgets = [
       { x: cx - 102, y, w: 204, h: 20, label: '回到游戏', onClick: () => g.ui.close() },
       { x: cx - 102, y: y + 24, w: 98, h: 20, label: '进度', onClick: () => g.ui.open(new AdvancementsScreen(g, this)) },
       { x: cx + 4, y: y + 24, w: 98, h: 20, label: '统计信息', onClick: () => g.ui.open(new StatsScreen(g, this)) },
       { x: cx - 102, y: y + 48, w: 98, h: 20, label: '游戏说明', onClick: () => g.ui.open(new HelpScreen(g, this)) },
       { x: cx + 4, y: y + 48, w: 98, h: 20, label: '反馈问题', tip: ['遇到 bug、卡顿，或者有建议，发给我们（会附上现在的画面）'], onClick: () => g.ui.open(new FeedbackScreen(g, this, feedbackShot(g))) },
-      room && !roomMode ? null : { x: roomMode ? cx - 102 : cx + 4, y: roomMode ? y + 96 : y + 72, w: roomMode ? 204 : 98, h: 20, label: () => '模式：' + MODE_NAMES[g.mode], enabled: !!g.cheats || !!g.net, tip: g.cheats || g.net ? ['生存 → 创造 → 旁观（也可按 F3 + F4）'] : ['需要开启“允许命令”'], onClick: () => g.requestMode(MODE_NEXT[g.mode]) },
+      room && !roomMode ? null : { x: roomMode ? cx - 102 : cx + 4, y: roomMode ? y + 96 : y + 72, w: roomMode ? 204 : 98, h: 20, label: () => '模式：' + MODE_NAMES[g.mode], enabled: modeEnabled, tip: modeEnabled ? ['生存 → 创造 → 旁观（也可按 F3 + F4）', p2p ? '本地房间是混合模式：生存、创造都可以' : ''] : ['需要开启“允许命令”'], onClick: () => g.requestMode(MODE_NEXT[g.mode]) },
       { x: cx - 102, y: y + 72, w: 98, h: 20, label: '选项…', onClick: () => g.ui.open(new OptionsScreen(g, this)) },
       // 连服务器的房间才用这个；自己开的本地房间走下面 p2p.js 那个「本地房间（已开放）…」
       g.net && g.net.room && !g.p2pHost ? { x: cx + 4, y: y + 72, w: 98, h: 20, label: '房间…', tip: ['邀请朋友、看在场的玩家；房主可以踢人、封禁、禁言'], onClick: () => g.ui.open(new RoomScreen(g, this)) } : null,

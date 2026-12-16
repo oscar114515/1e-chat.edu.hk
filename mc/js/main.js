@@ -52,7 +52,8 @@ function bindInput(g) {
       g.f3Used = true;
       if (code === 'KeyH') { g.settings.advTooltips = !g.settings.advTooltips; g.saveSettings(); ui.message('[调试]：高级提示框：' + (g.settings.advTooltips ? '显示' : '隐藏'), '#FFFF55'); return; }
       if (code === 'KeyN' || code === 'F4') {
-        if (!g.cheats && !g.net) { ui.message('[调试]：无法切换游戏模式；没有权限', '#FF5555'); return; }
+        // 2026-12-16：本地房间（p2p 开成多人世界）是混合模式，客机 / 房主都能自由切换自己的游戏模式
+        if (!g.cheats && !g.net && !g.p2pHost && !g.p2pGuest) { ui.message('[调试]：无法切换游戏模式；没有权限', '#FF5555'); return; }
         g.requestMode(code === 'KeyN' ? (g.mode === 'spectator' ? (g.prevMode && g.prevMode !== 'spectator' ? g.prevMode : 'creative') : 'spectator') : MODE_NEXT[g.mode]); return;
       }
       if (code === 'KeyL') { g.perfReport(); return; }

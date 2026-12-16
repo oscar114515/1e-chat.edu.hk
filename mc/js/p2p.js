@@ -85,6 +85,7 @@ class GuestAvatar extends NetPlayer {
   constructor(game, peer, x, y, z) {
     super(game, x, y, z, peer.name);
     this.peer = peer; this.remote = true; this.alwaysTick = true; this.persistent = false; this.creative = false; this.spectator = false;
+    this.mode = 'survival';   // 2026-12-16：房主端记住客机的完整模式（混合房间：生存/创造/旁观各自独立）
     // 2026-12-16 修：房主侧客机替身必须像客机侧的 NetPlayer 一样先初始化朝向，
     // 否则 netEntityTick 第一帧 angDiff(undefined, yaw)=NaN，yaw/bodyYaw/headYaw 全被污染成 NaN，
     // drawMob 旋转矩阵整体坏掉 → 实体明明在（挥拳能打中）却完全不画出来。
@@ -198,6 +199,18 @@ class LocalHost {
     if (p.joined) { this.g.ui.message(`${p.name} ${why}`, '#FFFF55'); this.toAll({ t: 'chat', sys: true, text: `${p.name} ${why}` }); }
     if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify({ t: 'leave', id }));
   }
+  // 2026-12-16：本地房间 = 混合模式。房主可以给房间里任何人设生存/创造/旁观
+  // （原版局域网的 /gamemode <玩家> <模式>；客机自己的模式切换也放开，见文件尾 requestMode 钩子）。
+  setPeerMode(id, mode) {
+    if (!['survival', 'creative', 'spectator'].includes(mode)) return false;
+    const p = this.peers.get(id); if (!p || !p.link) return false;
+    p.link.send({ t: 'mode', mode });
+    const a = p.avatar;
+    if (a && !a.dead) { a.mode = mode; a.creative = mode === 'creative'; a.spectator = mode === 'spectator'; }
+    this.g.ui.message(`${p.name} → ${mode === 'creative' ? '创造' : mode === 'spectator' ? '旁观' : '生存'}模式`, '#55FF55');
+    this.toAll({ t: 'chat', sys: true, text: `房主把 ${p.name} 设置成了${mode === 'creative' ? '创造' : mode === 'spectator' ? '旁观' : '生存'}模式` }, p);
+    return true;
+  }
   toAll(o, except) { for (const p of this.peers.values()) if (p.joined && p !== except) p.link.send(o); }
   // the first message: the world (seed, settings, the host's changed chunks and its block entities), the guest's own
   // last visit, where to appear
@@ -237,7 +250,7 @@ class LocalHost {
         p.state = m; const a = p.avatar; if (!a || !Array.isArray(m.pos)) return;
         a.netPos = m.pos.slice(0, 3); a.lerpN = 2; a.netYaw = m.yaw; a.netHead = m.yaw; a.netPitch = m.pitch; a.sneaking = !!m.sneak;
         if (m.swing) a.swingT = 6; a.heldId = m.held ?? null; a.armorItems = (m.armor || []).map((id) => (id == null ? null : { id, count: 1 }));
-        a.creative = m.mode === 'creative'; a.spectator = m.mode === 'spectator'; a.deadGuest = !!m.dead; a.flying = !!m.flying; a.netSwim = !!m.swim;
+        a.creative = m.mode === 'creative'; a.spectator = m.mode === 'spectator'; a.mode = m.mode || a.mode; a.deadGuest = !!m.dead; a.flying = !!m.flying; a.netSwim = !!m.swim;
         if (m.look) a.look = m.look;
         break;
       }
@@ -439,6 +452,10 @@ class LocalGuest {
       case 'xp': g.addXp(m.n | 0); Sound.ev && Sound.ev('entity.experience_orb.pickup', null, 0.1, 1); break;
       case 'chat': g.ui.message(m.sys ? m.text : `<${m.name}> ${m.text}`, m.sys ? '#FFFF55' : '#FFFFFF'); break;
       case 'mark': Marks.add(String(m.name).slice(0, 16), (m.pos || []).map((v) => v | 0)); g.ui.message(`${m.name} 标记了一个位置`, '#FFD24A'); break;
+      case 'mode': { // 2026-12-16：混合房间，房主给本客机设模式
+        if (['survival', 'creative', 'spectator'].includes(m.mode)) { g.setMode(m.mode, true); g.ui.message('房主把你的游戏模式设置成了' + { survival: '生存', creative: '创造', spectator: '旁观' }[m.mode] + '模式', '#55FF55'); this.sendState(true); }
+        break;
+      }
       case 'kicked': this.lost(m.reason || '房主请你离开了房间'); break;
       case 'closed': this.lost('房主关闭了房间'); break;
     }
@@ -657,7 +674,15 @@ class LocalRoomStatusScreen extends MenuScreen {
     const u = this.game.ui, cx = u.w / 2, H = this.H;
     this.widgets = [];
     if (H) {
-      [...H.peers.values()].filter((p) => p.joined).forEach((p, i) => this.widgets.push({ x: cx + 80, y: 66 + i * 22, w: 60, h: 18, label: '请离开', onClick: () => { H.kick(p.id); setTimeout(() => this.layout(), 400); } }));
+      const MODE_C = { survival: '生存', creative: '创造', spectator: '旁观' };
+      const MODE_N = { survival: 'creative', creative: 'spectator', spectator: 'survival' };
+      const ps = [...H.peers.values()].filter((p) => p.joined);
+      ps.forEach((p, i) => {
+        const cur = (p.avatar && p.avatar.mode) || 'survival';
+        // 房主点一下切对方的模式（生存→创造→旁观循环，同原版 /gamemode）
+        this.widgets.push({ x: cx - 88, y: 66 + i * 22, w: 80, h: 18, label: () => MODE_C[(p.avatar && p.avatar.mode) || 'survival'], tip: ['（房主）点一下切换 ' + p.name + ' 的游戏模式', '生存 → 创造 → 旁观'], onClick: () => { H.setPeerMode(p.id, MODE_N[(p.avatar && p.avatar.mode) || 'survival']); setTimeout(() => this.layout(), 60); } });
+        this.widgets.push({ x: cx + 80, y: 66 + i * 22, w: 60, h: 18, label: '请离开', onClick: () => { H.kick(p.id); setTimeout(() => this.layout(), 400); } });
+      });
       this.widgets.push(
         { x: cx - 152, y: 30, w: 98, h: 20, gold: true, label: '复制邀请', onClick: async () => { this.note = (await copyText(`来我的 OpusMC 本地房间玩：多人游戏 → 输入邀请码 ${H.code}`)) ? '已复制，发给朋友吧' : '复制失败：邀请码 ' + H.code; } },
         { x: cx - 50, y: 30, w: 98, h: 20, label: '复制邀请码', onClick: async () => { this.note = (await copyText(H.code)) ? '邀请码已复制' : '复制失败'; } },
@@ -670,7 +695,8 @@ class LocalRoomStatusScreen extends MenuScreen {
     const c = ui.ctx, cx = ui.w / 2, H = this.H;
     if (!H) { Font.center(c, '没有开本地房间', cx, 50, '#A0A0A0'); return; }
     const ps = [...H.peers.values()].filter((p) => p.joined);
-    Font.draw(c, `邀请码 ${H.code}　·　${ps.length + 1} / ${P2P_MAX} 人`, cx - 152, 54, '#FFFF55');
+    Font.draw(c, `邀请码 ${H.code}　·　${ps.length + 1} / ${P2P_MAX} 人　·　混合模式（生存 + 创造）`, cx - 152, 54, '#FFFF55');
+    // 玩家名画在按钮左边空出来的位置（模式按钮占 cx-88..cx-8，请离开占 cx+80..cx+140）
     const rows = [{ name: (p2pMyName() || '你') + '（房主）' }, ...ps];
     rows.forEach((p, i) => { const y = 66 + i * 22; c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(cx - 152, y, 290, 18); Font.draw(c, p.name, cx - 148, y + 5, '#FFFFFF'); });
     if (!ps.length) Font.draw(c, '还没有人进来：把邀请码发给朋友，他们在「多人游戏」里输入', cx - 152, 66 + 26, '#A0A0A0');
@@ -695,6 +721,15 @@ class LocalRoomStatusScreen extends MenuScreen {
        并把「保存并退回到标题屏幕」往下挪一行让出位置。 */
     /* 2026-12-15 用戶改稿：遊戲內唔要「開放房間」「本地房間（已開放）…」兩個按鈕；
        開多人世界改為喺存檔列表揀「開成多人世界」（game.html openMinecraftRooms → &multi=1）。 */
+    /* 2026-12-16：房主開咗本地房間時，喺模式按鈕右边加一個「房間」入口，
+       入到 LocalRoomStatusScreen 可以切換每個人嘅生存/創造模式（混合模式）。
+       之前 LocalRoomStatusScreen 完全冇入口，房主根本打唔到。
+       y+72 右格喺本地房間係空嘅（「房間…」只係連伺服器房先有），模式按鈕保持原樣。
+       注意：cx / y 係 PauseScreen.layout 嘅局部變量，呢度要自己算返（公式同 screens.js 一致）。 */
+    if (g.p2pHost) {
+      const u = g.ui, pcx = u.w / 2, py = Math.floor((u.h - 166) / 4) + 50;
+      this.widgets.push({ x: pcx + 4, y: py + 72, w: 98, h: 20, label: () => '房间（' + (1 + [...g.p2pHost.peers.values()].filter((p) => p.joined).length) + ' 人）', tip: ['查看在房间里的人，切换他们的游戏模式（生存/创造/旁观），或请人离开'], onClick: () => g.ui.open(new LocalRoomStatusScreen(g, this)) });
+    }
   };
   // joining by code: a local room when one is open under it, else a room on the service
   const sub = MultiplayerScreen.prototype.submit;
