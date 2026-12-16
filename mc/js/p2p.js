@@ -142,10 +142,21 @@ class LocalHost {
     const q = this.pending.shift();
     this._asking = q;
     let answered = false;
+    // 2026-12-16 修：ConfirmScreen 的按钮只调用回调、自己唔会关界面。之前 done 只处理连接，
+    // 冇关 JoinRequestScreen → 房主点「允许」/「拒绝」/Esc 之后「有人想加入」一直盖喺画面上走唔到。
+    const prev = this.g.ui.screen;
     const done = (ok) => {
       if (answered) return;
       answered = true;
       this._asking = null;
+      try {
+        const ui = this.g.ui;
+        if (ui.screen instanceof JoinRequestScreen) {
+          // 原本係暂停菜单之类就恢复返去，否则直接返游戏
+          if (prev && prev !== ui.screen && !(prev instanceof JoinRequestScreen) && prev.pauses) ui.open(prev);
+          else ui.close();
+        }
+      } catch (e) { }
       if (ok) {
         this.g.ui.message(q.name + ' 正在进入你的世界…', '#55FF55');
         this.addPeer(q.id, q.name);
