@@ -508,10 +508,33 @@ else{W.addEventListener("load",arm,false);}
   /* 2026-12-15（v1.40.3）：從班級聊天室「外觀 → 我的世界 · 多人遊戲／雲端存檔」撳入嚟時帶 ?open=multi|cloud：
      唔好行自動進世界嗰條路（唔係會 loading 完先返標題，好慢），直接由標題開多人大廳／雲端存檔頁。 */
   var openQ = /(?:^|[?&])open=([a-z]+)/.exec(qs);
-  /* 2026-12-16 修：嵌入直達（world= / new=1 / open=）由本段獨自負責進世界，
+  /* 2026-12-16：從班級聊天室「其他同學開咗嘅多人世界 → 加入」帶 ?join=<code>：
+     由呢度直接 joinLocalRoom（要 __mcEmbedDirect 阻止 autostart 自動入本機存檔，
+     否則 game 一開就變 play，外面等 title 永遠等唔到 → 兩邊唔同世界）。 */
+  var joinQ = /(?:^|[?&])join=([A-Za-z0-9]+)/.exec(qs);
+  /* 2026-12-16 修：嵌入直達（world= / new=1 / open= / join=）由本段獨自負責進世界，
      通知 autostart.js 不要再 autoEnterWorld，否則兩邊各建一個新世界
      （實測：一次過出現「世界」同「新的世界」兩個空存檔，雲端 done 2/2）。 */
-  if (worldQ || wantNew || (openQ && (openQ[1] === 'multi' || openQ[1] === 'cloud'))) window.__mcEmbedDirect = true;
+  if (worldQ || wantNew || joinQ || (openQ && (openQ[1] === 'multi' || openQ[1] === 'cloud'))) window.__mcEmbedDirect = true;
+  if (joinQ) {
+    var joinCode = String(joinQ[1]).toUpperCase();
+    var triesJ = 0;
+    (function waitJoin(){
+      if (!window.game || window.game.state === 'boot' || window.game.state === 'loading') {
+        if (++triesJ < 400) return setTimeout(waitJoin, 100);
+        return;
+      }
+      if (window.game.state !== 'title') {
+        if (++triesJ < 400) return setTimeout(waitJoin, 100);
+        return;
+      }
+      try {
+        if (typeof joinLocalRoom === 'function') joinLocalRoom(window.game, joinCode, null);
+        else { var bj = document.getElementById('boot'); if (bj) { bj.style.display = 'flex'; bj.textContent = '加入多人世界失敗：遊戲未載入完成，請返回再試'; } }
+      } catch (e) { console.warn('[join]', e); }
+    })();
+    return;
+  }
   if (openQ && (openQ[1] === 'multi' || openQ[1] === 'cloud')) {
     var triesO = 0;
     (function waitOT(){

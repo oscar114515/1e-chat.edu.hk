@@ -13,6 +13,12 @@
 // The host's world is saved as always; a guest's inventory and place are kept in it for the next visit.
 // ---------------------------------------------------------------------------
 const P2P_MAX = 4;
+// 2026-12-16：班級聊天室登入用 MCLogin（?u=&n=），原版 Account 是 B站/服務器帳號、喺呢度永遠 loggedIn=false，
+// 所以之前房主名變 'Host'、客機變 'Steve623'。呢個 helper 先取 MCLogin 顯示名，再 fallback Account。
+function p2pMyName() {
+  try { if (typeof MCLogin !== 'undefined' && MCLogin.loggedIn) return MCLogin.name || (MCLogin.session && MCLogin.session.u) || ''; } catch (e) { }
+  return (typeof Account !== 'undefined' && Account.loggedIn && Account.name) || '';
+}
 const p2pUrl = () => RoomService.base().replace(/^http/, 'ws') + '/p2p';
 // LZTX Studio：信令通道。配置了 Firebase 就走 Firebase（不需要任何服务器），否则走原来的 WebSocket 配对服务器。
 const p2pSignalReady = () => !!(window.P2PSignal && P2PSignal.available());
@@ -108,7 +114,7 @@ class LocalHost {
       const ws = this.ws = p2pSignalConnect();
       // 世界名一起报上去，大厅列表里显示「谁的世界」，光有邀请码看不出是哪个存档
       const wn = (this.g.worldMeta && this.g.worldMeta.name) || (this.g.world && this.g.world.name) || '';
-      ws.onopen = () => ws.send(JSON.stringify({ t: 'host', code: this.code, token: Account.token || undefined, name: (Account.loggedIn && Account.name) || this.g.settings.netName || 'Host', world: wn }));
+      ws.onopen = () => ws.send(JSON.stringify({ t: 'host', code: this.code, token: Account.token || undefined, name: p2pMyName() || this.g.settings.netName || 'Host', world: wn }));
       ws.onmessage = (e) => {
         let m; try { m = JSON.parse(e.data); } catch (err) { return; }
         if (m.t === 'hosted') { this.ice = m.ice; this.sponsor = m.sponsorText ? { text: m.sponsorText, seconds: m.sponsorSeconds } : null; this.state = 'open'; res(); }
@@ -199,7 +205,7 @@ class LocalHost {
     for (const q of parts) p.link.send(q);
     p.link.send({
       t: 'welcome', name: m.name, seed: m.seed, gen: m.gen, mode: g.mode === 'spectator' ? 'survival' : g.mode, difficulty: g.difficulty, hardcore: !!g.hardcore,
-      time: g.worldTime, weather: g.weather, rain: g.rainTarget, spawn: g.player.spawn || m.spawn, near: [sp[0], sp[1], sp[2]], host: (Account.loggedIn && Account.name) || 'Host',
+      time: g.worldTime, weather: g.weather, rain: g.rainTarget, spawn: g.player.spawn || m.spawn, near: [sp[0], sp[1], sp[2]], host: p2pMyName() || 'Host',
       saved, sponsor: this.sponsor, players: [...this.peers.values()].filter((q) => q.joined).map((q) => q.name),
     });
     p.joined = true;
@@ -290,7 +296,7 @@ class LocalHost {
     }
     // the host itself, as a player
     const hp = g.player;
-    ents.push([-1, 'player', +hp.pos[0].toFixed(2), +hp.pos[1].toFixed(2), +hp.pos[2].toFixed(2), +hp.yaw.toFixed(2), { name: (Account.loggedIn && Account.name) || 'Host', look: Skins.mine(g), held: hp.inv.held ? hp.inv.held.id : null, armor: hp.inv.slots.slice(36, 40).map((s) => s && s.id), sneak: !!hp.sneaking, swing: hp.swingT > 0, pitch: hp.pitch, swim: !!hp.swimming }]);
+    ents.push([-1, 'player', +hp.pos[0].toFixed(2), +hp.pos[1].toFixed(2), +hp.pos[2].toFixed(2), +hp.yaw.toFixed(2), { name: p2pMyName() || 'Host', look: Skins.mine(g), held: hp.inv.held ? hp.inv.held.id : null, armor: hp.inv.slots.slice(36, 40).map((s) => s && s.id), sneak: !!hp.sneaking, swing: hp.swingT > 0, pitch: hp.pitch, swim: !!hp.swimming }]);
     return { t: 'E', list: ents };
   }
   // a block changed in the host's world (game play, not generation): to the guests, and the chunk marked changed
@@ -545,14 +551,14 @@ class LocalGuest {
   const rc = runCommand;
   runCommand = function (g, text) {
     if (g.p2pGuest) { if (text.startsWith('/')) { g.ui.message('本地房间里客人不能用命令', '#FF5555'); return; } g.ui.message(`<${g.p2pGuest.name}> ${text}`); g.p2pGuest.send({ t: 'chat', text }); return; }
-    if (g.p2pHost && !text.startsWith('/')) { const n = (Account.loggedIn && Account.name) || '房主'; g.ui.message(`<${n}> ${text}`); g.p2pHost.toAll({ t: 'chat', name: n, text }); return; }
+    if (g.p2pHost && !text.startsWith('/')) { const n = p2pMyName() || '房主'; g.ui.message(`<${n}> ${text}`); g.p2pHost.toAll({ t: 'chat', name: n, text }); return; }
     return rc(g, text);
   };
   // markers in a local room go through the host
   const mp = Marks.place;
   Marks.place = function (g) {
     if (g.p2pGuest || g.p2pHost) {
-      const t = g.target, pos = t ? [...t.pos] : g.player.pos.map(Math.floor), me = g.p2pGuest ? g.p2pGuest.name : (Account.loggedIn && Account.name) || '房主';
+      const t = g.target, pos = t ? [...t.pos] : g.player.pos.map(Math.floor), me = g.p2pGuest ? g.p2pGuest.name : p2pMyName() || '房主';
       if (g.p2pGuest) g.p2pGuest.send({ t: 'mark', pos }); else g.p2pHost.toAll({ t: 'mark', name: me, pos });
       Marks.add(me, pos, '#55FF55'); return;
     }
@@ -651,7 +657,7 @@ class LocalRoomStatusScreen extends MenuScreen {
     if (!H) { Font.center(c, '没有开本地房间', cx, 50, '#A0A0A0'); return; }
     const ps = [...H.peers.values()].filter((p) => p.joined);
     Font.draw(c, `邀请码 ${H.code}　·　${ps.length + 1} / ${P2P_MAX} 人`, cx - 152, 54, '#FFFF55');
-    const rows = [{ name: ((Account.loggedIn && Account.name) || '你') + '（房主）' }, ...ps];
+    const rows = [{ name: (p2pMyName() || '你') + '（房主）' }, ...ps];
     rows.forEach((p, i) => { const y = 66 + i * 22; c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(cx - 152, y, 290, 18); Font.draw(c, p.name, cx - 148, y + 5, '#FFFFFF'); });
     if (!ps.length) Font.draw(c, '还没有人进来：把邀请码发给朋友，他们在「多人游戏」里输入', cx - 152, 66 + 26, '#A0A0A0');
     if (this.note) Font.center(c, this.note, cx, ui.h - 40, '#80FF80');
@@ -690,7 +696,7 @@ class LocalRoomStatusScreen extends MenuScreen {
   MultiplayerScreen.prototype.layout = function () { lay2.call(this); if (this.fields.code) this.fields.code.max = 12; if (this.fields.code) this.fields.code.filter = (v) => v.replace(/[^A-Za-z0-9]/g, '').slice(0, 12); };
 })();
 async function joinLocalRoom(g, code, parent) {
-  const name = (Account.loggedIn && Account.name) || nameOnly(g.settings.netName || '') || ('Steve' + Math.floor(Math.random() * 900 + 100));
+  const name = p2pMyName() || nameOnly(g.settings.netName || '') || ('Steve' + Math.floor(Math.random() * 900 + 100));
   g.ui.hideInput();
   g.ui.open(new LoadingScreen(g, '正在连接本地房间 ' + code + '…'));
   const G = new LocalGuest(g, code, name);
@@ -726,7 +732,7 @@ class LocalPlayScreen extends FormScreen {
 
   // ---- 大厅轮询 ----
   myName() {
-    return nameOnly(this.name || '') || nameOnly(this.game.settings.netName || '') || (Account.loggedIn && Account.name) || '';
+    return nameOnly(this.name || '') || nameOnly(this.game.settings.netName || '') || p2pMyName() || '';
   }
   // 只刷新数据，不重建控件：重建会把焦点抢回「名字」，正在打邀请码的人会被打断
   tickLobby() {
@@ -841,7 +847,7 @@ class RoomBrowserScreen extends MenuScreen {
     this.refresh();
   }
   myName() {
-    return nameOnly(this.game.settings.netName || '') || (Account.loggedIn && Account.name) || '';
+    return nameOnly(this.game.settings.netName || '') || p2pMyName() || '';
   }
   refresh() {
     const g = this.game;

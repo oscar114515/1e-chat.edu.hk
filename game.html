@@ -2692,19 +2692,19 @@ async function rcAfterFrame(frame,fn){
    等 game 初始化好再叫 MC 嘅 joinLocalRoom 加入（mc/index.html 的 mcJoinCode handler）。 */
 function openMinecraftJoin(code){
   const _v=(new URLSearchParams(location.search).get('v'))||String(Date.now());
-  let url='mc/index.html?embed=1&noback=1&v='+encodeURIComponent(_v);
+  /* 2026-12-16 修：以前只等 iframe 的 game.state==='title' 才 postMessage(mcJoinCode)，
+     但 embed 分支冇帶 world=/new=/open=，autostart 會直接 autoEnterWorld → state 變 play，
+     永遠等唔到 title，30 秒後靜靜放棄 → 客機其實入咗自己本機存檔，兩邊見唔到對方。
+     改成 URL 帶 join=<code>，由 mc/index.html 自己處理（設 __mcEmbedDirect 阻止自動進世界，
+     等 game 到 title 後直接 joinLocalRoom）。 */
+  let url='mc/index.html?embed=1&noback=1&v='+encodeURIComponent(_v)+'&join='+encodeURIComponent(code);
   if(me&&me.username){
     url+='&u='+encodeURIComponent(me.username);
     if(me.displayName) url+='&n='+encodeURIComponent(me.displayName);
   }
   const f=embedShell('mcOverlay','mcFrame','我的世界 · 加入多人世界',url,'fullscreen; clipboard-write');
   if(!f) return;
-  const t0=Date.now();
-  const iv=setInterval(()=>{
-    const fr=document.getElementById('mcFrame'); if(!fr){ clearInterval(iv); return; }
-    if(Date.now()-t0>30000){ clearInterval(iv); return; }
-    try{ if(fr.contentWindow && fr.contentWindow.game && fr.contentWindow.game.state === 'title'){ clearInterval(iv); fr.contentWindow.postMessage({type:'mcJoinCode', code}, '*'); } }catch(e){}
-  },400);
+  f.addEventListener('load',()=>{ try{ f.focus(); }catch(e){} });
 }
 function openMinecraft(wid, mode){
   /* v1.39.16：
