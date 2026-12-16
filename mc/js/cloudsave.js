@@ -110,8 +110,10 @@ const CloudSave = (() => {
         /* ── Firebase 路線：交給 MCCloud 一次過處理（它自己會分批、驗配額、寫本機記錄） ── */
         if (useFB()) {
           const r = await MCCloud.push(meta, keys, { force: !!opts.force, game: (typeof game !== 'undefined' ? game : null) });
-          for (const k of keys) set.delete(k);
-          persist();
+          /* 2026-12-16 修：以前無論成功失敗都清走 dirty keys → 一次上傳失敗（例如 meta 有
+             undefined 被 Firebase 拒絕）之後，啲改動永遠唔會再補傳，雲端一直停留舊版本。
+             只喺真正成功／已對齊時才清。 */
+          if (r && (r.ok || r.upToDate)) { for (const k of keys) set.delete(k); persist(); }
           return r;
         }
 

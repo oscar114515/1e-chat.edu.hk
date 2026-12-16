@@ -74,7 +74,14 @@ const MCCloud = (() => {
   }
 
   // 把整個世界的存檔收集成一小包（含 meta）
-  function metaOut(m) { const o = Object.assign({}, m); delete o.cloud; return o; }
+  /* 2026-12-16 修：Firebase set() 遇到物件入面有 undefined（例如新世界存檔 meta.player.enchSeed
+     未設定）會整包拒絕：「set failed: value argument contains undefined in property ...」→
+     真正存過檔嘅世界永遠上傳失敗（雲端停留建世界時嘅空殼）。用 JSON round-trip 清走 undefined。 */
+  function metaOut(m) {
+    const o = Object.assign({}, m);
+    delete o.cloud;
+    try { return JSON.parse(JSON.stringify(o)); } catch (e) { return o; }
+  }
   function sidOf(wid, d) { return d === 'o' ? wid : wid + '~' + (d === 'n' ? 'nether' : 'end'); }
 
   const api = {
@@ -134,6 +141,11 @@ const MCCloud = (() => {
         chunkMap[key] = b64(encoded);
         bytes += encoded.length;
       }
+
+      /* 2026-12-16：新建世界後 6 秒自動備份嗰陣，遊戲仲未寫過任何區塊入 IndexedDB
+         （首次 saveWorld 要等 45 秒或者退出）→ 會上傳一份 0 區塊、無玩家資料嘅空殼做 rev 1，
+         之後被當成「雲端版本」下載就會變壞檔／進度消失。呢種空殼唔上傳，等真正存檔時再傳。 */
+      if (whole && keys.length === 0 && !meta.player) return { upToDate: true, empty: true };
 
       // 配額檢查
       let used = 0;
@@ -222,6 +234,9 @@ const MCCloud = (() => {
 
       const chunks = val.chunks || {};
       const keys = Object.keys(chunks);
+      /* 2026-12-16：本機已有存檔時，如果雲端得個空殼（0 區塊＋無玩家資料）就唔好覆蓋本機，
+         否則世界會變返啱啱建立嗰陣、玩家進度消失（「存檔壞咗」）。 */
+      if (local && !keys.length && !(val.meta && val.meta.player)) throw new Error('雲端這份存檔還是空的（未上傳完整），不會用它覆蓋本機存檔');
 
       // 先清掉本機舊的（只有真的沒有本機改動時才敢清）
       if (!dirty) {

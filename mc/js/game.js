@@ -248,11 +248,20 @@ class Game {
     p.spawn = sp;
     if (meta.player) {
       const d = meta.player;
-      p.pos = [...d.pos]; p.prev = [...d.pos]; p.yaw = d.yaw; p.pitch = d.pitch;
-      p.health = d.health; p.food = d.food; p.saturation = d.sat; p.xp = d.xp || 0; p.flying = !!d.flying; p.enchSeed = d.enchSeed ?? ((Math.random() * 2 ** 31) | 0);
-      p.inv.slots = d.inv.map(s => s ? fixSavedStack({ ...s }) : null); while (p.inv.slots.length < 41) p.inv.slots.push(null);
+      /* 2026-12-16 修：Firebase 會刪除 null 值，成個背包都係空（新世界）時 inv 上傳後會消失 →
+         讀返雲端存檔 d.inv 係 undefined → d.inv.map() throw「載入存檔失敗」、舊存檔入唔到。
+         所有欄位改成有就讀、冇就保留預設。 */
+      if (Array.isArray(d.pos)) { p.pos = [...d.pos]; p.prev = [...d.pos]; }
+      if (typeof d.yaw === 'number') p.yaw = d.yaw;
+      if (typeof d.pitch === 'number') p.pitch = d.pitch;
+      if (typeof d.health === 'number') p.health = d.health;
+      if (typeof d.food === 'number') p.food = d.food;
+      if (typeof d.sat === 'number') p.saturation = d.sat;
+      p.xp = d.xp || 0; p.flying = !!d.flying; p.enchSeed = (typeof d.enchSeed === 'number') ? d.enchSeed : ((Math.random() * 2 ** 31) | 0);
+      p.inv.slots = Array.isArray(d.inv) ? d.inv.map(s => s ? fixSavedStack({ ...s }) : null) : [];
+      while (p.inv.slots.length < 41) p.inv.slots.push(null);
       p.inv.sel = d.sel || 0;
-      for (const [k, a, t, amb] of d.effects || []) p.addEffect(k, a, t, amb);
+      for (const [k, a, t, amb] of (d.effects || [])) p.addEffect(k, a, t, amb);
       p.absorption = d.absorption || 0;
       p.air = 300;
       if (this.mode === 'spectator') p.noClip = true;
@@ -310,6 +319,20 @@ class Game {
   async quitToTitle() {
     if (this.net) { this.leaveServer(); return; }
     await this.saveWorld(true);
+    /* 2026-12-16 修：以前 saveWorld 完即刻 postMessage closeGames，外殼收到就 ov.remove()
+       拆掉 iframe，頁面一死，之後（cloudsave.js 包裝層）才開始嘅 CloudSave.sync 永遠做唔完 →
+       雲端停留喺建世界後 6 秒上傳嘅空白快照（0 區塊、無玩家資料），再入去或換機就當存檔壞咗。
+       所以喺通知外殼關頁之前，先等今次存檔同步上雲端完成（busy 就等一等，最多約 18 秒）。 */
+    try {
+      if (typeof CloudSave !== 'undefined' && this.worldMeta && this.worldMeta.id) {
+        const meta = (await DB.getWorld(this.worldMeta.id)) || this.worldMeta;
+        for (let i = 0; i < 60; i++) {
+          const r = await CloudSave.sync(meta, { game: this });
+          if (!r || !r.busy) break;
+          await new Promise((res) => setTimeout(res, 300));
+        }
+      }
+    } catch (e) { console.warn('[退出] 雲端同步失敗', e); }
     /* 2026-12-15 用戶改稿：唔要標題畫面；如果係喺班級聊天室／遊戲 iframe 入面，
        保存完直接叫外殼關掉 MC，返去小遊戲首頁（「我的世界」流程）。 */
     if (window.parent && window.parent !== window) {

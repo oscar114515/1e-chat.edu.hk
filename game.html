@@ -1970,29 +1970,39 @@ function mcNormUser(raw){
   return u;
 }
 async function mcLocalWorlds(){
-  return await new Promise(res=>{
-    try{
-      const req=indexedDB.open('mc-js-clone',1);
-      req.onsuccess=()=>{
-        const d=req.result;
-        try{
-          if(!d.objectStoreNames.contains('worlds')){ d.close(); return res([]); }
-          const tx=d.transaction('worlds','readonly');
-          const q=tx.objectStore('worlds').getAll();
-          q.onsuccess=()=>{
-            const out=(q.result||[]).map(w=>({
-              id:w.id, name:w.name||'未命名世界', at:w.lastPlayed||w.created||0,
-              mode:w.mode||'survival', seed:w.seed, source:'local', size:0
-            }));
-            d.close(); res(out);
-          };
-          q.onerror=()=>{ d.close(); res([]); };
-        }catch(e){ try{d.close();}catch(_){} res([]); }
-      };
-      req.onerror=()=>res([]);
-      req.onblocked=()=>res([]);
-    }catch(e){ res([]); }
+  /* 2026-12-16 修：以前寫死 indexedDB.open('mc-js-clone', 1)。但 mc/js/save.js 見到舊庫
+     缺 worlds/chunks store 會自動升版本（實測升到 version 2），之後這裡用版本 1 開必定
+     VersionError（被 onerror 吞掉變 []）→ 小遊戲「我的世界」永遠看不到本機存檔，
+     剛建好的世界一返回就「不見了」。改成不指定版本開；DB 還未存在時直接回 []（不要開一個空 v1 庫）。
+     另外用 IDB 嘅 getAll() unmarshalling 冇問題，store 照讀。 */
+  const readReq = (req) => new Promise(res=>{
+    req.onsuccess=()=>{
+      const d=req.result;
+      try{
+        if(!d.objectStoreNames.contains('worlds')){ try{d.close();}catch(e){} return res([]); }
+        const tx=d.transaction('worlds','readonly');
+        const q=tx.objectStore('worlds').getAll();
+        q.onsuccess=()=>{
+          const out=(q.result||[]).map(w=>({
+            id:w.id, name:w.name||'未命名世界', at:w.lastPlayed||w.created||0,
+            mode:w.mode||'survival', seed:w.seed, source:'local', size:0
+          }));
+          try{d.close();}catch(e){}
+          res(out);
+        };
+        q.onerror=()=>{ try{d.close();}catch(e){} res([]); };
+      }catch(e){ try{d.close();}catch(_){} res([]); }
+    };
+    req.onerror=()=>res([]);
+    req.onblocked=()=>res([]);
   });
+  try{
+    if(indexedDB.databases){
+      const list=await indexedDB.databases();
+      if(!list.some(d=>d.name==='mc-js-clone')) return [];
+    }
+    return await readReq(indexedDB.open('mc-js-clone'));
+  }catch(e){ return []; }
 }
 async function mcCloudWorlds(){
   const u=mcNormUser(me&&me.username);
@@ -2192,7 +2202,16 @@ function embedShell(ovId,frameId,title,url,allow){
     +' style="width:100%;height:100%;border:0;display:block;background:#000;outline:none"></iframe></div>';
   document.body.appendChild(ov);
   const back=ov.querySelector('[data-act="embedBack"]');
-  if(back) back.onclick=()=>{ ov.remove(); try{ renderLobby(); }catch(e){} };
+  /* 2026-12-16：MC 遊戲中按頂部返回，先叫遊戲自己「保存＋同步雲端」（quitToTitle 完成後會發
+     closeGames 拆殼）。以前直接 remove() 拆 iframe，進度冇 save、雲端停留建世界時嘅空白快照。 */
+  if(back) back.onclick=()=>{
+    try{
+      const f2=document.getElementById(frameId);
+      const w=f2&&f2.contentWindow;
+      if(frameId==='mcFrame'&&w&&w.game&&w.game.state==='play'&&typeof w.game.quitToTitle==='function'){ w.game.quitToTitle(); return; }
+    }catch(e){}
+    ov.remove(); try{ renderLobby(); }catch(e){}
+  };
   const f=ov.querySelector('#'+frameId);
   f.addEventListener('load',()=>{
     try{ f.contentWindow.postMessage({type:'theme',theme:theme},'*'); }catch(e){}

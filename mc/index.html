@@ -536,12 +536,15 @@ else{W.addEventListener("load",arm,false);}
         try {
           var ok = false;
           if (wantId) {
-            /* 雲端如果比較新，先抓下來。失敗也照樣進（本機可能已有）。 */
+            /* 雲端如果比較新，先抓下來。失敗也照樣進（本機可能已有）。
+               2026-12-16 修：以前 `!local.cloud` 都會觸發 download → 本機明明有存檔（例如退出時
+               同步未完成）就被雲端舊版本（可能係空白快照）覆蓋，世界一入就「壞咗」。
+               而家只有「本機真係冇呢個存檔」或者「本機有同步記錄、而雲端版本更新」才下載。 */
             try {
               var local = await DB.getWorld(wantId);
               var list = await CloudSave.list();
               var cw = (list.worlds||[]).find(function(w){ return w.id === wantId; });
-              if (cw && (!local || !local.cloud || cw.rev > local.cloud.rev)) {
+              if (cw && (!local || (local.cloud && cw.rev > local.cloud.rev))) {
                 await CloudSave.download(wantId);
               }
             } catch (e) { console.warn('[embed] 雲端存檔同步略過', e); }
@@ -589,6 +592,11 @@ else{W.addEventListener("load",arm,false);}
 
   var back = document.getElementById('mcBack');
   if (back) back.addEventListener('click', function(){
+    /* 2026-12-16：遊戲進行中按「返回」要先保存＋同步雲端再關（quitToTitle 最後會 post closeGames）；
+       以前直接 post closeGames，外殼即刻拆 iframe → 進度冇 save、雲端停留空白快照。 */
+    try {
+      if (window.game && window.game.state === 'play' && typeof window.game.quitToTitle === 'function') { window.game.quitToTitle(); return; }
+    } catch (e) {}
     try { parent.postMessage({ type: 'closeGames' }, '*'); } catch (e) {}
   });
 
