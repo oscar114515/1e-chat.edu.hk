@@ -108,13 +108,18 @@ function netItemTick() {
   if (this.lerpN > 0) { const k = 1 / this.lerpN; for (let i = 0; i < 3; i++) this.pos[i] += (this.netPos[i] - this.pos[i]) * k; this.lerpN--; }
 }
 function netEntityTick() {
+  // 2026-12-16 修：镜像实体的朝向字段可能还没收到第一帧状态就是 undefined。
+  // angDiff(undefined, yaw) = NaN 会污染 yaw/bodyYaw/headYaw，令 drawMob 的旋转矩阵全 NaN、
+  // 整个模型画不出来（但位置正常、还能被打到）。这里在算之前兜住，NaN 一旦产生就再也回不来。
+  if (!Number.isFinite(this.netYaw)) this.netYaw = this.yaw;
   this.savePrev();
   this.age++;
   if (this.lerpN > 0) {
     const k = 1 / this.lerpN;
-    for (let i = 0; i < 3; i++) this.pos[i] += (this.netPos[i] - this.pos[i]) * k;
+    for (const i of [0, 1, 2]) if (Number.isFinite(this.netPos[i])) this.pos[i] += (this.netPos[i] - this.pos[i]) * k;
     this.lerpN--;
   }
+  if (!Number.isFinite(this.yaw)) this.yaw = this.netYaw || 0;
   this.yaw += angDiff(this.netYaw, this.yaw) * 0.5;
   const head = this.netHead ?? this.netYaw;
   // the body follows the head once it turns too far, or while moving (vanilla's body rotation, simplified)

@@ -85,7 +85,10 @@ class GuestAvatar extends NetPlayer {
   constructor(game, peer, x, y, z) {
     super(game, x, y, z, peer.name);
     this.peer = peer; this.remote = true; this.alwaysTick = true; this.persistent = false; this.creative = false; this.spectator = false;
-    this.netPos = [x, y, z]; this.lerpN = 0; this.tick = netEntityTick;
+    // 2026-12-16 修：房主侧客机替身必须像客机侧的 NetPlayer 一样先初始化朝向，
+    // 否则 netEntityTick 第一帧 angDiff(undefined, yaw)=NaN，yaw/bodyYaw/headYaw 全被污染成 NaN，
+    // drawMob 旋转矩阵整体坏掉 → 实体明明在（挥拳能打中）却完全不画出来。
+    this.netPos = [x, y, z]; this.lerpN = 0; this.netYaw = this.yaw; this.netHead = this.yaw; this.netPitch = 0; this.tick = netEntityTick;
     // (what mob code reads of "the player")
     const self = this;
     this.inv = { get held() { return self.heldId != null ? { id: self.heldId, count: 1, dmg: 0 } : null; }, get slots() { return [...new Array(36).fill(null), ...(self.armorItems || [null, null, null, null])]; }, armorPoints: () => 0, armorToughness: () => 0 };
@@ -307,7 +310,7 @@ class LocalHost {
     }
     // the host itself, as a player
     const hp = g.player;
-    ents.push([-1, 'player', +hp.pos[0].toFixed(2), +hp.pos[1].toFixed(2), +hp.pos[2].toFixed(2), +hp.yaw.toFixed(2), { name: p2pMyName() || 'Host', look: Skins.mine(g), held: hp.inv.held ? hp.inv.held.id : null, armor: hp.inv.slots.slice(36, 40).map((s) => s && s.id), sneak: !!hp.sneaking, swing: hp.swingT > 0, pitch: hp.pitch, swim: !!hp.swimming }]);
+    ents.push([-1, 'player', +hp.pos[0].toFixed(2), +hp.pos[1].toFixed(2), +hp.pos[2].toFixed(2), +hp.yaw.toFixed(2), { name: p2pMyName() || 'Host', look: typeof Skins !== 'undefined' ? Skins.mine(g) : null, held: hp.inv.held ? hp.inv.held.id : null, armor: hp.inv.slots.slice(36, 40).map((s) => s && s.id), sneak: !!hp.sneaking, swing: hp.swingT > 0, pitch: hp.pitch, swim: !!hp.swimming }]);
     return { t: 'E', list: ents };
   }
   // a block changed in the host's world (game play, not generation): to the guests, and the chunk marked changed
