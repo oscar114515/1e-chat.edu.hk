@@ -14,11 +14,25 @@
 // 所以 p2p.js 只要把 new WebSocket(p2pUrl()) 换成 P2PSignal.connect()，其余逻辑不用改。
 // ---------------------------------------------------------------------------
 
+// ICE 服务器列表。
+// STUN 只告诉浏览器自己的公网地址（打洞），没有兜底；
+// 2026-12-17 加 TURN 中继：住宅 Wi-Fi 的对称 NAT 打洞会失败（实测同一时间手机流量能连、
+// 回家两边不同 Wi-Fi 就 30s 超时），没有中继就 100% 连不上。relayOnly 保持 false：
+// 先走 P2P 直连（快、免费、不卡），打洞失败才自动落到中继。
+// TURN 是可选的：在 netconfig.js 的 NET_CONFIG.turn 里填 {host, username, credential} 才启用。
+// 不要硬编码公共 TURN —— openrelay.metered.ca 实测已解析成黑洞 IP，配了反而拖死 ICE。
+// 免费获取：metered.ca 注册（每月免费额度）或 expressturn.com，填进 netconfig.js 即可。
+const TURN_ICE = (window.NET_CONFIG && window.NET_CONFIG.turn) || null;
 const SIGNAL_ICE = {
   iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' },
     { urls: 'stun:stun.cloudflare.com:3478' },
+    ...(TURN_ICE ? [{
+      urls: ['turn:' + TURN_ICE.host + ':80?transport=udp', 'turn:' + TURN_ICE.host + ':443?transport=udp', 'turn:' + TURN_ICE.host + ':443?transport=tcp'],
+      username: TURN_ICE.username,
+      credential: TURN_ICE.credential,
+    }] : []),
   ],
   relayOnly: false,
 };
@@ -31,6 +45,65 @@ const SIGNAL_ROOT = 'opusmc/rooms';
 const LOBBY_ROOT = 'opusmc/lobby';
 const PRESENCE_ROOT = 'opusmc/presence';
 const LOBBY_TTL = 70000;   // 超过这个时间没心跳就当房间没了
+
+// ---------------------------------------------------------------------------
+// 联机事件日志（2026-12-17）：Firebase 只存「现在的状态」，房间一关就蒸发，
+// 出了「为什么连不上」根本无从查起。所以每次入房会话的关键节点都写一条到这里：
+//   opusmc/events/{邀请码}/{pushId}  { ts, ev, peer?, detail?, del }
+// ev 的取值：room_open / room_close / join_request / allowed / denied /
+//           offer_sent / offer_recv / p2p_open / p2p_fail / host_gone /
+//           peer_drop / join_cancel
+// 每条带 del 时间戳（30 天后），新日志入库时顺手把过期的删掉 —— 自动清理，不留垃圾。
+// 查询脚本 out/mc_test/p2p_log.py 可以直接拉出来给人看。
+// ---------------------------------------------------------------------------
+const EVENT_ROOT = 'opusmc/events';
+const EVENT_TTL = 30 * 86400000;   // 保留 30 天
+const P2PLog = {
+  peer: '',
+  ev(code, ev, detail) {
+    const c = sigNormCode(code);
+    if (!c || !P2PSignal.available()) return;
+    try {
+      const db = P2PSignal.db();
+      const rec = { ts: Date.now(), ev, del: Date.now() + EVENT_TTL };
+      if (this.peer) rec.peer = this.peer;
+      if (detail !== undefined) rec.detail = String(detail).slice(0, 120);
+      const ref = db.ref(EVENT_ROOT + '/' + c);
+      ref.push(rec).catch(() => { });
+      // 顺手清掉已过期的旧日志（del 早于现在 = 超过 30 天）
+      setTimeout(() => {
+        try {
+          ref.orderByChild('del').endAt(Date.now()).once('value', (snap) => {
+            let n = 0; const ops = {};
+            snap.forEach((c2) => { if (n++ < 20) ops['/' + c2.key] = null; });
+            if (Object.keys(ops).length) ref.update(ops).catch(() => { });
+          });
+        } catch (e) { }
+      }, 5000);
+    } catch (e) { }
+  },
+  // WebRTC 实际走的是哪种连接：host=同网直连 / srflx·prflx=STUN 打洞 / relay=TURN 中继。
+  // 排查「为什么连不上」时，这个字段直接说明打洞成功没有。
+  iceType(pc, cb) {
+    try {
+      if (!pc || !pc.getStats) return cb('unknown');
+      pc.getStats().then((stats) => {
+        let best = null;
+        stats.forEach((s) => {
+          if (s.type !== 'candidate-pair' || s.nominated !== true) return;
+          if (best == null || (s.bytesSent || 0) > (best.bytesSent || 0)) best = s;
+        });
+        if (!best) return cb('unknown');
+        const id = best.localCandidateId;
+        let t = 'unknown';
+        stats.forEach((c) => {
+          if (c.id === id && c.type === 'local-candidate' && c.candidateType) t = c.candidateType;
+        });
+        cb(t);
+      }).catch(() => cb('unknown'));
+    } catch (e) { cb('unknown'); }
+  },
+};
 
 // 把 Firebase 的英文报错翻成能看懂的话
 function sigReason(e) {
@@ -106,12 +179,22 @@ class SignalSocket {
     if (this.role === 'host' && this._room) {
       try { this._room.remove(); } catch (e) { }
       if (this._lobby) { try { this._lobby.remove(); } catch (e) { } }
+      try { P2PLog.ev(this.code, 'room_close', '房主关房/退出 ' + P2PLog.peer); } catch (e) { }
     }
     // 客人离开：删掉自己的在场标记
     if (this.role === 'guest' && this._room && this.me) {
       try { this._room.child('guests/' + this.me).remove(); } catch (e) { }
     }
     setTimeout(() => { this.onclose && this.onclose({}); }, 0);
+  }
+
+  // 2026-12-17：客人主动清除自己的在场标记（断线重试前调用）。
+  // 让房主那边立刻收到 child_removed → dropPeer → 重试时重新加入走干净的握手，
+  // 而不是和残留的旧 peer 纠缠。不关闭整个信令连接（重试马上要用）。
+  selfRemove() {
+    if (this.role === 'guest' && this._room && this.me && !this._closed) {
+      try { this._room.child('guests/' + this.me).remove(); } catch (e) { }
+    }
   }
 
   // ---- 发送（与 WebSocket.send 同签名，收 JSON 字符串）----
@@ -150,6 +233,16 @@ class SignalSocket {
     const hostName = String(m.name || 'Host').slice(0, 16);
     const hostRef = room.child('host');
     await hostRef.set({ id: this.me, name: hostName, ts: Date.now() });
+    // 2026-12-17 修：写完后回读验证。之前 set 成功但 id 可能没真正落库（部分写入/冲突），
+    // 留下「只有 ts 没有 id」的鬼节点 → 大厅还挂着这间房、客人一进去就报「房主已关闭」。
+    try {
+      const back = (await hostRef.get()).val();
+      if (!back || back.id !== this.me) throw new Error('host id 没写成功');
+    } catch (e) {
+      this._emit({ t: 'error', reason: '开房间失败：联机服务没接受（再试一次）' });
+      this._shut();
+      return;
+    }
     hostRef.onDisconnect().remove();
 
     // ---- 大厅索引：写一条，别人打开「多人游戏」就能看见这间房 ----
@@ -169,28 +262,49 @@ class SignalSocket {
 
     // 有人进场 / 离场
     const guests = room.child('guests');
+    this._joinTs = new Map(); // 客人 -> 最近一次 join 的时间戳（识别断线重连）
     this._listen(guests, 'child_added', (snap) => {
       const gid = snap.key;
       if (this._seen.has(gid)) return;
       this._seen.add(gid);
       const g = snap.val() || {};
+      P2PLog.ev(code, 'join_request', '房主收到：' + (g.name || 'Guest') + ' 请求加入');
+      this._joinTs.set(gid, g.ts || 0);
       this._lobbyPush();
       this._emit({ t: 'peer', id: gid, name: g.name || 'Guest' });
     });
+    // 2026-12-17：断线重连 —— 客人用同一个身份重新 join 时，key 已存在、只更新 ts，
+    // Firebase 不会重新触发 child_added。这里看 ts 变新了就再报一次 peer，
+    // 房主端据此（120 秒内允许过的）直接重新握手，不弹新的允许框。
+    this._listen(guests, 'child_changed', (snap) => {
+      const gid = snap.key;
+      const g = snap.val() || {};
+      const old = this._joinTs.get(gid) || 0;
+      if ((g.ts || 0) > old) {
+        P2PLog.ev(code, 'join_request', '房主收到：' + (g.name || 'Guest') + ' 重新入房（断线重连）');
+        this._joinTs.set(gid, g.ts || 0);
+        if (this._seen.has(gid)) this._emit({ t: 'peer', id: gid, name: g.name || 'Guest' });
+      }
+    });
     this._listen(guests, 'child_removed', (snap) => {
       this._seen.delete(snap.key);
+      this._joinTs.delete(snap.key);
       this._lobbyPush();
       this._emit({ t: 'gone', id: snap.key });
     });
 
-    // 心跳：每 20 秒更新一次时间戳（用于判断房主是否还活着，也顺手刷新大厅条目）
+    // 心跳：每 20 秒更新一次时间戳（用于判断房主是否还活着，也顺手刷新大厅条目）。
+    // 2026-12-17 修：整体 update({id, name, ts}) 而不再只写 ts —— 万一 id/name 被断线清理
+    // 掉（「鬼房」），下一个心跳会自动补回来，鬼房自己就愈合。
     this._beat = setInterval(() => {
-      try { hostRef.child('ts').set(Date.now()); } catch (e) { }
+      try { hostRef.update({ id: this.me, name: hostName, ts: Date.now() }); } catch (e) { }
       this._lobbyPush();
     }, 20000);
 
     this._listenMail();
 
+    P2PLog.peer = hostName;
+    P2PLog.ev(code, 'room_open', '房主开房 ' + hostName);
     this._emit({ t: 'hosted', ice: SIGNAL_ICE, id: this.me });
   }
 
@@ -199,13 +313,25 @@ class SignalSocket {
     const code = sigNormCode(m.code);
     this.role = 'guest';
     this.code = code;
-    this.me = sigRid();
+    // 2026-12-17：客人整个入房会话（含重试）用同一个身份。
+    // 之前每次 _join 都随机新 id → 房主把每次重试当成新的人，反复弹「允许」框。
+    this.me = (typeof m.me === 'string' && m.me.length >= 6 && m.me.length <= 32) ? m.me : sigRid();
 
     const room = this._room = this._db.ref(SIGNAL_ROOT + '/' + code);
+    P2PLog.peer = String(m.name || 'Guest');
     const hs = await room.child('host').get();
     const host = hs.val();
+    P2PLog.ev(code, 'join_request', P2PLog.peer + ' 请求加入');
+    // 2026-12-17：心跳每 20 秒一次；超过 45 秒没心跳 = 房主已经掉线（哪怕 id 还在）。
+    // 之前只查 id 在不在，掉线后 id 残留时客人会傻等 WebRTC 30 秒才失败。
     if (!host || !host.id) {
+      P2PLog.ev(code, 'p2p_fail', '加入失败：房间不存在（房主可能已关闭）');
       this._emit({ t: 'error', reason: '没有这个本地房间（房主可能已经关闭）' });
+      return;
+    }
+    if (Date.now() - (host.ts || 0) > 45000) {
+      P2PLog.ev(code, 'p2p_fail', '加入失败：房主心跳中断（已掉线）');
+      this._emit({ t: 'error', reason: '这个房间的房主好像掉线了（心跳已中断），请让房主重新开房，或稍后再试' });
       return;
     }
     this.hostId = host.id;
@@ -217,7 +343,10 @@ class SignalSocket {
 
     // 房主关房 / 掉线 → 通知游戏
     this._listen(room.child('host'), 'value', (snap) => {
-      if (!snap.exists() && this.readyState === 1) this._emit({ t: 'closed' });
+      if (!snap.exists() && this.readyState === 1) {
+        P2PLog.ev(code, 'host_gone', P2PLog.peer + '：房主节点消失（关房或断线）');
+        this._emit({ t: 'closed' });
+      }
     });
     // 自己被房主踢掉 → 也当作房间关闭
     this._listen(meRef, 'value', (snap) => {
@@ -298,13 +427,17 @@ const P2PSignal = {
   },
 
   // 邀请码上有没有活着的房间（替代 /api/p2p/has）
+  // 2026-12-17：「活着」= 有 id 且心跳 45 秒内更新过。掉线后 id 可能残留，
+  // 之前 has() 只看 id 在不在 → 大厅还显示这间房、点进去才报「房主已关闭」，
+  // 两边状态对不上。现在掉线的房在这里直接判死，列表里就不会再出现鬼房。
   async has(code) {
     const c = sigNormCode(code);
     if (!c || !this.available()) return false;
     try {
       const snap = await this.db().ref(SIGNAL_ROOT + '/' + c + '/host').get();
       const h = snap.val();
-      return !!(h && h.id);
+      if (!h || !h.id) return false;
+      return Date.now() - (h.ts || 0) < 45000;
     } catch (e) { return false; }
   },
 

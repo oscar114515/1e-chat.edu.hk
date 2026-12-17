@@ -11,6 +11,13 @@ window.NET_CONFIG = {
   // ---------------------------------------------------------------------------
   rooms: '',
   share: '',
+  // ---------------------------------------------------------------------------
+  // turn（可选，2026-12-17 加）：WebRTC 中继。住宅 Wi-Fi 的对称 NAT 打洞失败时需要它兜底。
+  // 格式：{ host: 'turn.example.com', username: 'xxx', credential: 'yyy' }
+  // 免费获取：metered.ca 注册（每月 0.5–20GB 免费）、expressturn.com（每月 100GB 免费）。
+  // 没填就只用 STUN 直连（手机流量之间一般够用）；不要填 openrelay.metered.ca（已失效）。
+  // ---------------------------------------------------------------------------
+  turn: null,
   firebase: {
     apiKey: 'AIzaSyCLjcrOkV16YDyzSo9Rqyb_7Dgz5qnGc_Q',
     authDomain: 'mcop-5f092.firebaseapp.com',

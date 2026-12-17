@@ -54,7 +54,10 @@ class ImportScreen extends MenuScreen {
 }
 
 class LoadingScreen extends MenuScreen {
-  constructor(game, text) { super(game, null); this.text = text; this.blurBg = false; this.bgDirt = true; this.pauses = false; this.queue = null; }
+  constructor(game, text) { super(game, null); this.text = text; this.blurBg = false; this.bgDirt = true; this.pauses = false; this.queue = null; this.cancel = null; this.hideChunks = false; }
+  // 2026-12-17：入本地房间时挂一个「取消」按钮（之前只能干等或关网页）。
+  // fn 返回 true = 已自行处理（比如弹重试框），由调用方决定下一步。
+  setCancel(fn) { this.cancel = fn; if (this.game.ui.screen === this) this.layout(); }
   // waiting for a room to start on a full server: the place in the queue, a way out, and after two minutes the
   // public rooms and local rooms suggested
   setQueue(q) {
@@ -64,7 +67,9 @@ class LoadingScreen extends MenuScreen {
   }
   layout() {
     const u = this.game.ui, g = this.game, cx = u.w / 2;
-    this.widgets = !this.queue ? [] : [
+    this.widgets = !this.queue ? (this.cancel ? [
+      { x: cx - 100, y: u.h / 2 + 44, w: 200, h: 20, label: '取消', onClick: () => { const f = this.cancel; this.cancel = null; try { f(); } catch (e) { } } },
+    ] : []) : [
       { x: cx - 100, y: u.h / 2 + 60, w: 200, h: 20, label: '去公开房间（加入正在玩的）', onClick: () => { g.leaveServer(); g.ui.open(new MultiplayerScreen(g, null)); } },
       { x: cx - 100, y: u.h / 2 + 84, w: 200, h: 20, label: '取消排队', onClick: () => { g.leaveServer(); } },
     ];
@@ -81,6 +86,12 @@ class LoadingScreen extends MenuScreen {
     }
     const msg = this.text || '正在生成地形…';
     Font.center(c, msg, ui.w / 2, ui.h / 2 - 20, '#FFFFFF');
+    // 2026-12-17：入房间握手阶段的「区块 N」显示的是本机背景地形的数字，不是房间的进度，
+    // 会误导玩家以为「一直在加载」。那个阶段隐藏它，只显示真实阶段文字。
+    if (this.hideChunks) {
+      if (this.cancel) Font.center(c, '（连接建立前可以点「取消」退出）', ui.w / 2, ui.h / 2 + 14, '#A0A0A0');
+      return;
+    }
     const p = g.loadProgress || 0, bw = 182, bx = Math.floor(ui.w / 2 - bw / 2), by = Math.floor(ui.h / 2);
     c.fillStyle = '#808080'; c.fillRect(bx, by, bw, 3);
     c.fillStyle = '#80FF80'; c.fillRect(bx, by, Math.floor(bw * p), 3);

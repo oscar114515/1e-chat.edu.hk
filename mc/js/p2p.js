@@ -112,7 +112,7 @@ class GuestAvatar extends NetPlayer {
 
 // ================================== the host ==================================
 class LocalHost {
-  constructor(g, code) { this.g = g; this.code = code; this.peers = new Map(); this.nextEnt = 1; this.blocks = []; this.beSent = new Map(); this.state = 'connecting'; this.chunkLists = new Map(); }
+  constructor(g, code) { this.g = g; this.code = code; this.peers = new Map(); this.nextEnt = 1; this.blocks = []; this.beSent = new Map(); this.state = 'connecting'; this.chunkLists = new Map(); this.recentAllow = new Map(); }
   open() {
     return new Promise((res, rej) => {
       const ws = this.ws = p2pSignalConnect();
@@ -133,6 +133,14 @@ class LocalHost {
   sig(id, data) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify({ t: 'signal', to: id, data })); }
   // 有人要进来：先问房主（我的世界中国版那样，弹提示问允许不允许）
   askPeer(id, name) {
+    // 2026-12-17：同一个身份（me）重试入房 —— 链接断了重新握手，或信令重连后重发 join。
+    // 不重复弹「允许」框；120 秒内允许过的直接放行，否则保持排队等房主处理。
+    if (this.recentAllow && this.recentAllow.get(id) && Date.now() - this.recentAllow.get(id) < 120000) {
+      const ex = this.peers.get(id);
+      if (ex && ex.state !== 'open') { this.dropPeer(id, '连接中断，正在重连'); }
+      if (!this.peers.has(id)) this.addPeer(id, name || (ex && ex.name) || 'Guest');
+      return;
+    }
     if (!this.pending) this.pending = [];
     if (this.peers.has(id)) return;
     if (this.pending.some((q) => q.id === id)) return;
@@ -162,10 +170,15 @@ class LocalHost {
         }
       } catch (e) { }
       if (ok) {
+        // 2026-12-17：记住这次允许 —— 120 秒内同一个客人重试时不再弹框
+        if (!this.recentAllow) this.recentAllow = new Map();
+        this.recentAllow.set(q.id, Date.now());
+        try { P2PLog.ev(this.code, 'allowed', '房主允许 ' + q.name); } catch (e) { }
         this.g.ui.message(q.name + ' 正在进入你的世界…', '#55FF55');
         this.addPeer(q.id, q.name);
       } else {
         // 让客人立刻收到「被拒绝」，而不是干等超时
+        try { P2PLog.ev(this.code, 'denied', '房主拒绝 ' + q.name); } catch (e) { }
         try { this.sig(q.id, { t: 'rejected' }); } catch (e) { }
         try { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify({ t: 'leave', id: q.id })); } catch (e) { }
         this.g.ui.message('已拒绝 ' + q.name + ' 的加入请求', '#FFAA00');
@@ -178,24 +191,63 @@ class LocalHost {
   // 房主正在考虑要不要放人进来（暂停菜单里显示一下，免得忘了）
   get askingName() { return this._asking ? this._asking.name : ''; }
   async addPeer(id, name) {
-    const p = { id, name, avatar: null, state: null, look: null, joined: false };
+    const p = { id, name, avatar: null, state: null, look: null, joined: false, offerN: 0 };
     p.link = new P2PLink(this.ice, (m) => this.onMsg(p, m), (st) => {
-      if (st === 'open') this.welcome(p);
-      if ((st === 'failed' || st === 'closed' || st === 'disconnected') && this.peers.get(id) === p) this.dropPeer(id, st === 'failed' ? '没连上（网络不通）' : '离开了');
+      if (st === 'open') {
+        p.state = 'open';
+        try { P2PLog.iceType(p.link.pc, (t) => P2PLog.ev(this.code, 'p2p_open', name + ' 连通（' + t + '）')); } catch (e) { }
+        this.welcome(p);
+      }
+      if ((st === 'failed' || st === 'closed' || st === 'disconnected') && this.peers.get(id) === p) {
+        if (!p.joined) {
+          try { P2PLog.ev(this.code, 'p2p_fail', name + ' 握手中断（' + st + '）'); } catch (e) { }
+          this._offerWatch(id, p); return; // 还没进世界的：走重试，不一断就死
+        }
+        try { P2PLog.ev(this.code, 'p2p_fail', name + ' 游戏中断开（' + st + '）'); } catch (e) { }
+        this.dropPeer(id, st === 'failed' ? '没连上（网络不通）' : '离开了');
+      }
     });
     const pc = p.link.make((d) => this.sig(id, d));
     p.link.wire(pc.createDataChannel('game', { ordered: true }));
     this.peers.set(id, p);
     await pc.setLocalDescription(await pc.createOffer());
     this.sig(id, { sdp: pc.localDescription.toJSON() });
-    // (no answer within 30 s: let go)
-    setTimeout(() => { if (this.peers.get(id) === p && !p.joined) this.dropPeer(id, '没连上（网络不通）'); }, 30000);
+    p.offerN++;
+    try { P2PLog.ev(this.code, 'offer_sent', '房主向 ' + p.name + ' 发 offer（第 ' + p.offerN + ' 次）'); } catch (e) { }
+    // (no answer within 30 s: let go) —— 2026-12-17 改成先自动重发 2 次 offer 再放弃
+    this._offerWatch(id, p);
+  }
+  // 2026-12-17：offer 发出去后 30 秒没人应答 —— 以前直接踢掉；现在重发最多 2 次
+  // （客人那边断线重连、信令晚到都能接上），还不行才放弃。
+  _offerWatch(id, p) {
+    if (this.peers.get(id) !== p || p.state === 'open') return;
+    clearTimeout(p._wt);
+    p._wt = setTimeout(async () => {
+      if (this.peers.get(id) !== p || p.state === 'open') return;
+      p.offerN++;
+      if (p.offerN <= 3) {
+        try {
+          // 2026-12-17：pc 已经死的话，同一个 offer 发多少次都没用 —— 重新生成
+          const pcx = p.link.pc;
+          if (!pcx || pcx.connectionState === 'closed' || pcx.connectionState === 'failed') {
+            const op = pcx.setLocalDescription(await pcx.createOffer());
+            if (op) await op;
+          }
+          this.sig(id, { sdp: pcx.localDescription.toJSON() });
+        } catch (e) { }
+        this.g.ui.message(`${p.name} 连接没建好，正在重发邀请（${p.offerN - 1}/2）…`, '#FFAA00');
+        this._offerWatch(id, p);
+      } else {
+        this.dropPeer(id, '没连上（网络不通）');
+      }
+    }, 30000);
   }
   dropPeer(id, why) {
     const p = this.peers.get(id); if (!p) return;
     this.peers.delete(id);
     p.link.close();
     if (p.avatar) p.avatar.dead = true;
+    try { P2PLog.ev(this.code, 'peer_drop', p.name + ' 离开：' + why); } catch (e) { }
     if (p.joined) { this.g.ui.message(`${p.name} ${why}`, '#FFFF55'); this.toAll({ t: 'chat', sys: true, text: `${p.name} ${why}` }); }
     if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify({ t: 'leave', id }));
   }
@@ -215,6 +267,7 @@ class LocalHost {
   // the first message: the world (seed, settings, the host's changed chunks and its block entities), the guest's own
   // last visit, where to appear
   welcome(p) {
+    if (p.joined) return; // 2026-12-17：pc 与 datachannel 都会报 'open'，只欢迎一次
     const g = this.g, w = g.world, m = g.worldMeta;
     const keys = new Set(w.savedIndex || []);
     for (const ch of w.chunks.values()) if (ch.modified) keys.add(ckey(ch.cx, ch.cz));
@@ -354,42 +407,152 @@ class JoinRequestScreen extends ConfirmScreen {
   }
 }
 
+// 2026-12-17：入本地房间失败（握手超时、信令断、房主掉线）时的「重试 / 取消」界面。
+// 可以无限点「重试」直到连上，只有「取消」才返回 —— 对应「断线后站在这里、可一直重试」。
+class RetryJoinScreen extends MenuScreen {
+  constructor(game, o) {
+    super(game, (o && o.title) || '连接失败');
+    this.reason = (o && o.reason) || '';
+    this.tip = (o && o.tip) || '';
+    this.onRetry = o && o.onRetry;
+    this.onCancel = o && o.onCancel;
+    this.titleY = 56;
+    this.pauses = false;
+  }
+  layout() {
+    const u = this.game.ui, cx = u.w / 2, y = Math.floor(u.h / 6 + 150);
+    this.widgets = [
+      { x: cx - 155, y, w: 150, h: 20, label: '重试', onClick: () => this.onRetry && this.onRetry() },
+      { x: cx + 5, y, w: 150, h: 20, label: '取消', onClick: () => this.onCancel && this.onCancel() },
+    ];
+  }
+  drawExtra(ui) {
+    const c = ui.ctx, cx = ui.w / 2;
+    let yy = 84;
+    if (this.reason) { Font.center(c, fitText(this.reason, Math.min(ui.w - 24, 420)), cx, yy, '#FFFFFF'); yy += 16; }
+    if (this.tip) { Font.center(c, fitText(this.tip, Math.min(ui.w - 24, 420)), cx, yy, '#A0A0A0'); }
+  }
+  onEsc() { if (this.onCancel) this.onCancel(); }
+}
+
 // ================================== the guest ==================================
 class LocalGuest {
-  constructor(g, code, name) { this.g = g; this.code = code; this.name = name; this.reqs = new Map(); this.nextReq = 1; this.mirrors = new Map(); this.picks = new Map(); this.beSnap = new Map(); this.outBlocks = []; this.state = 'connecting'; }
+  constructor(g, code, name, parent) { this.g = g; this.code = code; this.name = name; this.parent = parent || null; this.reqs = new Map(); this.nextReq = 1; this.mirrors = new Map(); this.picks = new Map(); this.beSnap = new Map(); this.outBlocks = []; this.state = 'connecting';
+    // 2026-12-17：整个入房会话用同一个身份。重试时房主端认得这位（120 秒内允许过就不再弹框），
+    // 不会出现「重试一次、房主那边又弹一次允许/拒绝」。
+    this.me = sigRid(); this._cancelled = false; }
+  // 2026-12-17：入房流程重做。以前任何一步失败都直接弹「没能进入本地房间」丢回标题；
+  // 现在失败停在「重试 / 取消」界面，可以无限重试（断线重连、房主刚掉线都能等回来），
+  // 只有点「取消」才走人。
   join() {
-    return new Promise((res, rej) => {
-      this.res = res; this.rej = rej;
-      const ws = this.ws = p2pSignalConnect();
-      ws.onopen = () => ws.send(JSON.stringify({ t: 'join', code: this.code, token: Account.token || undefined, name: this.name }));
-      ws.onmessage = (e) => {
-        let m; try { m = JSON.parse(e.data); } catch (err) { return; }
-        if (m.t === 'joined') {
-          this.hostName = m.host;
-          this.link = new P2PLink(m.ice, (x) => this.onMsg(x), (st) => {
-            if ((st === 'failed' || st === 'closed' || st === 'disconnected') && this.state !== 'left') this.lost(st === 'failed' ? '没连上房主（网络不通：可以换个网络再试，或者让房主开服务器上的公开房间）' : '和房主的连接断开了');
-          });
-          const pc = this.link.make((d) => ws.send(JSON.stringify({ t: 'signal', data: d })));
-          pc.ondatachannel = (ev) => this.link.wire(ev.channel);
-          setTimeout(() => { if (this.state === 'connecting') this.lost('连接超时：房主的网络可能不通'); }, 30000);
-        } else if (m.t === 'signal') {
-          // 房主点了「拒绝」：立刻告诉他，不用等 30 秒超时
-          if (m.data && m.data.t === 'rejected') { this.lost('房主拒绝了你的加入请求'); return; }
-          this.link && this.link.signal(m.data, (d) => ws.send(JSON.stringify({ t: 'signal', data: d }))).catch((err) => console.warn('p2p', err));
-        }
-        else if (m.t === 'error') { this.state = 'left'; rej(new Error(m.reason)); }
-        else if (m.t === 'closed') this.lost('房主关闭了房间');
-      };
-      ws.onerror = () => { if (this.state === 'connecting') { this.state = 'left'; rej(new Error('连不上游戏服务器')); } };
-    });
+    if (!this._pending) this._pending = new Promise((res, rej) => { this.res = res; this.rej = rej; });
+    this._attempt();
+    return this._pending;
   }
-  lost(why) {
-    if (this.state === 'left') return;
+  _attempt() {
+    if (this._cancelled) return;
+    this.state = 'connecting';
+    this.attemptN = (this.attemptN || 0) + 1;
+    this._phase(this.attemptN === 1 ? '正在连接本地房间 ' + this.code + '…' : '正在重新连接（第 ' + this.attemptN + ' 次）…');
+    const ws = this.ws = p2pSignalConnect();
+    ws.onopen = () => ws.send(JSON.stringify({ t: 'join', code: this.code, token: Account.token || undefined, name: this.name, me: this.me }));
+    ws.onmessage = (e) => {
+      let m; try { m = JSON.parse(e.data); } catch (err) { return; }
+      if (m.t === 'joined') {
+        this.hostName = m.host;
+        // 2026-12-17：'joined' 只代表「请求已送到房主」，不是「房主已允许」。
+        // 房主点「允许」之前，真正发生的事是等 offer —— 提示要如实说。
+        this._phase('请求已发送，等待房主允许…');
+        const link = new P2PLink(m.ice, (x) => { if (this.link === link) this.onMsg(x); }, (st) => {
+          // 2026-12-17：this.link === link —— 上一次尝试的旧连接晚到的断开事件
+          // 不能误杀正在进行的新一轮重试。
+          if (this.link !== link) return;
+          if (st === 'open') {
+            try { P2PLog.iceType(link.pc, (t) => P2PLog.ev(this.code, 'p2p_open', this.name + ' 连通（' + t + '）')); } catch (e) { }
+            return;
+          }
+          // 进房途中 和 游戏中 断开，都走「重试 / 取消」，不再一断就踢回标题。
+          // 游戏中的重试 = 重新进一次房：位置和背包由房主那边存的 pstate 恢复。
+          if (st === 'failed' || st === 'closed' || st === 'disconnected') {
+            if (this.state === 'connecting') this._fail('和房主的连接还没建好就断了（网络可能不稳定，点「重试」再试）', 'p2p ' + st);
+            else if (this.state === 'joined') this._fail('和房主的连接断开了', 'p2p ' + st);
+          }
+        });
+        this.link = link;
+        const pc = link.make((d) => { if (this.ws === ws) ws.send(JSON.stringify({ t: 'signal', data: d })); });
+        pc.ondatachannel = (ev) => { if (this.link === link) link.wire(ev.channel); };
+        this._hsTimer = setTimeout(() => { if (this.state === 'connecting' && !this._cancelled) this._fail('还没连上：可能房主还没允许，或两边网络没法直连（点「重试」再试，或让房主先允许）', '30s 握手超时'); }, 30000);
+      } else if (m.t === 'signal') {
+        // 房主点了「拒绝」：立刻告诉他，不用等 30 秒超时
+        if (m.data && m.data.t === 'rejected') { this._fail('房主拒绝了你的加入请求', 'denied'); return; }
+        // 收到 offer = 房主已允许，开始真正握手
+        if (m.data && m.data.sdp) {
+          this._phase('房主已允许，正在建立连接…');
+          try { P2PLog.ev(this.code, 'offer_recv', this.name + ' 收到房主 offer'); } catch (e) { }
+        }
+        if (this.link) this.link.signal(m.data, (d) => { if (this.ws === ws) ws.send(JSON.stringify({ t: 'signal', data: d })); }).catch((err) => console.warn('p2p', err));
+      }
+      else if (m.t === 'error') { if (this.ws === ws) this._fail(String(m.reason || '联机服务出错了'), 'signal error: ' + (m.reason || '?')); }
+      else if (m.t === 'closed') { if (this.ws === ws) this._fail('房主关闭了房间（或房主掉线了）', 'room closed'); }
+    };
+    // 2026-12-17：旧连接（上一次尝试的 ws）在重试之后才慢慢关闭/报错时，
+    // 不能再把它当成「当前这次」的失败 —— 用 this.ws === ws 区分新旧。
+    ws.onerror = () => { if (this.ws === ws && this.state === 'connecting' && !this._cancelled) this._fail('连不上联机服务（检查一下网络）', 'ws error'); };
+  }
+  // 失败（无论进房途中还是游戏中断开）：弹「重试 / 取消」，可以无限重试。
+  // 客人在 Firebase 的在场标记保留（ws 的 onDisconnect 会兜底清理），
+  // 重试时同一身份重新 join → 房主收到 child_changed → 认得这位（120 秒内允许过不弹框）。
+  _fail(why, reason) {
+    if (this.state === 'left' || this._cancelled) return;
     const was = this.state; this.state = 'left';
-    try { this.link && this.link.close(); } catch (e) { } try { this.ws && this.ws.close(); } catch (e) { }
+    if (this._hsTimer) { clearTimeout(this._hsTimer); this._hsTimer = null; }
+    this._cleanupAttempt();
+    try { P2PLog.ev(this.code, 'p2p_fail', this.name + ' 失败（' + (reason || why) + '）'); } catch (e) { }
     const g = this.g;
-    if (was === 'connecting') { this.rej && this.rej(new Error(why)); return; }
-    if (g.p2pGuest === this) { g.p2pGuest = null; g.worldMeta = null; g.startTitle(); g.ui.open(new ConfirmScreen(g, '离开了本地房间', why, '返回标题画面', () => g.ui.open(new TitleScreen(g)))); }
+    if (was === 'joined') {
+      // 游戏中断开：清掉本地世界状态，重试时重新加载
+      g.p2pGuest = null; g.worldMeta = null; this.mirrors.clear();
+      try { g.startTitle(); } catch (e) { }
+    }
+    g.ui.open(new RetryJoinScreen(g, {
+      title: was === 'joined' ? '和房主的连接断开了' : '进入本地房间失败',
+      reason: why,
+      tip: '可以一直点「重试」，连上为止；点「取消」返回',
+      onRetry: () => { this.mirrors.clear(); this.join(); },
+      onCancel: () => this._cancel(was === 'joined'),
+    }));
+  }
+  // 兼容旧调用（onMsg 里的 kicked / closed / welcome 失败）
+  lost(why) { this._fail(why); }
+  _cancel(fromGame) {
+    if (this._cancelled) return;
+    this._cancelled = true; this.state = 'left';
+    if (this._hsTimer) { clearTimeout(this._hsTimer); this._hsTimer = null; }
+    try { P2PLog.ev(this.code, 'join_cancel', this.name + ' 取消入房（第 ' + ((this.attemptN || 0) + 1) + ' 次尝试）'); } catch (e) { }
+    this._cleanupAttempt();
+    const g = this.g;
+    g.p2pGuest = null;
+    if (fromGame) { g.worldMeta = null; this.mirrors.clear(); }
+    try { g.startTitle(); } catch (e) { }
+    g.ui.open(this.parent || new TitleScreen(g));
+    if (this._pending) { this._pending = null; this.res && this.res(); }
+    this.attemptN = 0;
+  }
+  _cleanupAttempt() {
+    try { this.link && this.link.close(); } catch (e) { } try { this.ws && this.ws.close(); } catch (e) { }
+    this.link = null; this.ws = null;
+  }
+  // 入房阶段的载入画面：只显示真实阶段文字，带「取消」。
+  // 2026-12-17：这里以前显示的「区块 N」其实是标题背景世界的生成数，跟房间毫无关系，
+  // 但玩家一直盯着它以为在加载房间（数字会飙到一百几），误导成「一直在加载」。
+  _phase(text) {
+    if (this._cancelled) return;
+    const g = this.g;
+    let ls = (g.ui.screen instanceof LoadingScreen && !g.ui.screen.queue) ? g.ui.screen : null;
+    if (!ls) { g.ui.open(new LoadingScreen(g, text)); ls = g.ui.screen; }
+    else ls.text = text;
+    ls.hideChunks = true;
+    if (!ls.cancel) ls.setCancel(() => this._cancel());
   }
   leave() {
     if (this.state === 'left') return;
@@ -409,12 +572,20 @@ class LocalGuest {
     this.keys = new Set(this.wkeys || []);
     for (const [k, be] of this.wbes || []) this.beSnap.set(k, beJson(be));
     g.p2pGuest = this; this.state = 'joined';
-    await g.loadWorld(id);
+    // 2026-12-17：进世界阶段换成真正的载入画面（这时「区块 N」才是房间里世界的进度）
+    if (g.ui.screen instanceof LoadingScreen && !g.ui.screen.queue) g.ui.open(new LoadingScreen(g, '正在加载世界…'));
+    try {
+      await g.loadWorld(id);
+    } catch (e) {
+      // 进世界失败（比如存档读不出来）：别卡死在载入画面，给个能重试的出口
+      this._fail('进入房间的世界时出错：' + e.message);
+      return;
+    }
     // a first visit: next to the host
     if (!m.saved && m.near) { const p = g.player; p.pos = [m.near[0] + 1, m.near[1] + 0.5, m.near[2] + 1]; p.prev = [...p.pos]; p.spawn = m.spawn; }
     if (m.sponsor && m.sponsor.text) g.pendingPin = { text: String(m.sponsor.text).slice(0, 80), ms: clamp(+m.sponsor.seconds || 30, 0, 300) * 1000 };
     g.ui.message(`已进入 ${m.host} 的本地房间` + (m.players && m.players.length ? `（还有 ${m.players.join('、')}）` : ''), '#55FF55');
-    this.res && this.res();
+    if (this._pending) { this._pending = null; this.res && this.res(); }
   }
   onMsg(m) {
     const g = this.g;
@@ -747,10 +918,8 @@ class LocalRoomStatusScreen extends MenuScreen {
 async function joinLocalRoom(g, code, parent) {
   const name = p2pMyName() || nameOnly(g.settings.netName || '') || ('Steve' + Math.floor(Math.random() * 900 + 100));
   g.ui.hideInput();
-  g.ui.open(new LoadingScreen(g, '正在连接本地房间 ' + code + '…'));
-  const G = new LocalGuest(g, code, name);
-  try { await G.join(); }
-  catch (e) { g.ui.open(new ConfirmScreen(g, '没能进入本地房间', e.message, '返回', () => g.ui.open(parent || new TitleScreen(g)))); }
+  const G = new LocalGuest(g, code, name, parent);
+  await G.join();
 }
 
 // ---------------------------------------------------------------------------
