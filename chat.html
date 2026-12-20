@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' 'sha256-b8cvi1lHwsDJMuLk/xf7zSZ4NA0HRI/OORLUdloXPmE=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com https://challenges.cloudflare.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://oscar-nas.taila1f9c2.ts.net:8443 https://*.firebasedatabase.app wss://*.firebasedatabase.app https://challenges.cloudflare.com https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com https://challenges.cloudflare.com;worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';manifest-src 'self';object-src 'none';form-action 'none';script-src 'self' https://cdn.jsdelivr.net 'sha256-rAtXzYw6u0nL18ffbfImL8iInzisQM1LX8BZzHHE+Vc=' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com https://challenges.cloudflare.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tile.openstreetmap.org https://www.openstreetmap.org https://oscar114515.github.io;font-src 'self' data:;media-src 'self' data: blob:;connect-src 'self' https://oscar-nas.taila1f9c2.ts.net:8443 https://*.firebasedatabase.app wss://*.firebasedatabase.app https://challenges.cloudflare.com https://note3-prev-api.askdiandian.com https://nominatim.openstreetmap.org https://data.weather.gov.hk https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://e-fb-a5b1d.firebaseapp.com https://apis.google.com https://accounts.google.com;frame-src 'self' intent: https://meet.jit.si https://*.firebasedatabase.app https://e-fb-a5b1d.firebaseapp.com https://accounts.google.com https://apis.google.com https://challenges.cloudflare.com;worker-src 'self' blob:">
 <!-- v1.40.1：還原 yjtai.cc.cd 登入頁用的 Font Awesome 品牌圖示（本地字庫，無外部請求） -->
 <link rel="stylesheet" href="fa/fa.css">
 <!-- PWA：加到主畫面後全屏運行，離線可開 -->
@@ -81,6 +81,93 @@ input::placeholder,textarea::placeholder{color:var(--text-sub);opacity:.8}
 .dot-red{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef4444;margin-left:5px;
   vertical-align:middle;animation:dotPulse 1.6s ease-in-out infinite}
 @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+
+/* ═══ v1.40.4 新增功能層（NW）—— 只在 body.ui-m3 下生效 ═══ */
+.nw-hide{display:none!important}
+body.ui-m3 .nw-hbtn{font-size:15px}
+.nw-edited{font-size:10px;opacity:.62;margin-left:4px}
+.nw-pin{font-size:10.5px;margin-left:5px;color:#b06a00}
+.nw-saved{font-size:10.5px;margin-left:4px;color:#2f6fed}
+.nw-burn{font-size:10.5px;margin-left:4px;color:#b42318}
+/* 首頁清單條（釘選訊息） */
+.nw-pinbar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:linear-gradient(135deg,rgba(47,111,237,.10),rgba(56,189,248,.08));border-bottom:1px solid var(--border,#e3e8f2);font-size:12.5px;cursor:pointer;overflow:hidden;white-space:nowrap}
+.nw-pinbar .t{color:#22407f;font-weight:700;flex:0 0 auto}
+.nw-pinbar .x{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.nw-pinbar .c{color:var(--text-muted,#5b6678);flex:0 0 auto}
+/* 多選工具列 */
+.nw-selectbar{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;background:var(--bg-card,#fff);border-bottom:1px solid var(--border,#e3e8f2);box-shadow:0 4px 14px rgba(0,0,0,.08);font-size:12.5px}
+.nw-selectbar .nw-count{font-weight:700;color:#22407f;margin-right:auto}
+.nw-selectbar button{border:1px solid var(--border,#dfe5ef);background:var(--bg-card,#fff);color:var(--text-main,#1a2233);border-radius:9px;padding:5px 10px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.nw-selectbar button.danger{color:#b42318;border-color:#f3c4c0}
+.msg.nw-sel{outline:2px solid #2f6fed;outline-offset:-2px;border-radius:12px}
+.msg.nw-sel::before{content:'✓';position:absolute;left:-4px;top:0;width:18px;height:18px;border-radius:50%;background:#2f6fed;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;z-index:3}
+/* 通用 NW 彈窗（走 ncard 風格） */
+.nw-mask{position:fixed;inset:0;background:rgba(10,16,30,.5);z-index:1200;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.nw-mask{align-items:center}}
+.nw-sheet{background:var(--bg-card,#fff);color:var(--text-main,#1a2233);width:100%;max-width:560px;max-height:86vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+@media(min-width:700px){.nw-sheet{border-radius:18px}}
+.nw-sheet h3{margin:0;padding:14px 16px 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+.nw-sheet .nw-x{margin-left:auto;border:none;background:transparent;color:var(--text-muted,#5b6678);font-size:18px;cursor:pointer;line-height:1}
+.nw-sheet .nw-b{padding:4px 16px 16px;overflow-y:auto;font-size:13.5px;line-height:1.6}
+.nw-sheet .nw-f{padding:10px 16px 14px;border-top:1px solid var(--border,#e3e8f2);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.nw-in{width:100%;box-sizing:border-box;border:1px solid var(--border,#dfe5ef);border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit;background:var(--bg-input,#f7f9fe);color:var(--text-main,#1a2233)}
+textarea.nw-in{resize:vertical;line-height:1.6}
+.nw-lbl{display:block;font-size:12px;font-weight:700;color:var(--text-muted,#5b6678);margin:10px 0 4px}
+.nw-btn{border:1px solid var(--border,#dfe5ef);background:var(--bg-card,#fff);color:var(--text-main,#1a2233);border-radius:10px;padding:8px 14px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.nw-btn.primary{background:#2f6fed;border-color:#2f6fed;color:#fff;font-weight:700}
+.nw-btn.danger{color:#b42318;border-color:#f3c4c0}
+.nw-btn.sm{padding:4px 9px;font-size:12.5px}
+.nw-list{display:flex;flex-direction:column;gap:8px}
+.nw-item{border:1px solid var(--border,#e3e8f2);background:var(--bg-input,#f7f9fe);border-radius:12px;padding:9px 11px}
+.nw-item .dup{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px}
+.nw-item .sub{font-size:11.5px;color:var(--text-muted,#5b6678);margin-top:4px}
+.nw-item .nw-del{margin-left:auto;border:none;background:transparent;color:#b42318;font-size:12px;cursor:pointer;font-family:inherit}
+.nw-chip{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;background:#e7f0ff;color:#1d63c9}
+.nw-empty{text-align:center;color:var(--text-muted,#5b6678);font-size:12.5px;padding:16px 0}
+.nw-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
+.nw-tab{flex:0 0 auto;border:1px solid var(--border,#e3e8f2);background:var(--bg-input,#f7f9fe);color:var(--text-main,#1a2233);border-radius:999px;padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.nw-tab.on{background:#2f6fed;border-color:#2f6fed;color:#fff;font-weight:700}
+.nw-hub{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nw-hub button{text-align:left;border:1px solid var(--border,#e3e8f2);background:var(--bg-input,#f7f9fe);border-radius:12px;padding:10px;cursor:pointer;font-family:inherit;color:var(--text-main,#1a2233);display:flex;flex-direction:column;gap:2px}
+.nw-hub button b{font-size:13.5px}
+.nw-hub button span{font-size:11px;color:var(--text-muted,#5b6678)}
+.nw-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.nw-cal .d{border:1px solid var(--border,#e3e8f2);border-radius:8px;min-height:44px;padding:3px 4px;font-size:11px;background:var(--bg-card,#fff);cursor:pointer;position:relative;overflow:hidden}
+.nw-cal .d.dim{opacity:.35;cursor:default}
+.nw-cal .d.today{border-color:#2f6fed;box-shadow:inset 0 0 0 1.5px #2f6fed}
+.nw-cal .d .ev{display:block;background:#2f6fed;color:#fff;border-radius:4px;font-size:9.5px;padding:0 3px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nw-cal .d .ev.e2{background:#128a4b}.nw-cal .d .ev.e3{background:#b06a00}
+.nw-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}
+.nw-ph .p{border-radius:10px;overflow:hidden;border:1px solid var(--border,#e3e8f2);background:var(--bg-input,#f7f9fe);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.nw-ph .p img{width:100%;height:100%;object-fit:cover;display:block}
+.nw-ev{display:flex;flex-direction:column;gap:6px}
+.nw-ev .row{display:flex;align-items:center;gap:8px;font-size:13px}
+.nw-ev .row b{flex:1;min-width:0}
+.nw-ev .cnt{font-size:11.5px;color:var(--text-muted,#5b6678)}
+.nw-ev .go{padding:3px 10px;font-size:12px}
+.nw-ev .go.on{background:#e6f6ec;border-color:#bfe5cd;color:#0f6b3a;font-weight:700}
+.nw-blockrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--border,#e3e8f2);font-size:13.5px}
+.nw-blockrow .u{flex:1;min-width:0}
+.nw-blockrow .u small{display:block;font-size:11px;color:var(--text-muted,#5b6678)}
+.nw-kv{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border,#e3e8f2);font-size:13.5px}
+.nw-kv .k{flex:1;min-width:0}
+.nw-kv .k small{display:block;font-size:11.5px;color:var(--text-muted,#5b6678)}
+.nw-switch{position:relative;width:42px;height:24px;flex:0 0 auto;border-radius:999px;background:#cbd5e1;border:none;cursor:pointer;transition:background .18s}
+.nw-switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .18s}
+.nw-switch.on{background:#2f6fed}
+.nw-switch.on::after{left:21px}
+.nw-select{width:100%;border:1px solid var(--border,#dfe5ef);border-radius:10px;padding:8px 10px;font-size:13.5px;font-family:inherit;background:var(--bg-card,#fff);color:var(--text-main,#1a2233)}
+.nw-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.nw-row .nw-in{flex:1 1 120px;width:auto}
+.nw-imgprev{max-width:100%;max-height:36vh;border-radius:10px;display:block;margin:6px 0;border:1px solid var(--border,#e3e8f2)}
+.nw-markbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.nw-markbar button{border:1px solid var(--border,#dfe5ef);background:var(--bg-card,#fff);color:var(--text-main,#1a2233);border-radius:9px;padding:5px 9px;font-size:12px;cursor:pointer;font-family:inherit}
+.nw-markbar button.on{background:#2f6fed;border-color:#2f6fed;color:#fff}
+.nw-prog{height:8px;background:#e9eef7;border-radius:999px;overflow:hidden;margin:8px 0}
+.nw-prog i{display:block;height:100%;background:#2f6fed}
+.nw-filetag{display:inline-block;font-size:10.5px;background:#eef1f6;color:#4b5563;border-radius:5px;padding:0 5px;margin-left:4px}
+.nw-tip{font-size:11.5px;color:var(--text-muted,#5b6678);line-height:1.65;margin-top:8px}
+.nw-datehdr{font-size:12px;font-weight:800;color:#22407f;margin:10px 0 2px}
 
 /* ═══ 農場 / 小遊戲 ═══ */
 .farm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0}
@@ -4319,6 +4406,7 @@ body.ui-apple .gcard .gcard{border-radius:calc(var(--r-3) - 4px)}
         <option value="en">EN</option>
       </select>
       <button class="hbtn" id="searchToggleBtn" data-action="toggleSearch" title="搜尋"><svg class="ico" style="width:15px;height:15px"><use href="#i-search"/></svg></button>
+      <button class="hbtn nw-hbtn" id="nwMenuBtn" data-nw="menu" title="班級空間">▦</button>
       <button class="hbtn" id="moreBtn" data-action="toggleMoreMenu" title="更多">⋮</button>
       <button class="hbtn" data-action="logout">登出</button>
     </div>
@@ -4330,6 +4418,7 @@ body.ui-apple .gcard .gcard{border-radius:calc(var(--r-3) - 4px)}
     <button data-action="logout">登出</button>
   </div>
 
+  <div id="nwPinBar" class="nw-pinbar hidden"></div>
   <div id="todayBar">
     <span class="tb-icon">📅</span>
     <div class="tb-text" id="todayBarText"></div>
@@ -4341,6 +4430,7 @@ body.ui-apple .gcard .gcard{border-radius:calc(var(--r-3) - 4px)}
     <input id="searchInput" placeholder="搜尋訊息...">
   </div>
 
+  <div id="nwSelectBar" class="nw-selectbar hidden"></div>
   <div id="chatBox"><div class="empty">載入訊息中...</div><button id="scrollToBottomBtn" data-action="scrollToBottom" title="回到最新">↓</button></div>
 
   <div id="inputBar">
@@ -4361,6 +4451,7 @@ body.ui-apple .gcard .gcard{border-radius:calc(var(--r-3) - 4px)}
     <div class="pi" data-action="openStickerPage"><div class="pic">😎</div><div class="pit">表情包</div></div>
     <div class="pi" data-action="openPollCreate"><div class="pic"><svg class="ico"><use href="#i-poll"/></svg></div><div class="pit">投票</div></div>
     <div class="pi" data-action="openNoticeCreate"><div class="pic"><svg class="ico"><use href="#i-megaphone"/></svg></div><div class="pit">公告</div></div>
+    <div class="pi" data-nw="menu"><div class="pic"><svg class="ico"><use href="#i-file"/></svg></div><div class="pit">班級空間</div></div>
     <div class="pi" data-action="openGames"><div class="pic"><svg class="ico"><use href="#i-gamepad"/></svg></div><div class="pit">小遊戲</div></div>
       <div class="pi" data-action="callClass"><span class="mt-tag">維護中</span><div class="pic"><svg class="ico"><use href="#i-video"/></svg></div><div class="pit">視訊通話</div></div>
     </div>
@@ -4398,7 +4489,7 @@ import { getAuth, signInWithPopup, GoogleAuthProvider, signOut } from "https://w
 const firebaseConfig={apiKey:"AIzaSyCO0QP8S01jrmSeTWg2_UxOwDM4jsFya0o",authDomain:"e-fb-a5b1d.firebaseapp.com",databaseURL:"https://e-fb-a5b1d-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"e-fb-a5b1d",storageBucket:"e-fb-a5b1d.firebasestorage.app",messagingSenderId:"88151080220",appId:"1:88151080220:web:f524696c3cac1618d68ed9"};
 const app=initializeApp(firebaseConfig);const db=getDatabase(app);
 const auth=getAuth(app);   // v1.40：外部登入用（RTDB 仍用原本的 db）
-const CURRENT_VERSION='v1.40.3';   // v1.40.3：長按語音→語音轉文字、長按英文→翻譯（NAS 常駐模型，繁體中文）；群聊也支援長按選單。
+const CURRENT_VERSION='v1.40.4';   // v1.40.4：按班內投票精簡入口（動態牆/留言板/金句牆/收藏冊/紅包榜/痕跡地圖/釣魚/記憶力/拍賣/轉盤/抽卡 隱藏，底層保留），新增班級空間（編輯/轉發/釘選/收藏/閱後即焚/消失訊息/多選/排程/備份/@全體/群檔案/群相簿/日曆/清單/提醒/24h動態/位置/AI摘要/置頂歸檔/隱私/登入設備）。
 /** 標題與登入頁的版本號一律跟著 CURRENT_VERSION，不要寫死在 HTML（以前就是這樣停在 v1.21）。 */
 function syncVersionText(){
   try{
@@ -5121,7 +5212,7 @@ function isOnline(username){
   return typeof v==='number'&&(Date.now()-v)<PRESENCE_TIMEOUT;
 }
 function onlineCount(){ let n=0;for(const u in presence){if(isOnline(u))n++;}return n; }
-async function heartbeatLoop(){ if(!me)return;try{await set(ref(db,'presence/'+me.username),Date.now());}catch(e){} }
+async function heartbeatLoop(){ if(!me)return; try{ if(window.NW_UI&&NW_UI.hideLastSeen&&NW_UI.hideLastSeen()) return; }catch(e){} try{await set(ref(db,'presence/'+me.username),Date.now());}catch(e){} }
 function startHeartbeat(){
   stopHeartbeat();
   heartbeatLoop();
@@ -6165,6 +6256,7 @@ document.addEventListener('click',async(e)=>{
     if(action==='bindProvider')return await bindProvider(arg);
     if(action==='unbindProvider')return await unbindProvider(arg);
     if(action==='openTools')return openToolsPage();
+    if(action&&action.indexOf('nwOpen')===0&&window.NW_UI){ try{ NW_UI.dispatch(action); }catch(e){} return; }
     if(action==='openPoints')return openPointsPage();
     if(action==='doCheckin')return doCheckin();
     if(action==='toggleReact')return toggleReaction(arg,arg2);
@@ -6557,6 +6649,7 @@ function subscribeUsers(){
     for(const k of Object.keys(raw)){ safe[k]=stripUser(raw[k]||{}); }
     allUsers=safe;
     renderClassStatus();refreshWhoRender();
+    try{ var _lsTs=Date.now(); if(me&&me.username&&safe[me.username]){ if(!me._lsW||_lsTs-me._lsW>60000){ me._lsW=_lsTs; try{ set(ref(db,'users/'+me.username+'/lastSeenAt'),_lsTs); }catch(e){} } } }catch(e){}
   });
 }
 /* 密碼可見性：全站唯一判斷點（2026-12-06 用戶確認的規則）
@@ -7951,14 +8044,24 @@ function openMsgMenu(msgId){
   if(m.text&&String(m.text).trim()) rows+=`<button class="mm-btn" data-mm="copyText">複製文字</button>`;
   if(m.type==='voice'&&m.audioUrl&&!m.deleted) rows+=`<button class="mm-btn" data-mm="voiceToText">語音轉文字</button>`;
   if(m.text&&String(m.text).trim()&&!m.deleted&&_looksEnglish(m.text)) rows+=`<button class="mm-btn" data-mm="translateZh">翻譯</button>`;
-  if(m.text&&String(m.text).trim().length>=6&&!m.deleted) rows+=`<button class="mm-btn" data-mm="quoteIt">標為金句</button>`;
+  /* v1.40.4：金句牆入口隱藏（markQuote 仍在） */
   if(isMe&&!isAI&&!m.deleted&&(Date.now()-(m.createdAt||0)<120000)) rows+=`<button class="mm-btn" data-mm="recall">撤回這則（2 分鐘內）</button>`;
-  if(!isMe&&!isAI)rows+=`<button class="mm-btn" data-mm="follow">${myFollows[m.username]?'取消關注此同學':'關注此同學'}</button>`;
+  /* v1.40.4：動態牆入口隱藏，關注按鈕一併收起 */
   if(!isMe&&!isAI)rows+=`<button class="mm-btn danger" data-mm="reportMsg">舉報這則訊息</button>`;
   if(isMe&&!isAI&&!m.deleted)rows+=`<button class="mm-btn" data-mm="requestDeleteMsg">請求刪除</button>`;
   if(isAdmin&&!isAI&&!m.deleted)rows+=`<button class="mm-btn danger" data-mm="adminDeleteMsg">管理刪除</button>`;
   if(isAdmin&&isAI&&!m.deleted)rows+=`<button class="mm-btn danger" data-mm="adminDeleteAIMsg">刪除 AI 這則</button>`;
   if(isAdmin&&m.deleted)rows+=`<button class="mm-btn" data-mm="restoreMsg">恢復訊息</button><button class="mm-btn danger" data-mm="purgeMsg">徹底刪除</button>`;
+  /* v1.40.4 新增：編輯／轉發／釘選／收藏／閱後即焚／消失訊息／多選 */
+  if(me&&!isAI&&!m.deleted&&window.NW_UI){
+    if(isMe&&m.type==='text'&&String(m.text||'').trim()) rows+=`<button class="mm-btn" data-mm="nwEdit">編輯訊息</button>`;
+    rows+=`<button class="mm-btn" data-mm="nwForward">轉發</button>`;
+    rows+=`<button class="mm-btn" data-mm="nwPin">${NW_UI.isPinned(m.id)?'取消釘選':'釘選訊息'}</button>`;
+    rows+=`<button class="mm-btn" data-mm="nwSave">${NW_UI.isSaved(m.id)?'取消收藏':'收藏訊息'}</button>`;
+    if(isMe) rows+=`<button class="mm-btn" data-mm="nwBurn">閱後即焚（讀後 10 秒消失）</button>`;
+    rows+=`<button class="mm-btn" data-mm="nwTtl">消失訊息（24 小時後消失）</button>`;
+  }
+  rows+=`<button class="mm-btn" data-mm="nwSelect">多選訊息</button>`;
   rows+=`<button class="mm-btn ghost" data-mm="close">關閉</button>`;
   const div=document.createElement('div');
   div.id='msgMenu';
@@ -7981,6 +8084,7 @@ function openMsgMenu(msgId){
       if(a==='translateZh'){ closeMsgMenu(); try{ translateMsg(msgId); }catch(e){} return; }
       if(a==='recall'){ closeMsgMenu(); recallMsg(msgId); return; }
       if(a==='quoteIt'){ closeMsgMenu(); markQuote(msgId); return; }
+      if(a&&a.indexOf('nw')===0&&a.length>2&&window.NW_UI){ closeMsgMenu(); try{ NW_UI.menuAct(a,msgId,m); }catch(e){} return; }
       if(a==='follow'){ closeMsgMenu(); toggleFollow(m.username); return; }
       closeMsgMenu();
       const fn={reportMsg,requestDeleteMsg,adminDeleteMsg,adminDeleteAIMsg,restoreMsg,purgeMsg}[a];
@@ -8419,6 +8523,7 @@ function render(){
   }
   if(searchKeyword)list=src.filter(m=>((m.text||'')+(m.fileName||'')).toLowerCase().includes(searchKeyword.toLowerCase())||(m.id||'').toLowerCase().includes(searchKeyword.toLowerCase()));
   if(list.length===0){chatBox.innerHTML=`<div class="empty">沒有符合的訊息</div>`;return;}
+  try{ if(window.NW_UI) list=NW_UI.filterBlocked(list); }catch(e){}
   const _cont=msgContinuity(list);
   chatBox.innerHTML=earlierBar()+list.map((m0,mi)=>{
     const m=Object.assign({},m0,liveWho(m0)||{});   // v1.36 名稱／頭像取最新
@@ -8521,6 +8626,7 @@ function render(){
       return _sep+`<div class="msg ${isMe?'me':''}" data-msgid="${escAttr(m.id)}"><div class="${avatarCls}" style="background:${isDeletedUser?'#475569':shownColor}" data-action="openUserProfile" data-arg="${escAttr(m.username)}">${avatarHTML(m)}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)} · ${time}</div><div class="bubble" style="background:transparent;border:1px dashed rgba(148,163,184,.4);color:var(--text-muted);font-size:12px;font-style:italic">已撤回一則訊息</div></div></div>`;
     }
     const _bb=(m.type==='sticker'||m.type==='transfer'||m.type==='redpacket')?'transparent':shownColor;
+    try{ if(window.NW_UI) return NW_UI.mainMsgHTML({m:m,sep:_sep,cmp:_cmp,me:isMe,avatarCls:avatarCls,avatar:avatarHTML(m),shownColor:shownColor,delUser:isDeletedUser,esc:escapeHtml,ea:escAttr,nameCls:uvNm.trim()||'nm-none',lvl:uvLvHtml,title:uvTitle,mood:uvMood,real:realNameTag,cls:classTag,role:roleTag,time:time,deletedTag:deletedTag,encTag:encTag,aiTag:aiTag,body:body,extra:_aiExtraHTML(m),checking:checkingHtml,react:reactionsHTML(m.id),bb:_bb,ai:isAI}); }catch(e){}
     return _sep+`<div class="msg ${isMe?'me':''}${_cmp}" data-msgid="${escAttr(m.id)}"><div class="${avatarCls}" style="background:${isDeletedUser?'#475569':shownColor}" data-action="openUserProfile" data-arg="${escAttr(m.username)}">${avatarHTML(m)}</div><div class="bubble-wrap"><div class="meta"><span class="${uvNm.trim()||'nm-none'}">${escapeHtml(m.displayName||m.username)}</span>${uvLvHtml}${uvTitle}${uvMood}${realNameTag}${classTag}${roleTag} · ${time}${deletedTag}${encTag}${aiTag}</div><div class="bubble${m.type==='sticker'?' sticker-bubble':''}${(m.type==='transfer'||m.type==='redpacket')?' card-bubble':''}" style="background:${_bb};--bb:${_bb}">${body}</div>${_aiExtraHTML(m)}${checkingHtml}${reactionsHTML(m.id)}</div></div>`;
   }).join('');
   /* v1.38.5：剛從別的頁面返回聊天室時，位置是刻意還原到原處的，
@@ -8556,6 +8662,7 @@ function render(){
     };
   });
   msgEnterAnim(chatBox);
+  try{ if(window.NW_UI) NW_UI.afterRenderAll(); }catch(e){}
 }
 function isChatAtBottom(){ return chatBox.scrollHeight-chatBox.scrollTop-chatBox.clientHeight<80; }
 function updateScrollToBottomBtn(){
@@ -9605,6 +9712,7 @@ function renderDeskConvList(){
   const el=document.getElementById('dcList'); if(!el)return;
   el.innerHTML=deskConvHTML();
   refreshDeskConvSel();
+  try{ if(window.NW_UI&&NW_UI.decorateDeskConvList) NW_UI.decorateDeskConvList(); }catch(e){}
   /* v1.40.1：innerHTML 重寫會清掉側滑包裝，每次畫完要重新掛 */
   try{ cwSwipeAll(); }catch(e){}
 }
@@ -12161,7 +12269,7 @@ function bindChatGestures(){
       const dx=t.clientX-sx, dy=t.clientY-sy;
       if(Math.abs(dx)<76) return;
       if(Math.abs(dx)<Math.abs(dy)*1.6) return;   /* 直向滑動＝捲動，不攔 */
-      if(dx<0){ try{ openMomentsPage(); }catch(err){} }       /* 左滑 → 班級動態 */
+      /* v1.40.4：左滑 → 班級動態 入口隱藏 */
       else { try{ if(typeof openPointsPage==='function') openPointsPage(); }catch(err){} }  /* 右滑 → 積分 */
     },{passive:true});
   }catch(e){}
@@ -12578,6 +12686,7 @@ function pushNotify(title, body){
   try{
     if(!('Notification' in window)||Notification.permission!=='granted') return;
     if(document.visibilityState==='visible') return;   /* 正在看就不用彈 */
+    try{ if(window.NW_UI&&NW_UI.notifBlocked&&NW_UI.notifBlocked(title,body)){ title=NW_UI.notifRewrite(title); body=''; } }catch(e){}
     new Notification(title,{body:body,icon:'assets/icon-192.png'});
   }catch(e){}
 }
@@ -12886,17 +12995,17 @@ async function openDailyPage(){
     +   '<button class="btn-primary" data-action="claimChallenge" style="margin-top:9px;'+(d.chalClaimed?'opacity:.5':'')+'">'
     +     (d.chalClaimed?'今日挑戰已完成':'領取 +500 分')+'</button>'
     + '</div>'
-    + '<div class="section-title">每日轉盤</div>'
+    + '<div class="nw-hide"><div class="section-title">每日轉盤</div>'
     + '<div class="card" style="padding:12px 16px 16px"><div class="spin-box">'
     +   '<div style="position:relative"><div class="spin-needle">▼</div><div class="spin-wheel" id="spinWheel"></div></div>'
     +   '<div style="font-size:12px;color:var(--text-sub)" id="spinTip">'+(spunToday?('今日已轉：+'+Number(spinState.prize||0)+' 分'):'每天一次，最多 +500 分')+'</div>'
     +   '<button class="btn-primary" data-action="doSpin" style="max-width:190px" '+(spunToday?'disabled style="opacity:.5;max-width:190px"':'')+'>'+(spunToday?'明天再來':'轉一次')+'</button>'
     + '</div></div>'
-    + '<div class="section-title">抽卡</div>'
+    + '</div><div class="nw-hide"><div class="section-title">抽卡</div>'
     + '<div class="card" style="padding:14px 16px">'
     +   '<div style="font-size:12.5px;color:var(--text-sub);line-height:1.7;margin-bottom:10px">100 積分抽一張。普通 60%、稀有 30%、超稀有 8%、傳說 2%。重複會自動換成 50 分。</div>'
     +   '<button class="btn-primary" data-action="doDraw" style="margin:0">抽一張（100 分）</button>'
-    + '</div>'
+    + '</div></div>'
   });
 }
 async function doSpin(){
@@ -13419,34 +13528,32 @@ async function openProfilePage(username,isSelf,fromAdmin){
       +aiRow('修改密碼','', 'openChangePassword', 'settings')
       +aiRow('綁定 Google 帳號', provCnt?('已綁定 '+provCnt+' / '+PROVIDER_MAX+' 個 · 點此管理'):'未綁定 · 綁定後可用 Google 免密登入', 'openProvidersPage', 'settings')
       +aiRow('介面風格', uiMode==='new'?'Material You（新）· 點此切回經典':'經典（舊）· 點此改用新版', 'toggleUiMode', 'star')
+      +aiRow('隱私設定', '封鎖名單・隱藏通知內容', 'nwOpenPrivacy', 'settings')
+      +aiRow('登入設備', '看看誰在登入・踢下線', 'nwOpenDevices', 'settings')
       +'</div>'
 
-      /* ── ② 我的成長 ── */
-      +grpTitle('我的成長','等級、任務、收藏與排名')
+      /* ── ② 我的成長 ──（v1.40.4：轉盤入口關閉；收藏冊／排行榜／成長中心 保留） ── */
+      +grpTitle('我的成長','等級、任務與排名')
       +'<div class="pg-card">'
       +aiRow('成長中心', 'Lv.'+levelOf(me.exp)+'　·　徽章 / 成就 / 數據', 'openGrowthPage', 'score')
-      +aiRow('每日任務 · 轉盤', '完成任務 +200 分', 'openDailyPage', 'check')
-      +aiRow('收藏冊', '抽卡收集', 'openCardsPage', 'heart')
+      +aiRow('每日任務', '完成任務 +200 分', 'openDailyPage', 'check')
       +aiRow('排行榜', '積分 / 簽到 / 等級', 'openRankPage', 'poll')
       +'</div>'
 
-      /* ── ③ 班級 ── */
-      +grpTitle('班級','班上的動態、留言與公告')
+      /* ── ③ 班級 ──（v1.40.4：班級動態／留言板／金句牆 入口隱藏） ── */
+      +grpTitle('班級','公告與通知')
       +'<div class="pg-card">'
-      +aiRow('班級動態', allMoments.length+' 則', 'openMomentsPage', 'megaphone')
-      +aiRow('留言板', '', 'openGuestbookPage2', 'msg')
-      +aiRow('金句牆', allQuotes.length+' 句', 'openQuoteWall', 'heart')
       +noticeRowHTML()
+      +aiRow('班級空間', '日曆・檔案・相簿・清單・搜索', 'nwOpenHub', 'cal')
       +'</div>'
 
-      /* ── ④ 互動與小工具 ── */
-      +grpTitle('互動與小工具','農場、狀態、紅包榜與 AI 快捷')
+      /* ── ④ 互動與小工具 ──（v1.40.4：紅包榜／痕跡地圖 入口隱藏） ── */
+      +grpTitle('互動與小工具','農場、狀態與 AI 快捷')
       +'<div class="pg-card">'
       +aiRow('我的農場', '養動物・收成換分', 'openFarmPage', 'heart')
       +aiRow('今日狀態', statusText(me)||'未設定（24 小時消失）', 'openStatusPage', 'bell')
-      +aiRow('紅包榜', '誰發最多・誰搶最多', 'openRpRank', 'heart')
       +aiRow('AI 快捷', '幫寫 / 翻譯 / 總結', 'openAiQuickPage', 'bot')
-      +aiRow('痕跡地圖', '', 'openTrailMap', 'pin')
+      +'</div>'
       +'</div>'
 
       /* ── ⑤ 關於與工具（唯一保留折疊的一組：低頻、項目多、用戶不需要天天看）
@@ -14814,8 +14921,9 @@ function renderGroupChat(groupKey,g){
         : `<div class="empty" style="line-height:2">正在載入訊息…<br><span style="color:var(--text-muted);font-size:12px">網絡慢的話會久一點</span></div>`)
     : (function(){
     const _seenTs=dm?Number(localStorage.getItem('dm_seen_'+groupKey)||0):0;
-    const _cont=msgContinuity(currentGroupMsgs,_seenTs);
-    return currentGroupMsgs.map((m0,mi)=>{
+    var _glist=currentGroupMsgs; try{ if(window.NW_UI&&NW_UI.filterBlocked) _glist=NW_UI.filterBlocked(_glist); }catch(e){}
+    const _cont=msgContinuity(_glist,_seenTs);
+    return _glist.map((m0,mi)=>{
     const m=Object.assign({},m0,liveWho(m0)||{});   // v1.36 群聊也一樣：名稱／頭像取最新
     const _sep=msgSepHTML((_cont[mi]||{}).sep);
     const _unread=(_cont[mi]||{}).unread?msgUnreadHTML():'';
@@ -14837,6 +14945,7 @@ function renderGroupChat(groupKey,g){
         ? '<span class="msg-receipt read" title="已讀">✓✓</span>'
         : '<span class="msg-receipt" title="已送達">✓</span>';
     }
+    try{ if(window.NW_UI) return NW_UI.groupMsgHTML({m:m,sep:_sep,unread:_unread,cmp:_cmp,me:isMe,color:color,avAct:avAct,av:av,esc:escapeHtml,ea:escAttr,real:gReal,time:time,receipt:_receipt,inner:inner,extra:_aiExtraHTML(m)}); }catch(e){}
     return _sep+_unread+`<div class="msg ${isMe?'me':''}${_cmp}" data-msgid="${escAttr(m.id)}"><div class="avatar" style="background:${color}"${avAct}>${av}</div><div class="bubble-wrap"><div class="meta">${escapeHtml(m.displayName||m.username)}${gReal} · ${time}${_receipt}</div><div class="bubble" style="background:${color};--bb:${color}">${inner}</div>${_aiExtraHTML(m)}</div></div>`;
     }).join('');
     })();
@@ -14865,6 +14974,7 @@ function renderGroupChat(groupKey,g){
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitGroupMessage();}});
   } else {
     document.getElementById('pcBody').innerHTML=msgsHTML;
+    try{ if(window.NW_UI) NW_UI.afterRenderGroup(); }catch(e){}
     const tEl=document.querySelector('#privateChatScreen .pc-title');
     if(tEl){tEl.textContent=headTitle;}
     const iEl=document.querySelector('#privateChatScreen .pc-info');
@@ -15145,6 +15255,7 @@ function renderAIPrivate(){
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitAIPrivateMessage();}});
   } else {
     document.getElementById('pcBody').innerHTML=msgsHTML;
+    try{ if(window.NW_UI) NW_UI.afterRenderGroup(); }catch(e){}
     document.querySelector('#privateChatScreen .pc-title').textContent='AI 私人聊天';
     document.querySelector('#privateChatScreen .pc-info').textContent='只有你看到';
   }
@@ -17291,6 +17402,988 @@ try{ window.askConfirm=askConfirm; }catch(e){}
 })();
 
 initRemote();
+/* v1.40.4：供 NW_UI 使用的公開鉤子（函數引用直接來自模組 scope） */
+try{
+  window.NW_HOST={
+    db:db, ref:ref, get:get, set:set, update:update, push:push, remove:remove,
+    nextMsgId:nextMsgId, nextGroupMsgId:nextGroupMsgId, allMsgs:allMsgs, render:render,
+    me:function(){ return me; }, myGroups:myGroups, currentGroupMsgs:currentGroupMsgs, currentGroupKey:currentGroupKey,
+    allUsers:allUsers, isDmKey:isDmKey, compressImage:compressImage, sendMessage:sendMessage,
+    msgInput:msgInput, callAI:callAI, handleLogout:handleLogout, askConfirm:askConfirm,
+    showNotif:showNotif, escapeHtml:escapeHtml, version:function(){ return CURRENT_VERSION; }, renderDeskConvList:function(){ try{ renderDeskConvList(); }catch(e){} }
+  };
+}catch(e){}
+(function(){ try{ var N=window.NW_HOST; N.ref=function(p){ return ref(db,p); }; N.get=function(p){ return get(ref(db,p)); }; N.set=function(p,v){ return set(ref(db,p),v); }; N.update=function(p,v){ return update(ref(db,p),v); }; N.push=function(p,v){ return push(ref(db,p),v); }; N.remove=function(p){ return remove(ref(db,p)); }; }catch(e){} })();
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.40.4 · NW_UI（新增功能層，本機先行）
+   以獨立 classic <script> 載入；透過 window.NW_HOST（主模組結尾掛出）
+   存取 db/ref/get/set/... 與 me/allUsers/allMsgs/render 等。
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){ try{ var N=window.NW_HOST; N.ref=function(p){ return ref(db,p); }; N.get=function(p){ return get(ref(db,p)); }; N.set=function(p,v){ return set(ref(db,p),v); }; N.update=function(p,v){ return update(ref(db,p),v); }; N.push=function(p,v){ return push(ref(db,p),v); }; N.remove=function(p){ return remove(ref(db,p)); }; }catch(e){} })();
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.40.4 · NW_UI（新增功能層，本機先行）
+   以獨立 classic <script> 載入；透過 window.NW_HOST（主模組結尾掛出）
+   存取 db/ref/get/set/... 與 me/allUsers/allMsgs/render 等。
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){ try{ var N=window.NW_HOST; N.ref=function(p){ return ref(db,p); }; N.get=function(p){ return get(ref(db,p)); }; N.set=function(p,v){ return set(ref(db,p),v); }; N.update=function(p,v){ return update(ref(db,p),v); }; N.push=function(p,v){ return push(ref(db,p),v); }; N.remove=function(p){ return remove(ref(db,p)); }; }catch(e){} })();
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.40.4 · NW_UI（新增功能層，本機先行）
+   以獨立 classic <script> 載入；透過 window.NW_HOST（主模組結尾掛出）
+   存取 db/ref/get/set/... 與 me/allUsers/allMsgs/render 等。
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){ try{ var N=window.NW_HOST; N.ref=function(p){ return ref(db,p); }; N.get=function(p){ return get(ref(db,p)); }; N.set=function(p,v){ return set(ref(db,p),v); }; N.update=function(p,v){ return update(ref(db,p),v); }; N.push=function(p,v){ return push(ref(db,p),v); }; N.remove=function(p){ return remove(ref(db,p)); }; }catch(e){} })();
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.40.4 · NW_UI（新增功能層，本機先行）
+   以獨立 classic <script> 載入；透過 window.NW_HOST（主模組結尾掛出）
+   存取 db/ref/get/set/... 與 me/allUsers/allMsgs/render 等。
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){ try{ var N=window.NW_HOST; N.ref=function(p){ return ref(db,p); }; N.get=function(p){ return get(ref(db,p)); }; N.set=function(p,v){ return set(ref(db,p),v); }; N.update=function(p,v){ return update(ref(db,p),v); }; N.push=function(p,v){ return push(ref(db,p),v); }; N.remove=function(p){ return remove(ref(db,p)); }; }catch(e){} })();
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.40.4 · NW_UI（新增功能層，本機先行）
+   以獨立 classic <script> 載入；透過 window.NW_HOST（主模組結尾掛出）
+   存取 db/ref/get/set/... 與 me/allUsers/allMsgs/render 等。
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  if(window.NW_UI) return;
+  var H=(typeof NW_HOST!=='undefined'&&NW_HOST)||window.NW_HOST||{};
+  var db=H.db, ref=H.ref, get=H.get, set=H.set, update=H.update, push=H.push, remove=H.remove;
+  function _H(){ return window.NW_HOST||{}; }
+  function _db(){ var h=_H(); return (h.getDb&&h.getDb())||h.db; }
+  function R(){ return _H().ref; }
+  function G(path){ var h=_H(); return (h.get||H.get)(path); }
+  function S(path,v){ var h=_H(); return (h.set||H.set)(path,v); }
+  function U(path,v){ var h=_H(); return (h.update||H.update)(path,v); }
+  function P(path,v){ var h=_H(); return (h.push||H.push)(path,v); }
+  function RM(path){ var h=_H(); return (h.remove||H.remove)(path); }
+function host(f){ return (window.NW_HOST&&typeof window.NW_HOST[f]==='function')?window.NW_HOST[f]:null; }
+  function callHost(f,a,b){ try{ var h=host(f); if(h) return h(a,b); }catch(e){} return null; }
+
+  var XROOT='xclass';
+  var X='nw';
+  var SEL={on:false, ids:{}};
+  var _blocked=null, _hiddenNotif=true;
+  var _pins={}, _saved={}, _savedAt=0;
+
+  function m(){ try{ var u=host('me'); return u?u():null; }catch(e){ return null; } }
+  function myU(){ var u=m(); return u?u.username:''; }
+  function myName(){ var u=m(); return u?(u.displayName||u.chiName||u.username):''; }
+  function adm(){ var u=m(); return !!(u&&(u.role==='admin'||u.role==='superadmin')); }
+  function esc(v){ var f=host('escapeHtml'); try{ if(f) return f(String(v==null?'':v)); }catch(e){} return String(v==null?'':v); }
+  function ea(v){ return esc(v).replace(/"/g,'&quot;'); }
+  function ntf(msg){ callHost('showNotif',msg); }
+  function allUsersSafe(){ try{ return window.NW_HOST&&window.NW_HOST.allUsers||{}; }catch(e){ return {}; } }
+  function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function toKey(d){ var y=d.getFullYear(),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0'); return y+'-'+mm+'-'+dd; }
+  function today(){ return toKey(new Date()); }
+  function safeUrl(u){ u=String(u||''); return /^https?:\/\//i.test(u)?u:''; }
+
+  /* ────────────── 通用彈窗 ────────────── */
+  function sheet(title, body, foot, id){
+    closeSheet();
+    var node=document.createElement('div'); node.className='nw-mask'; node.id=id||'nwSheet';
+    node.innerHTML='<div class="nw-sheet"><h3>'+esc(title)+'<button class="nw-x" data-nwx="close">✕</button></h3><div class="nw-b">'+body+'</div>'+(foot?('<div class="nw-f">'+foot+'</div>'):'')+'</div>';
+    document.body.appendChild(node);
+    node.addEventListener('click',function(e){ if(e.target===node) node.remove(); });
+    var x=node.querySelector('.nw-x'); if(x) x.onclick=function(){ node.remove(); };
+    return node;
+  }
+  function closeSheet(){ var e=document.getElementById('nwSheet'); if(e) e.remove(); }
+  function val(id){ var el=document.getElementById(id); return el?String(el.value==null?'':el.value).trim():''; }
+
+  /* ────────────── 本機快取 ────────────── */
+  async function refreshLists(force){
+    if(!force && _savedAt && Date.now()-_savedAt<60000) return;
+    try{
+      var snap=await G(XROOT+'/pins');
+      _pins=snap.val()||{};
+      _saved=lsGet(X+'_saved',{});
+      _blocked=lsGet(X+'_blocked',{});
+      _savedAt=Date.now();
+    }catch(e){ _pins=_pins||{}; }
+  }
+  function isPinned(id){ try{ var p=_pins[id]; return !!(p&&p.by===myU()); }catch(e){ return false; } }
+  function isSaved(id){ return !!(_saved[id]); }
+  function isBlocked(u){ return !!(_blocked&&_blocked[u]); }
+
+  /* ────────────── 渲染 hooks ────────────── */
+  function mainMsgHTML(v){
+    var msg=v.m, o=v, e=o.esc;
+    var extra='';
+    if(msg.editedAt) extra+='<span class="nw-edited">已編輯</span>';
+    var pin=isPinned(msg.id)?'<span class="nw-pin">釘選</span>':'';
+    var sv=isSaved(msg.id)?'<span class="nw-saved">已收藏</span>':'';
+    var burn=msg.burn?'<span class="nw-burn">閱後即焚</span>':'';
+    var sel=SEL.on&&SEL.ids[msg.id]?' nw-sel':'';
+    var meta='<span class="'+o.nameCls+'">'+e(msg.displayName||msg.username)+'</span>'+o.lvl+o.title+o.mood+o.real+o.cls+o.role+' · '+o.time+o.deletedTag+o.encTag+o.aiTag+pin+sv+burn+extra;
+    var bubble='<div class="bubble'+(msg.type==='sticker'?' sticker-bubble':'')+((msg.type==='transfer'||msg.type==='redpacket')?' card-bubble':'')+'" style="background:'+o.bb+';--bb:'+o.bb+'">'+o.body+'</div>';
+    return o.sep+'<div class="msg '+(o.me?'me':'')+o.cmp+sel+'" data-msgid="'+o.ea(msg.id)+'"><div class="'+o.avatarCls+'" style="background:'+(o.delUser?'#475569':o.shownColor)+'" data-action="openUserProfile" data-arg="'+o.ea(msg.username)+'">'+o.avatar+'</div><div class="bubble-wrap"><div class="meta">'+meta+'</div>'+bubble+o.extra+o.checking+o.react+'</div></div>';
+  }
+  function groupMsgHTML(v){
+    var msg=v.m, o=v, e=o.esc;
+    var extra='';
+    if(msg.editedAt) extra+=' <span class="nw-edited">已編輯</span>';
+    var pin=isPinned(msg.id)?'<span class="nw-pin">釘選</span>':'';
+    var burn=msg.burn?'<span class="nw-burn">閱後即焚</span>':'';
+    var sel=SEL.on&&SEL.ids[msg.id]?' nw-sel':'';
+    return o.sep+o.unread+'<div class="msg '+(o.me?'me':'')+o.cmp+sel+'" data-msgid="'+o.ea(msg.id)+'"><div class="avatar" style="background:'+o.color+'"'+o.avAct+'>'+o.av+'</div><div class="bubble-wrap"><div class="meta">'+e(msg.displayName||msg.username)+o.real+' · '+o.time+o.receipt+extra+pin+burn+'</div><div class="bubble" style="background:'+o.color+';--bb:'+o.color+'">'+o.inner+'</div>'+o.extra+'</div></div>';
+  }
+  function afterRenderAll(){ applyPinBar(); applySelectUI(); try{ maybeBurnCheck(); }catch(e){}; try{ decorateMentionAll(); decorateDeskConvList(); }catch(e){} }
+  function afterRenderGroup(){ applySelectUI(); try{ maybeBurnCheck(); }catch(e){} }
+  function filterBlocked(list){
+    if(!_blocked) return list;
+    var ks=Object.keys(_blocked); if(!ks.length) return list;
+    return list.filter(function(msg){ return !isBlocked(msg.username); });
+  }
+  function allMsgsSafe(){ try{ var f=host('allMsgs'); return f?f():[]; }catch(e){ return []; } }
+  function applyPinBar(){
+    var el=document.getElementById('nwPinBar'); if(!el) return;
+    var all=allMsgsSafe(); var p=[];
+    all.forEach(function(msg){ if(isPinned(msg.id)) p.push(msg); });
+    if(!p.length){ el.classList.add('hidden'); el.innerHTML=''; return; }
+    var last=p[p.length-1];
+    el.classList.remove('hidden');
+    el.innerHTML='<span class="t">📌 釘選</span><span class="x">'+esc((last.displayName||'')+'：'+String(last.text||'[非文字]').slice(0,40))+'</span><span class="c">'+p.length+' 則</span>';
+    el.onclick=function(){ openPins(); };
+  }
+  function applySelectUI(){
+    var bar=document.getElementById('nwSelectBar'); if(!bar) return;
+    if(!SEL.on){ bar.classList.add('hidden'); bar.innerHTML=''; return; }
+    var n=Object.keys(SEL.ids).length;
+    bar.classList.remove('hidden');
+    bar.innerHTML='<span class="nw-count">已選 '+n+' 則</span><button data-nw="selForward">轉發</button><button data-nw="selSave">收藏</button><button class="danger" data-nw="selDel">刪除</button><button data-nw="selCancel">取消</button>';
+  }
+  function groupMsgsSafe(){ try{ return window.NW_HOST&&window.NW_HOST.currentGroupMsgs||[]; }catch(e){ return []; } }
+  function msgFromAny(id){
+    var a=allMsgsSafe(); for(var i=0;i<a.length;i++) if(a[i].id===id) return a[i];
+    var g=groupMsgsSafe(); for(var j=0;j<g.length;j++) if(g[j].id===id) return g[j];
+    return null;
+  }
+
+  /* ────────────── 1. 編輯已發訊息 ────────────── */
+  function editMsg(msgId){
+    var msg=msgFromAny(msgId); var u=m(); if(!msg||!u) return;
+    if(msg.username!==u.username){ ntf('只能編輯自己的訊息'); return; }
+    if(msg.type!=='text'){ ntf('只能編輯文字訊息'); return; }
+    var mask=document.createElement('div'); mask.className='nw-mask';
+    mask.innerHTML='<div class="nw-sheet"><h3>編輯訊息<button class="nw-x" data-nwx="close">✕</button></h3><div class="nw-b"><textarea class="nw-in" id="nwEditTa" rows="3" maxlength="1000">'+esc(msg.text||'')+'</textarea><div class="nw-tip">改完會標示「已編輯」，所有同學都會看到新內容。</div></div><div class="nw-f"><button class="nw-btn" data-nwx="close">取消</button><button class="nw-btn primary" id="nwEditGo">儲存</button></div></div>';
+    document.body.appendChild(mask);
+    mask.addEventListener('click',function(e){ if(e.target===mask) mask.remove(); });
+    mask.querySelectorAll('.nw-x,[data-nwx="close"]').forEach(function(b){ b.onclick=function(){ mask.remove(); }; });
+    mask.querySelector('#nwEditGo').onclick=async function(){
+      var t=mask.querySelector('#nwEditTa').value.trim();
+      if(!t){ ntf('內容不能空白'); return; }
+      if(t===(msg.text||'')){ mask.remove(); return; }
+      this.disabled=true;
+      try{
+        await U('messages/'+msg.id,{text:t,editedAt:Date.now(),editedBy:myU()});
+        mask.remove(); ntf('已編輯');
+      }catch(err){ ntf('編輯失敗'); this.disabled=false; }
+    };
+  }
+
+  /* ────────────── 2. 轉發 ────────────── */
+  function forwardTargets(){
+    var out=[{k:'__class__', n:'班級聊天室', d:'全部同學'}];
+    try{
+      var gs=(window.NW_HOST&&window.NW_HOST.myGroups)||{};
+      Object.keys(gs).forEach(function(gk){
+        var g=gs[gk]||{}; if(!g.members||!g.members[myU()]) return;
+        var isDm=(window.NW_HOST&&window.NW_HOST.isDmKey)?window.NW_HOST.isDmKey(gk):false;
+        if(isDm) return;
+        out.push({k:'g:'+gk, n:(g.name||gk), d:(Object.keys(g.members).length)+' 人'});
+      });
+    }catch(e){}
+    return out;
+  }
+  async function doSendText(text,to){
+    var u=m(); if(!u) return;
+    if(to==='__class__'){
+      var id=await host('nextMsgId')();
+      await S('messages/'+id,{id:id,username:u.username,displayName:u.displayName,chiName:u.chiName||'',engName:u.engName||'',seat:u.seat,cls:u.cls||'',color:u.color,avatar:u.avatar,role:u.role,text:text,type:'text',createdAt:Date.now(),deleted:false});
+      return;
+    }
+    var gk=String(to||'').replace(/^g:/,'');
+    if(!gk) throw new Error('no target');
+    var id2=await host('nextGroupMsgId')(gk);
+    await U('groups/'+gk,{lastMsg:text.slice(0,30),lastAt:Date.now()});
+    await S('groupMessages/'+gk+'/'+id2,{id:id2,username:u.username,displayName:u.displayName,chiName:u.chiName||'',engName:u.engName||'',seat:u.seat,cls:u.cls||'',color:u.color,avatar:u.avatar,role:u.role,text:text,type:'text',createdAt:Date.now(),deleted:false});
+  }
+  function forwardMsg(msgId){
+    var msg=msgFromAny(msgId); if(!msg||!m()) return;
+    var list=forwardTargets();
+    var opts=list.map(function(t){ return '<option value="'+ea(t.k)+'">'+esc(t.n)+'（'+esc(t.d)+'）</option>'; }).join('');
+    var body='<div class="nw-chip">原訊息</div><div class="nw-item" style="margin-top:6px"><div class="dup"><b>'+esc(msg.displayName||msg.username||'')+'</b></div><div class="sub">'+esc(String(msg.text||'[非文字訊息]').slice(0,120))+'</div></div><label class="nw-lbl">轉發到</label><select class="nw-select" id="nwFwdTo">'+opts+'</select><label class="nw-lbl">附註（選填）</label><input class="nw-in" id="nwFwdNote" maxlength="120" placeholder="加上一句話">';
+    var mask=sheet('轉發訊息',body,'<button class="nw-btn" data-nwx="close">取消</button><button class="nw-btn primary" id="nwFwdGo">轉發</button>');
+    mask.querySelectorAll('.nw-x,[data-nwx="close"]').forEach(function(b){ b.onclick=function(){ mask.remove(); }; });
+    mask.querySelector('#nwFwdGo').onclick=async function(){
+      var to=mask.querySelector('#nwFwdTo').value; var note=mask.querySelector('#nwFwdNote').value.trim();
+      var text=(note?('【轉發】'+note+'\n'):'【轉發】')+String(msg.text||'[非文字訊息]');
+      this.disabled=true;
+      try{ await doSendText(text,to); mask.remove(); ntf('已轉發'); }
+      catch(err){ ntf('轉發失敗'); this.disabled=false; }
+    };
+  }
+
+  /* ────────────── 3. 釘選 / 收藏 / 消失 / 閱後即焚 ────────────── */
+  async function togglePin(msgId,msg){
+    try{
+      if(isPinned(msgId)){ await RM(XROOT+'/pins/'+msgId); ntf('已取消釘選'); }
+      else{
+        await S(XROOT+'/pins/'+msgId,{by:myU(),byName:myName(),text:String(msg.text||'').slice(0,80),at:Date.now()});
+        ntf('已釘選訊息');
+      }
+      _pins=(await G(XROOT+'/pins')).val()||{};
+      try{ host('render')(); }catch(e){}
+    }catch(e){ ntf('操作失敗'); }
+  }
+  function toggleSave(msgId,msg){
+    if(_saved[msgId]){ delete _saved[msgId]; ntf('已取消收藏'); }
+    else{ _saved[msgId]={text:String(msg.text||'').slice(0,300),name:(msg.displayName||''),at:Date.now()}; ntf('已收藏'); }
+    lsSet(X+'_saved',_saved);
+    try{ host('render')(); }catch(e){}
+  }
+  function ttlMsg(msgId){
+    var c=host('askConfirm');
+    var p=c?c({title:'消失訊息',html:'這則訊息會 24 小時後自動從聊天室移除，確定嗎？',okText:'確定'}):Promise.resolve(false);
+    p.then(async function(ok){
+      if(!ok) return;
+      try{ await U('messages/'+msgId,{ttl:Date.now()+24*3600*1000}); ntf('已設定 24 小時後消失'); }
+      catch(e){ ntf('設定失敗'); }
+    });
+  }
+  function burnMsg(msgId){
+    var c=host('askConfirm');
+    var p=c?c({title:'閱後即焚',html:'設定後，當你讀完這則訊息 10 秒，它就會自動消失。確定嗎？',okText:'確定'}):Promise.resolve(false);
+    p.then(async function(ok){
+      if(!ok) return;
+      try{ await U('messages/'+msgId,{burn:true,burnAt:Date.now()}); ntf('已設定閱後即焚'); }
+      catch(e){ ntf('設定失敗'); }
+    });
+  }
+  var _burnTimer=0;
+  function maybeBurnCheck(){
+    if(_burnTimer) return;
+    _burnTimer=setTimeout(async function(){
+      _burnTimer=0;
+      try{
+        var all=allMsgsSafe(); if(!all.length) return;
+        var now=Date.now();
+        for(var i=0;i<all.length;i++){
+          var x=all[i];
+          if(x.ttl&&x.ttl<now){ try{ await RM('messages/'+x.id); }catch(e){} }
+          if(x.burn&&x.burnAt&&x.username===myU()&&(now-x.burnAt)>10000){ try{ await RM('messages/'+x.id); }catch(e){} }
+        }
+      }catch(e){}
+    },3000);
+  }
+
+  /* ────────────── 4. 多選 ────────────── */
+  function startSelect(msgId){
+    SEL.on=true; SEL.ids={};
+    if(msgId) SEL.ids[msgId]=1;
+    applySelectUI();
+    try{ host('render')(); }catch(e){}
+  }
+  function exitSelect(){ SEL.on=false; SEL.ids={}; applySelectUI(); try{ host('render')(); }catch(e){} }
+  function selForward(){
+    var ids=Object.keys(SEL.ids); if(!ids.length){ ntf('先選訊息'); return; }
+    var txt=ids.map(function(id){ var msg=msgFromAny(id); return msg?((msg.displayName||'')+'：'+String(msg.text||'[非文字]')):''; }).filter(Boolean).join('\n');
+    var list=forwardTargets();
+    var opts=list.map(function(t){ return '<option value="'+ea(t.k)+'">'+esc(t.n)+'（'+esc(t.d)+'）</option>'; }).join('');
+    var body='<div class="nw-tip">已選 '+ids.length+' 則，合併成一則轉發：</div><div class="nw-item" style="margin:6px 0"><div class="sub" style="white-space:pre-wrap">'+esc(txt.slice(0,600))+'</div></div><label class="nw-lbl">轉發到</label><select class="nw-select" id="nwFwdTo">'+opts+'</select>';
+    var mask=sheet('轉發所選訊息',body,'<button class="nw-btn" data-nwx="close">取消</button><button class="nw-btn primary" id="nwFwdGo">轉發</button>');
+    mask.querySelectorAll('.nw-x,[data-nwx="close"]').forEach(function(b){ b.onclick=function(){ mask.remove(); }; });
+    mask.querySelector('#nwFwdGo').onclick=async function(){
+      this.disabled=true;
+      try{ await doSendText('【轉發】\n'+txt, mask.querySelector('#nwFwdTo').value); mask.remove(); ntf('已轉發'); exitSelect(); }
+      catch(e){ ntf('轉發失敗'); this.disabled=false; }
+    };
+  }
+  function selSave(){
+    var ids=Object.keys(SEL.ids); if(!ids.length) return;
+    ids.forEach(function(id){ var msg=msgFromAny(id); if(msg&&!isSaved(id)) _saved[id]={text:String(msg.text||'').slice(0,300),name:(msg.displayName||''),at:Date.now()}; });
+    lsSet(X+'_saved',_saved); ntf('已收藏 '+ids.length+' 則'); exitSelect();
+  }
+  function selDel(){
+    var ids=Object.keys(SEL.ids); if(!ids.length) return;
+    var c=host('askConfirm');
+    var pr=c?c({title:'刪除所選訊息',html:'確定要刪除所選的 '+ids.length+' 則訊息？（管理員刪除才會從所有人畫面消失）',danger:true,okText:'刪除'}):Promise.resolve(false);
+    pr.then(async function(ok){
+      if(!ok) return;
+      var cnt=0;
+      for(var i=0;i<ids.length;i++){
+        var msg=msgFromAny(ids[i]); if(!msg) continue;
+        try{
+          if(msg.username===myU()) await U('messages/'+msg.id,{text:'',deleted:true,recalled:true,type:'text',imageUrl:null,fileName:null});
+          else if(adm()) await U('messages/'+msg.id,{deleted:true,deletedAt:Date.now(),deletedBy:myU()});
+          cnt++;
+        }catch(e){}
+      }
+      ntf('已處理 '+cnt+' 則'); exitSelect();
+    });
+  }
+
+  /* ────────────── 5. 群檔案 ────────────── */
+  async function openFiles(){
+    var mask=sheet('群檔案／文件夾','<div class="nw-empty">正在載入…</div>','');
+    try{
+      var snap=await G(XROOT+'/files'); var val=snap.val()||{};
+      var folders=Object.keys(val).sort(function(a,b){ return a==='共用'?-1:(b==='共用'?1:a.localeCompare(b)); });
+      if(!folders.length){ val={'共用':{}}; folders=['共用']; }
+      var cur=folders[0];
+      function render(){
+        var items=val[cur]||{};
+        var arr=Object.keys(items).map(function(k){ var it=items[k]||{}; it._k=k; return it; }).sort(function(a,b){ return (b.at||0)-(a.at||0); });
+        var body='<div class="nw-tabs">'+folders.map(function(f){ return '<button class="nw-tab'+(f===cur?' on':'')+'" data-folder="'+ea(f)+'">'+esc(f)+'</button>'; }).join('')+'<button class="nw-tab" data-folder="__new__">＋ 新文件夾</button></div><label class="nw-lbl">上傳到「'+esc(cur)+'」</label><input type="file" id="nwFileInp" class="nw-in" style="padding:7px"><div class="nw-tip">檔案（≤60MB）直接上傳到資料庫；大檔案請耐心等。下載免登入。</div><div class="nw-list" style="margin-top:10px">'+(arr.length?arr.map(function(it){
+              var canDel=adm()||it.by===myU();
+              var url=String(it.url||'');
+              return '<div class="nw-item"><div class="dup"><b>'+esc(it.name||'檔案')+'</b><span class="nw-chip">'+esc(it.folder||cur)+'</span>'+(canDel?'<button class="nw-del" data-fdel="'+ea(it._k)+'">刪除</button>':'')+'</div><div class="sub">'+esc(it.sizeText||'')+' · '+esc(it.byName||'')+' · '+esc(new Date(it.at||0).toLocaleDateString())+'</div>'+(url?('<div class="sub"><a href="'+ea(url)+'" download="'+ea(it.name||'file')+'" style="color:#2f6fed">下載</a> <a href="'+ea(url)+'" target="_blank" rel="noopener" style="color:#2f6fed">預覽</a></div>'):'')+'</div>';
+            }).join(''):'<div class="nw-empty">這個文件夾暫時沒有檔案</div>')+'</div>';
+        mask.querySelector('.nw-b').innerHTML=body;
+        mask.querySelectorAll('[data-folder]').forEach(function(b){ b.onclick=async function(){
+          var f=b.getAttribute('data-folder');
+          if(f==='__new__'){ var n=prompt('新文件夾名稱'); if(!n) return; n=n.trim().slice(0,20); if(!n) return; if(!val[n]){ val[n]={}; folders.push(n); } cur=n; render(); return; }
+          cur=f; render();
+        }; });
+        mask.querySelectorAll('[data-fdel]').forEach(function(b){ b.onclick=async function(){
+          var k=b.getAttribute('data-fdel');
+          await RM(XROOT+'/files/'+cur+'/'+k); delete val[cur][k]; render();
+        }; });
+        var inp=mask.querySelector('#nwFileInp');
+        if(inp) inp.onchange=async function(){
+          var f=inp.files&&inp.files[0]; if(!f) return;
+          if(f.size>60*1024*1024){ ntf('檔案太大（上限 60MB）'); return; }
+          ntf('正在上傳 '+f.name+'…');
+          try{
+            var url=await new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(r.result); }; r.onerror=function(){ rej(new Error('讀取失敗')); }; r.readAsDataURL(f); });
+            await P(XROOT+'/files/'+cur,{name:f.name,url:url,sizeText:(f.size/1048576).toFixed(2)+' MB',folder:cur,by:myU(),byName:myName(),at:Date.now()});
+            ntf('已上傳 '+f.name); openFiles();
+          }catch(e){ ntf(e&&e.message||'上傳失敗'); }
+        };
+      }
+      render();
+    }catch(e){ mask.querySelector('.nw-b').innerHTML='<div class="nw-empty">載入失敗：'+esc(e&&e.message||e)+'</div>'; }
+  }
+
+  /* ────────────── 6. 群相簿 ────────────── */
+  async function openAlbum(){
+    var mask=sheet('群相簿','<div class="nw-empty">正在載入…</div>','');
+    try{
+      var snap=await G(XROOT+'/album'); var arr=Object.keys(snap.val()||{}).map(function(k){ var x=snap.val()[k]; x._k=k; return x; }).sort(function(a,b){ return (b.at||0)-(a.at||0); });
+      var body='<label class="nw-lbl">上傳相片（自動壓縮到 1200px）</label><input type="file" accept="image/*" id="nwAlbInp" class="nw-in" style="padding:7px"><div class="nw-ph" style="margin-top:10px">'+(arr.length?arr.map(function(it){
+        var canDel=adm()||it.by===myU();
+        return '<div class="p" style="position:relative"><img src="'+ea(it.img)+'" alt=""><button class="nw-del" style="position:absolute;top:2px;right:2px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:1px 5px" data-adel="'+ea(it._k)+'">✕</button></div>';
+      }).join(''):'<div class="nw-empty" style="grid-column:1/-1">相簿還是空的</div>')+'</div>';
+      mask.querySelector('.nw-b').innerHTML=body;
+      mask.querySelectorAll('[data-adel]').forEach(function(b){ b.onclick=async function(){ await RM(XROOT+'/album/'+b.getAttribute('data-adel')); mask.remove(); openAlbum(); } });
+      var inp=mask.querySelector('#nwAlbInp');
+      inp.onchange=async function(){
+        var f=inp.files&&inp.files[0]; if(!f) return;
+        try{
+          var d=await host('compressImage')(f,1200,1200,0.78);
+          await P(XROOT+'/album',{img:d,by:myU(),byName:myName(),at:Date.now()});
+          ntf('已加入相簿'); mask.remove(); openAlbum();
+        }catch(e){ ntf('上傳失敗'); }
+      };
+    }catch(e){ mask.querySelector('.nw-b').innerHTML='<div class="nw-empty">載入失敗：'+esc(e&&e.message||e)+'</div>'; }
+  }
+
+  /* ────────────── 7. 班級日曆 + 活動報名 ────────────── */
+  var calMonth=(function(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); })();
+  var calActive=null;
+  async function openCal(){
+    var mask=sheet('班級日曆','<div class="nw-empty">正在載入…</div>','');
+    try{
+      var snap=await G(XROOT+'/calendar'); var evs=snap.val()||{};
+      function render(){
+        var y=Number(calMonth.slice(0,4)), mm=Number(calMonth.slice(5,7));
+        var first=new Date(y,mm-1,1); var startW=(first.getDay()+6)%7;
+        var days=new Date(y,mm,0).getDate();
+        var cells='';
+        var heads=['一','二','三','四','五','六','日'].map(function(d){ return '<div style="text-align:center;font-size:11px;color:var(--text-muted,#5b6678)">'+d+'</div>'; }).join('');
+        for(var i=0;i<startW;i++) cells+='<div class="d dim"></div>';
+        for(var d=1;d<=days;d++){
+          var ds=calMonth+'-'+String(d).padStart(2,'0');
+          var ev=evs[ds]||{};
+          var items=Object.keys(ev).map(function(k){ return ev[k]; });
+          cells+='<div class="d'+(ds===today()?' today':'')+'" data-cal="'+ds+'"><b>'+d+'</b>'+items.slice(0,3).map(function(x,ix){ return '<span class="ev e'+(ix%3+1)+'">'+esc(String(x.title||'').slice(0,8))+'</span>'; }).join('')+'</div>';
+        }
+        var body='<div class="nw-tabs"><button class="nw-tab" data-cm="-1">‹ 上月</button><button class="nw-tab on">'+y+' 年 '+mm+' 月</button><button class="nw-tab" data-cm="1">下月 ›</button></div><div class="nw-cal">'+heads+cells+'</div><div id="nwCalDay"></div>';
+        mask.querySelector('.nw-b').innerHTML=body;
+        mask.querySelectorAll('[data-cm]').forEach(function(b){ b.onclick=function(){
+          var y2=Number(calMonth.slice(0,4)), m2=Number(calMonth.slice(5,7)); m2+=Number(b.getAttribute('data-cm'));
+          if(m2<1){ m2=12; y2--; } if(m2>12){ m2=1; y2++; }
+          calMonth=y2+'-'+String(m2).padStart(2,'0'); render();
+        }; });
+        mask.querySelectorAll('[data-cal]').forEach(function(b){ b.onclick=function(){ calActive=b.getAttribute('data-cal'); renderDay(); }; });
+        if(calActive) renderDay();
+      }
+      function renderDay(){
+        var box=mask.querySelector('#nwCalDay'); if(!box||!calActive) return;
+        var ev=evs[calActive]||{}; var arr=Object.keys(ev).map(function(k){ var x=ev[k]||{}; x._k=k; return x; }).sort(function(a,b){ return (a.at||0)-(b.at||0); });
+        var html='<div class="nw-datehdr">'+esc(calActive)+' 的活動</div><div class="nw-ev">';
+        html+=arr.length?arr.map(function(x){
+          var yes=x.rsvp||{}; var n=Object.keys(yes).length; var mine=!!yes[myU()];
+          var canDel=adm()||x.by===myU();
+          return '<div class="row"><b>'+esc(x.title||'')+'</b><span class="cnt">'+n+' 人參加</span><button class="nw-btn go'+(mine?' on':'')+'" data-rsvp="'+ea(x._k)+'">'+(mine?'已參加 ✓':'參加')+'</button>'+(canDel?'<button class="nw-btn sm danger" data-edel="'+ea(x._k)+'">刪除</button>':'')+'</div>'+(x.note?('<div class="nw-tip" style="margin:0 0 4px">'+esc(x.note)+'</div>'):'');
+        }).join(''):'<div class="nw-empty">這天沒有活動</div>';
+        html+='</div><label class="nw-lbl">在這天新增活動</label><div class="nw-row"><input class="nw-in" id="nwCalTitle" placeholder="活動名稱（例：運動會）"><input class="nw-in" id="nwCalNote" placeholder="備註（選填）"><button class="nw-btn primary" id="nwCalAdd">加入</button></div>';
+        box.innerHTML=html;
+        box.querySelectorAll('[data-rsvp]').forEach(function(b){ b.onclick=async function(){
+          var k=b.getAttribute('data-rsvp'); var p='xclass/calendar/'+calActive+'/'+k+'/rsvp/'+myU();
+          var cur=(await G(p)).val();
+          if(cur) await RM(p); else await S(p,myName()||myU());
+          var s2=await G(XROOT+'/calendar'); evs=s2.val()||{}; renderDay();
+        }; });
+        box.querySelectorAll('[data-edel]').forEach(function(b){ b.onclick=async function(){ await RM(XROOT+'/calendar/'+calActive+'/'+b.getAttribute('data-edel')); var s2=await G(XROOT+'/calendar'); evs=s2.val()||{}; render(); }; });
+        box.querySelector('#nwCalAdd').onclick=async function(){
+          var t=val('nwCalTitle'); if(!t){ ntf('請輸入活動名稱'); return; }
+          await P(XROOT+'/calendar/'+calActive,{title:t,note:val('nwCalNote'),by:myU(),byName:myName(),at:Date.now()});
+          var s2=await G(XROOT+'/calendar'); evs=s2.val()||{}; render();
+        };
+      }
+      render();
+    }catch(e){ mask.querySelector('.nw-b').innerHTML='<div class="nw-empty">載入失敗：'+esc(e&&e.message||e)+'</div>'; }
+  }
+  function openEvents(){ calActive=today(); openCal(); }
+
+  /* ────────────── 8. 清單（待辦 / 任務看板 / 表單） ────────────── */
+  var boardTab='todo';
+  async function openBoard(tab0){
+    if(tab0) boardTab=tab0;
+    var mask=sheet('班級清單','<div class="nw-empty">正在載入…</div>','');
+    try{
+      var snap=await G(XROOT+'/board'); var o=snap.val()||{};
+      function render(){
+        var tabs=[['todo','待辦'],['task','任務看板'],['form','表單／問卷']];
+        var html='<div class="nw-tabs">'+tabs.map(function(t){ return '<button class="nw-tab'+(boardTab===t[0]?' on':'')+'" data-bt="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div>';
+        var list=o[boardTab]||{};
+        var arr=Object.keys(list).map(function(k){ var x=list[k]||{}; x._k=k; return x; }).sort(function(a,b){ return (b.at||0)-(a.at||0); });
+        if(boardTab==='todo'){
+          html+='<div class="nw-row"><input class="nw-in" id="nwTodoText" placeholder="新增待辦（例：帶通告回條）"><input type="date" class="nw-in" id="nwTodoDue" style="max-width:150px;flex:0 0 150px"><button class="nw-btn primary" id="nwTodoAdd">加入</button></div><div class="nw-list">';
+          arr.forEach(function(t){
+            var canDel=adm()||t.by===myU();
+            var done=!!(t.doneBy&&t.doneBy[myU()]);
+            var n=Object.keys(t.doneBy||{}).length;
+            html+='<div class="nw-item"><div class="dup"><label style="display:flex;gap:8px;align-items:center;flex:1;min-width:0"><input type="checkbox" data-todo="'+ea(t._k)+'"'+(done?' checked':'')+'><span'+(done?' style="text-decoration:line-through;opacity:.6"':'')+'>'+esc(t.text||'')+'</span></label>'+(canDel?'<button class="nw-del" data-bdel="'+ea(t._k)+'">刪除</button>':'')+'</div><div class="sub">'+(t.due?('截止 '+esc(t.due)+' · '):'')+esc(t.byName||'')+' · 完成 '+n+' 人</div></div>';
+          });
+          html+=arr.length?'':'<div class="nw-empty">暫無待辦</div>';
+          html+='</div>';
+        }else if(boardTab==='task'){
+          html+='<div class="nw-row"><input class="nw-in" id="nwTaskText" placeholder="新任務"><button class="nw-btn primary" id="nwTaskAdd">加入</button></div><div class="nw-list">';
+          var cols=['todo','doing','done']; var names={todo:'待辦',doing:'進行中',done:'完成'};
+          cols.forEach(function(c){
+            var cs=arr.filter(function(t){ return (t.st||'todo')===c; });
+            html+='<div class="nw-datehdr">'+names[c]+'（'+cs.length+'）</div>';
+            cs.forEach(function(t){
+              var canDel=adm()||t.by===myU();
+              html+='<div class="nw-item"><div class="dup"><b>'+esc(t.text||'')+'</b>'+(canDel?'<button class="nw-del" data-bdel="'+ea(t._k)+'">刪除</button>':'')+'</div><div class="sub">'+(c!=='done'?'<button class="nw-btn sm" data-tmove="'+ea(t._k)+'" data-st="'+(c==='todo'?'doing':'done')+'">'+(c==='todo'?'開始做 →':'標記完成 →')+'</button> ':'✓ 已完成 ')+esc(t.byName||'')+'</div></div>';
+            });
+          });
+          html+='</div>';
+        }else{
+          html+='<div class="nw-row"><input class="nw-in" id="nwFormTitle" placeholder="表單標題（例：班會旅行時間統計）"><button class="nw-btn primary" id="nwFormAdd">建立</button></div><div class="nw-list">';
+          arr.forEach(function(f){
+            var qs=f.qs||[]; var resp=f.resp||{}; var mine=resp[myU()];
+            html+='<div class="nw-item"><div class="dup"><b>'+esc(f.title||'')+'</b><span class="nw-chip">'+Object.keys(resp).length+' 人已填</span>'+(adm()||f.by===myU()?'<button class="nw-del" data-bdel="'+ea(f._k)+'">刪除</button>':'')+'</div>'
+              +'<div class="sub" style="white-space:pre-wrap">'+esc((qs||[]).join('\n'))+'</div>'
+              +'<div class="nw-row"><input class="nw-in" id="nwFr_'+ea(f._k)+'" value="'+ea((mine||[]).join('、'))+'" placeholder="按題序回答，用「、」分隔"><button class="nw-btn sm primary" data-fresp="'+ea(f._k)+'">'+(mine?'更新我的回答':'送出')+'</button></div>'
+              +((adm()||f.by===myU())?('<div class="sub">'+Object.keys(resp).map(function(u){ return esc(resp[u].name||u)+'：'+esc((resp[u].a||[]).join(' / ')); }).join('<br>')+'</div>'):'')
+              +'</div>';
+          });
+          html+=arr.length?'':'<div class="nw-empty">暫無表單</div>';
+          html+='</div>';
+        }
+        mask.querySelector('.nw-b').innerHTML=html;
+        mask.querySelectorAll('[data-bt]').forEach(function(b){ b.onclick=function(){ boardTab=b.getAttribute('data-bt'); render(); }; });
+        mask.querySelectorAll('[data-bdel]').forEach(function(b){ b.onclick=async function(){ await RM(XROOT+'/board/'+boardTab+'/'+b.getAttribute('data-bdel')); var s2=await G(XROOT+'/board'); o=s2.val()||{}; render(); }; });
+        mask.querySelectorAll('[data-todo]').forEach(function(cb){ cb.onchange=function(){
+          var k=cb.getAttribute('data-todo'); var p='xclass/board/todo/'+k+'/doneBy/'+myU();
+          if(cb.checked) S(p,Date.now()); else RM(p);
+          cb.parentElement.querySelector('span').style.textDecoration=cb.checked?'line-through':'';
+        }; });
+        mask.querySelectorAll('[data-tmove]').forEach(function(b){ b.onclick=async function(){ await U(XROOT+'/board/task/'+b.getAttribute('data-tmove'),{st:b.getAttribute('data-st')}); var s2=await G(XROOT+'/board'); o=s2.val()||{}; render(); }; });
+        mask.querySelectorAll('[data-fresp]').forEach(function(b){ b.onclick=async function(){
+          var k=b.getAttribute('data-fresp'); var sv=val('nwFr_'+k); var a=sv?sv.split(/[、,，]/).map(function(x){return x.trim();}).filter(Boolean):[];
+          await S(XROOT+'/board/form/'+k+'/resp/'+myU(),{name:myName()||myU(),a:a,at:Date.now()}); ntf('已送出'); var s2=await G(XROOT+'/board'); o=s2.val()||{}; render();
+        }; });
+        var ta=mask.querySelector('#nwTodoAdd'); if(ta) ta.onclick=async function(){ var t=val('nwTodoText'); if(!t){ ntf('請輸入內容'); return; } await P(XROOT+'/board/todo',{text:t,due:val('nwTodoDue'),by:myU(),byName:myName(),at:Date.now()}); var s2=await G(XROOT+'/board'); o=s2.val()||{}; render(); };
+        var ka=mask.querySelector('#nwTaskAdd'); if(ka) ka.onclick=async function(){ var t=val('nwTaskText'); if(!t){ ntf('請輸入任務'); return; } await P(XROOT+'/board/task',{text:t,st:'todo',by:myU(),byName:myName(),at:Date.now()}); var s2=await G(XROOT+'/board'); o=s2.val()||{}; render(); };
+        var fa=mask.querySelector('#nwFormAdd'); if(fa) fa.onclick=async function(){
+          var t=val('nwFormTitle'); if(!t){ ntf('請輸入標題'); return; }
+          var qs=prompt('輸入問題（每行一題）','1. 姓名\n2. 選擇'); if(qs==null) return;
+          await P(XROOT+'/board/form',{title:t,qs:qs.split('\n').map(function(x){return x.trim();}).filter(Boolean),by:myU(),byName:myName(),at:Date.now()});
+          var s2=await G(XROOT+'/board'); o=s2.val()||{}; render();
+        };
+      }
+      render();
+    }catch(e){ mask.querySelector('.nw-b').innerHTML='<div class="nw-empty">載入失敗：'+esc(e&&e.message||e)+'</div>'; }
+  }
+
+  /* ────────────── 9. 提醒／待辦（個人） ────────────── */
+  var remindTimer=0;
+  function remindCheck(){
+    if(remindTimer) return;
+    remindTimer=setInterval(function(){
+      try{ var au=allUsersSafe(); var mine=au[myU()]; if(!mine||!mine.reminds) return;
+        var now=Date.now();
+        Object.keys(mine.reminds).forEach(function(k){ var x=mine.reminds[k]; if(x&&!x.done&&x.at&&x.at<=now){ x.done=true; ntf('⏰ 提醒：'+(x.text||'')); try{ U('users/'+myU()+'/reminds/'+k,{done:true}); }catch(e){} } });
+      }catch(e){}
+    },15000);
+  }
+  function openRemind(){
+    var au=allUsersSafe(); var mine=(au[myU()]||{}).reminds||{};
+    var arr=Object.keys(mine).map(function(k){ var x=mine[k]; x._k=k; return x; }).filter(function(x){ return !x.done; });
+    var body='<label class="nw-lbl">新增提醒</label><div class="nw-row"><input class="nw-in" id="nwRmText" placeholder="提醒內容（例：交班費）"><input type="datetime-local" class="nw-in" id="nwRmAt" style="flex:0 0 190px"></div><div class="nw-list">'+(arr.length?arr.map(function(x){ return '<div class="nw-item"><div class="dup"><b>'+esc(x.text||'')+'</b><button class="nw-del" data-rmdel="'+ea(x._k)+'">刪除</button></div><div class="sub">'+esc(new Date(x.at||0).toLocaleString())+'</div></div>'; }).join(''):'<div class="nw-empty">未有提醒</div>')+'</div>';
+    var mask=sheet('提醒／待辦',body,'<button class="nw-btn primary" id="nwRmAdd">加入提醒</button>');
+    mask.querySelectorAll('[data-rmdel]').forEach(function(b){ b.onclick=async function(){ await RM('users/'+myU()+'/reminds/'+b.getAttribute('data-rmdel')); mask.remove(); openRemind(); } });
+    mask.querySelector('#nwRmAdd').onclick=async function(){
+      var t=val('nwRmText'), at=val('nwRmAt'); if(!t){ ntf('請輸入內容'); return; }
+      var ts=at?new Date(at).getTime():0; if(!ts){ ntf('請選擇時間'); return; }
+      await P('users/'+myU()+'/reminds',{text:t,at:ts,createdAt:Date.now()});
+      mask.remove(); openRemind(); ntf('已加入提醒');
+    };
+  }
+
+  /* ────────────── 10. AI 摘要 / AI 搜尋 ────────────── */
+  async function callLocalAI(prompt){
+    try{
+      var f=host('callAI'); if(!f) return '';
+      var r=await f([{role:'system',content:'你是1E班級聊天室的助手，用繁體中文書面語回答，簡潔。'},{role:'user',content:prompt}],0,700,false);
+      return (r&&r.content)||'';
+    }catch(e){ return ''; }
+  }
+  function aiSummary(){
+    var mask=sheet('AI 摘要未讀','<div class="nw-empty">正在讀取最近訊息…</div>','');
+    try{
+      var all=allMsgsSafe().slice(-80);
+      if(!all.length){ mask.querySelector('.nw-b').innerHTML='<div class="nw-empty">沒有訊息可以摘要</div>'; return; }
+      var txt=all.map(function(msg){ return (msg.displayName||msg.username||'')+'：'+String(msg.text||'[非文字]').slice(0,120); }).join('\n').slice(-6000);
+      callLocalAI('把以下班級聊天室訊息壓成 5 行以內的重點摘要，用繁體中文，每行前面加「-」：\n'+txt).then(function(out){
+        mask.querySelector('.nw-b').innerHTML=out?('<div class="nw-item" style="white-space:pre-wrap">'+esc(out)+'</div>'):'<div class="nw-empty">AI 暫時沒有回應</div>';
+      });
+    }catch(e){ mask.querySelector('.nw-b').innerHTML='<div class="nw-empty">失敗：'+esc(e&&e.message||e)+'</div>'; }
+  }
+  function aiSearchUI(){
+    var mask=sheet('搜尋／AI 搜尋','<div class="nw-row"><input class="nw-in" id="nwQ" placeholder="輸入關鍵字，或用一句話問"><button class="nw-btn primary" id="nwQGo">搜</button></div><div class="nw-tabs" style="margin-top:4px"><button class="nw-tab on" data-qm="local">本機搜尋</button><button class="nw-tab" data-qm="ai">AI 搜尋</button></div><div id="nwQOut"><div class="nw-empty">輸入關鍵字後按「搜」</div></div>','');
+    mask.querySelectorAll('[data-qm]').forEach(function(b){ b.onclick=function(){ mask.querySelectorAll('[data-qm]').forEach(function(xx){ xx.classList.remove('on'); }); b.classList.add('on'); }; });
+    mask.querySelector('#nwQGo').onclick=async function(){
+      var q=val('nwQ'); if(!q){ ntf('輸入關鍵字'); return; }
+      var out=mask.querySelector('#nwQOut');
+      var isAI=mask.querySelector('[data-qm=ai]').classList.contains('on');
+      if(isAI){
+        out.innerHTML='<div class="nw-empty">AI 搜尋中…</div>';
+        var all=allMsgsSafe().slice(-200);
+        var ctx=all.map(function(msg){ return (msg.displayName||'')+'：'+String(msg.text||'').slice(0,80); }).join('\n').slice(-5000);
+        var r=await callLocalAI('在以下班級聊天記錄內尋找與問題有關的訊息，用繁體中文列出2-3點：\n問題：'+q+'\n記錄：\n'+ctx);
+        out.innerHTML=r?('<div class="nw-item" style="white-space:pre-wrap">'+esc(r)+'</div>'):'<div class="nw-empty">AI 沒有回應</div>';
+        return;
+      }
+      var all2=allMsgsSafe(); var k=q.toLowerCase();
+      var hits=all2.filter(function(msg){ return String(msg.text||'').toLowerCase().includes(k); }).slice(-30).reverse();
+      out.innerHTML=hits.length?hits.map(function(msg){ return '<div class="nw-item"><div class="dup"><b>'+esc(msg.displayName||msg.username||'')+'</b><span class="sub">'+esc(new Date(msg.createdAt||0).toLocaleString())+'</span></div><div class="sub">'+esc(String(msg.text||'').slice(0,160))+'</div></div>'; }).join(''):'<div class="nw-empty">找不到符合的訊息</div>';
+    };
+  }
+  function openAIAssistPanel(){
+    var body='<div class="nw-list"><div class="nw-item"><div class="dup"><b>摘要未讀訊息</b><button class="nw-btn sm primary" id="nwAiSum">開始</button></div><div class="sub">把最近最多 80 則訊息壓成 5 行重點</div></div><div class="nw-item"><div class="dup"><b>搜尋訊息</b><button class="nw-btn sm primary" id="nwAiSrch">開啟</button></div><div class="sub">關鍵字搜尋本機，或用一句話叫 AI 找</div></div></div>';
+    var mask=sheet('AI 助手',body,'');
+    mask.querySelector('#nwAiSum').onclick=function(){ mask.remove(); aiSummary(); };
+    mask.querySelector('#nwAiSrch').onclick=function(){ mask.remove(); aiSearchUI(); };
+  }
+
+  /* ────────────── 11. 圖片標注 ────────────── */
+  function markImageUI(){
+    var all=[]; try{ all=allMsgsSafe().filter(function(msg){ return msg.type==='image'&&msg.imageUrl; }).slice(-30).reverse(); }catch(e){}
+    var body='<label class="nw-lbl">選一張最近傳過的圖片</label><select class="nw-select" id="nwMkSel">'+(all.length?all.map(function(msg){ return '<option value="'+ea(msg.imageUrl)+'">'+esc((msg.displayName||'')+' · '+new Date(msg.createdAt||0).toLocaleString())+'</option>'; }).join(''):'<option value="">沒有圖片</option>')+'</select><div id="nwMkArea"></div><div class="nw-tip">先選顏色，再在圖片上畫圈／寫字；完成後發出。</div>';
+    var mask=sheet('圖片標注／編輯',body,'<button class="nw-btn primary" id="nwMkSend">完成並發出</button>');
+    var color='#ef4444', drawing=false, last=null, has=false;
+    function init(){
+      var sel=mask.querySelector('#nwMkSel'); var url=sel.value; var area=mask.querySelector('#nwMkArea');
+      if(!url){ area.innerHTML='<div class="nw-empty">沒有圖片</div>'; return; }
+      area.innerHTML='<div class="nw-markbar">'+['#ef4444','#f59e0b','#10b981','#2f6fed','#111827','#ffffff'].map(function(c){ return '<button data-mkcol="'+c+'" style="color:'+c+';border-color:'+c+'">●</button>'; }).join('')+'<button data-mkundo>清空</button></div><img class="nw-imgprev" id="nwMkImg" src="'+ea(url)+'">';
+      var img=area.querySelector('#nwMkImg');
+      area.querySelectorAll('[data-mkcol]').forEach(function(b){ b.onclick=function(){ color=b.getAttribute('data-mkcol'); }; });
+      area.querySelector('[data-mkundo]').onclick=function(){ img.src=url; has=false; };
+      img.onload=function(){
+        var c=document.createElement('canvas'); var w=img.naturalWidth, h=img.naturalHeight;
+        var scale=Math.min(1,1200/Math.max(w,h)); c.width=Math.round(w*scale); c.height=Math.round(h*scale);
+        var ctx=c.getContext('2d'); ctx.drawImage(img,0,0,c.width,c.height);
+        img.src=c.toDataURL('image/jpeg',0.78);
+        function pos(e){ var r=img.getBoundingClientRect(); var x=((e.clientX!=null)?e.clientX:(e.touches&&e.touches[0].clientX||0))-r.left; var y=((e.clientY!=null)?e.clientY:(e.touches&&e.touches[0].clientY||0))-r.top; return {x:x*c.width/(r.width||1),y:y*c.height/(r.height||1)}; }
+        function dn(e){ e.preventDefault(); drawing=true; last=pos(e); has=true; }
+        function mv(e){ if(!drawing) return; e.preventDefault(); var p=pos(e); ctx.strokeStyle=color; ctx.lineWidth=Math.max(3,c.width/220); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; img.src=c.toDataURL('image/jpeg',0.78); }
+        function up(){ drawing=false; }
+        img.addEventListener('mousedown',dn); img.addEventListener('mousemove',mv); img.addEventListener('mouseup',up);
+        img.addEventListener('touchstart',dn,{passive:false}); img.addEventListener('touchmove',mv,{passive:false}); img.addEventListener('touchend',up);
+        area._canvas=c;
+      };
+    }
+    mask.querySelector('#nwMkSel').onchange=init;
+    init();
+    mask.querySelector('#nwMkSend').onclick=async function(){
+      var area=mask.querySelector('#nwMkArea'); var c=area._canvas; if(!c||!has){ ntf('先在圖片上畫點什麼'); return; }
+      var d=c.toDataURL('image/jpeg',0.78);
+      mask.remove();
+      try{
+        var u=m(); var id=await host('nextMsgId')();
+        await S('messages/'+id,{id:id,username:u.username,displayName:u.displayName,chiName:u.chiName||'',seat:u.seat,cls:u.cls||'',color:u.color,avatar:u.avatar,role:u.role,type:'image',imageUrl:d,text:'',createdAt:Date.now(),deleted:false});
+        ntf('已發出標注圖片');
+      }catch(e){ ntf('發出失敗'); }
+    };
+  }
+
+  /* ────────────── 12. 實時位置共享 ────────────── */
+  var _locWatch=null, _locShareId=null;
+  function shareLocation(){
+    if(!m()) return;
+    if(!navigator.geolocation){ ntf('此瀏覽器不支援定位'); return; }
+    if(_locWatch){ ntf('已經在共享位置中'); return; }
+    var c=host('askConfirm');
+    var pr=c?c({title:'實時位置共享',html:'開始後，同學可以在「實時位置」看到你目前的即時位置（每 10 秒更新）。隨時可停止。',okText:'開始共享'}):Promise.resolve(false);
+    pr.then(async function(ok){
+      if(!ok) return;
+      var r=await P(XROOT+'/liveLoc',{user:myU(),name:myName(),lat:0,lng:0,at:Date.now()});
+      _locShareId=r.key;
+      try{ localStorage.setItem(X+'_liveId',_locShareId); }catch(e){}
+      _locWatch=navigator.geolocation.watchPosition(function(pos){
+        try{ U(XROOT+'/liveLoc/'+_locShareId,{lat:pos.coords.latitude,lng:pos.coords.longitude,at:Date.now()}); }catch(e){}
+      },function(){}, {enableHighAccuracy:true,maximumAge:5000,timeout:15000});
+      ntf('已開始共享位置');
+    });
+  }
+  async function stopLocation(){
+    if(!_locShareId){ try{ _locShareId=localStorage.getItem(X+'_liveId'); }catch(e){} }
+    if(_locWatch){ try{ navigator.geolocation.clearWatch(_locWatch); }catch(e){} _locWatch=null; }
+    if(_locShareId){ try{ await RM(XROOT+'/liveLoc/'+_locShareId); }catch(e){} _locShareId=null; }
+    try{ localStorage.removeItem(X+'_liveId'); }catch(e){}
+    ntf('已停止共享位置');
+  }
+  async function openLiveShare(){
+    var snap=await G(XROOT+'/liveLoc'); var v=snap.val()||{};
+    var now=Date.now(); var arr=Object.keys(v).map(function(k){ var x=v[k]; x._k=k; return x; }).filter(function(x){ return now-(x.at||0)<15*60*1000; });
+    var body='<div class="nw-row"><button class="nw-btn primary" id="nwLocOn">開始共享我的位置</button><button class="nw-btn" id="nwLocOff">停止共享</button></div><div class="nw-list">'+(arr.length?arr.map(function(x){ return '<div class="nw-item"><div class="dup"><b>'+esc(x.name||x.user||'')+'</b><span class="nw-chip">'+Math.round((now-(x.at||0))/1000)+' 秒前</span></div><div class="sub">'+Number(x.lat).toFixed(5)+', '+Number(x.lng).toFixed(5)+'</div></div>'; }).join(''):'<div class="nw-empty">暫時沒有人共享位置</div>')+'</div>';
+    var mask=sheet('實時位置共享',body,'');
+    mask.querySelector('#nwLocOn').onclick=function(){ mask.remove(); shareLocation(); };
+    mask.querySelector('#nwLocOff').onclick=function(){ mask.remove(); stopLocation(); };
+  }
+
+  /* ────────────── 13. 24 小時限時動態 ────────────── */
+  async function openStory(){
+    var mask=sheet('24 小時限時動態','<div class="nw-empty">正在載入…</div>','');
+    try{
+      var snap=await G(XROOT+'/stories'); var v=snap.val()||{}; var now=Date.now();
+      var arr=Object.keys(v).map(function(k){ var x=v[k]; x._k=k; return x; }).filter(function(x){ return now-(x.at||0)<24*3600*1000; }).sort(function(a,b){ return (b.at||0)-(a.at||0); });
+      var body='<label class="nw-lbl">發一個 24 小時後自動消失的動態</label><div class="nw-row"><input class="nw-in" id="nwStText" placeholder="寫點什麼…"><input type="file" accept="image/*" id="nwStImg" class="nw-in" style="flex:0 0 170px"></div><button class="nw-btn primary" id="nwStGo">發佈</button><div class="nw-list" style="margin-top:10px">'+(arr.length?arr.map(function(st){
+          var canDel=adm()||st.by===myU();
+          return '<div class="nw-item"><div class="dup"><b>'+esc(st.byName||'')+'</b><span class="sub">'+Math.round((now-(st.at||0))/3600000)+' 小時前</span>'+(canDel?'<button class="nw-del" data-sdel="'+ea(st._k)+'">刪除</button>':'')+'</div>'+(st.img?('<img src="'+ea(st.img)+'" style="max-width:100%;border-radius:10px;margin:6px 0;display:block;max-height:160px;object-fit:cover">'):'')+'<div class="sub" style="white-space:pre-wrap">'+esc(st.text||'')+'</div></div>';
+        }).join(''):'<div class="nw-empty">24 小時內沒有人發動態</div>')+'</div>';
+      mask.querySelector('.nw-b').innerHTML=body;
+      mask.querySelectorAll('[data-sdel]').forEach(function(b){ b.onclick=async function(){ await RM(XROOT+'/stories/'+b.getAttribute('data-sdel')); mask.remove(); openStory(); } });
+      mask.querySelector('#nwStGo').onclick=async function(){
+        var t=val('nwStText'); var fi=mask.querySelector('#nwStImg'); var img='';
+        if(!t&&(!fi.files||!fi.files[0])){ ntf('寫點文字或選一張圖'); return; }
+        if(fi.files&&fi.files[0]){ try{ img=await host('compressImage')(fi.files[0],1000,1000,0.72); }catch(e){} }
+        await P(XROOT+'/stories',{text:t,img:img,by:myU(),byName:myName(),at:Date.now()});
+        mask.remove(); openStory(); ntf('已發佈（24 小時後消失）');
+      };
+    }catch(e){ mask.querySelector('.nw-b').innerHTML='<div class="nw-empty">載入失敗：'+esc(e&&e.message||e)+'</div>'; }
+  }
+
+  /* ────────────── 14. 聊天置頂／歸檔（v1.40.4b：存到資料庫，多端同步） ────────────── */
+  var _chatPrefs=null;
+  function chatPrefs(){ return _chatPrefs||{pin:[],arch:[]}; }
+  async function refreshChatPrefs(){
+    try{ var snap=await G(XROOT+'/chatPrefs/'+myU()); _chatPrefs=snap.val()||{pin:[],arch:[]}; }catch(e){ _chatPrefs=chatPrefs(); }
+  }
+  function isPinnedChat(k){ var c=chatPrefs(); return (c.pin||[]).indexOf(k)>=0; }
+  function isArchivedChat(k){ var c=chatPrefs(); return (c.arch||[]).indexOf(k)>=0; }
+  async function setChatPrefs(c){
+    await S(XROOT+'/chatPrefs/'+myU(),{pin:c.pin||[],arch:c.arch||[]});
+    _chatPrefs=c;
+    try{ host('renderDeskConvList')(); }catch(e){}
+  }
+  function openChatPin(){
+    if(!myU()){ ntf('請先登入'); return; }
+    refreshChatPrefs().then(function(){
+      var v=chatPrefs();
+      var gs=forwardTargets().filter(function(t){ return t.k!=='__class__'; });
+      if(!gs.length){ sheet('置頂／歸檔對話','<div class="nw-empty">你目前沒有群組或私人對話</div>',''); return; }
+      var body='<div class="nw-tip">置頂對話排最上面、歸檔收起來（所有裝置同步）。</div><div class="nw-list">'+gs.map(function(t){
+        var p=(v.pin||[]).indexOf(t.k)>=0, a=(v.arch||[]).indexOf(t.k)>=0;
+        return '<div class="nw-item"><div class="dup"><b>'+esc(t.n)+'</b><span class="sub" style="margin:0 4px">'+esc(t.d)+'</span><button class="nw-btn sm'+(p?' primary':'')+'" data-togpin="'+ea(t.k)+'">'+(p?'已置頂':'置頂')+'</button><button class="nw-btn sm'+(a?' danger':'')+'" data-togarch="'+ea(t.k)+'">'+(a?'已歸檔':'歸檔')+'</button></div></div>';
+      }).join('')+'</div>';
+      var mask=sheet('置頂／歸檔對話',body,'');
+      function save(next){ mask.remove(); setChatPrefs(next).then(function(){ openChatPin(); }); }
+      mask.querySelectorAll('[data-togpin]').forEach(function(b){ b.onclick=function(){ var k=b.getAttribute('data-togpin'); var v2=chatPrefs(); var pin=(v2.pin||[]).slice(); var arch=(v2.arch||[]).slice(); if(pin.indexOf(k)>=0) pin=pin.filter(function(x){return x!==k;}); else pin.push(k); save({pin:pin,arch:arch}); }; });
+      mask.querySelectorAll('[data-togarch]').forEach(function(b){ b.onclick=function(){ var k=b.getAttribute('data-togarch'); var v2=chatPrefs(); var pin=(v2.pin||[]).slice(); var arch=(v2.arch||[]).slice(); if(arch.indexOf(k)>=0) arch=arch.filter(function(x){return x!==k;}); else { arch.push(k); pin=pin.filter(function(x){return x!==k;}); } save({pin:pin,arch:arch}); }; });
+    });
+  }
+  function decorateDeskConvList(){
+    try{
+      var list=document.getElementById('dcList'); if(!list) return;
+      var c=chatPrefs(); var items=Array.prototype.slice.call(list.querySelectorAll('.dc-item'));
+      var pinned=[], rest=[];
+      items.forEach(function(it){
+        var k=it.getAttribute('data-arg');
+        if(!k){ rest.push(it); return; }
+        if((c.arch||[]).indexOf(k)>=0){ it.style.display='none'; return; }
+        if((c.pin||[]).indexOf(k)>=0){ if(!it.querySelector('.nw-pinmark')){ var info=it.querySelector('.dc-info'); if(info){ var sp=document.createElement('span'); sp.className='nw-pinmark'; sp.textContent='📌'; it.insertBefore(sp,it.firstChild); } } pinned.push(it); }
+        else rest.push(it);
+      });
+      if(pinned.length){ pinned.concat(rest).forEach(function(it){ list.appendChild(it); }); }
+    }catch(e){}
+  }
+  function mentionAllInsert(){
+    if(!m()) return;
+    try{
+      var f=host('msgInput'); var inp=f||document.getElementById('msgInput');
+      if(!inp) return;
+      var cur=String(inp.value||'').trim();
+      if(cur.indexOf('@全體成員')<0) inp.value='@全體成員 '+cur;
+      inp.focus(); try{ inp.dispatchEvent(new Event('input')); }catch(e){}
+      ntf('已插入 @全體成員，按送出通知全班');
+    }catch(e){}
+  }
+  function decorateMentionAll(){
+    try{ var box=document.getElementById('chatBox'); if(box&&box.innerText.indexOf('@全體成員')>=0){ box.querySelectorAll('.mention').forEach(function(el){ if(el.textContent.trim()==='@全體成員') el.classList.add('nw-mention-all'); }); } }catch(e){}
+  }
+  function hideLastSeen(){ var p=lsGet(X+'_privacy',{}); return p.lastSeen===true; }
+  function notifBlocked(title,body){
+    var p=lsGet(X+'_privacy',{});
+    if(p.hideNotif===false) return true;      /* 隱藏通知內容：正文改為提示 */
+    return false;
+  }
+  function notifRewrite(title){ var p=lsGet(X+'_privacy',{}); return (p.hideNotif===false)?'你有新訊息（內容已隱藏）':title; }
+
+  /* ────────────── 15. 排程發送 ────────────── */
+  function scheduleMsg(){
+    var body='<label class="nw-lbl">訊息內容</label><textarea class="nw-in" id="nwScText" rows="2" maxlength="300" placeholder="到點自動發送到班級聊天室"></textarea><label class="nw-lbl">發送時間</label><input type="datetime-local" class="nw-in" id="nwScAt">';
+    var mask=sheet('排程發送',body,'<button class="nw-btn primary" id="nwScGo">排程</button>');
+    mask.querySelector('#nwScGo').onclick=async function(){
+      var t=val('nwScText'), at=val('nwScAt'); if(!t){ ntf('請輸入內容'); return; }
+      var ts=at?new Date(at).getTime():0; if(!ts||ts<Date.now()-60000){ ntf('請選擇未來時間'); return; }
+      await P(XROOT+'/scheduled',{text:t,at:ts,by:myU(),byName:myName(),createdAt:Date.now()});
+      mask.remove(); ntf('已排程，到點自動送出（請保持聊天室開著）');
+    };
+  }
+  var scTimer=0;
+  function scheduleCheck(){
+    if(scTimer) return;
+    scTimer=setInterval(async function(){
+      try{
+        if(!m()) return;
+        var snap=await G(XROOT+'/scheduled'); var v=snap.val()||{}; var now=Date.now();
+        for(var k in v){ var x=v[k]; if(x&&x.by===myU()&&x.at<=now){ await RM(XROOT+'/scheduled/'+k); try{ await doSendText(x.text,'__class__'); ntf('排程訊息已送出'); }catch(e){} } }
+      }catch(e){}
+    },20000);
+  }
+
+  /* ────────────── 16. 聊天記錄備份 ────────────── */
+  function backupChat(){
+    var all=allMsgsSafe(); var ver=(host('version')&&host('version')())||'';
+    var data={exportedAt:Date.now(),v:ver,messages:all};
+    var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='chat-backup-'+today()+'.json'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },3000);
+    ntf('已匯出 '+all.length+' 則訊息（本機 JSON）');
+  }
+
+  /* ────────────── 17. 封鎖 / 隱私 / 登入設備 ────────────── */
+  function openBlocked(){
+    var body='<div class="nw-tip">封鎖後你看不到對方的訊息（只有你的畫面），對方不會收到通知。</div><div class="nw-list" id="nwBlkList"></div><label class="nw-lbl">新增封鎖</label><div class="nw-row"><select class="nw-select" id="nwBlkSel" style="flex:1 1 160px"></select><button class="nw-btn danger" id="nwBlkAdd">封鎖</button></div>';
+    var mask=sheet('封鎖名單',body,'');
+    var opts=Object.keys(allUsersSafe()).filter(function(u){ return u!==myU()&&allUsersSafe()[u].role!=='ai'; }).map(function(u){ return '<option value="'+ea(u)+'">'+esc(allUsersSafe()[u].displayName||u)+'</option>'; }).join('');
+    mask.querySelector('#nwBlkSel').innerHTML=opts;
+    function paint(){
+      var ks=Object.keys(_blocked||{});
+      mask.querySelector('#nwBlkList').innerHTML=ks.length?ks.map(function(u){ var x=_blocked[u]||{}; return '<div class="nw-blockrow"><div class="u">'+esc(x.name||u)+'<small>'+esc(u)+'</small></div><button class="nw-btn sm" data-unblk="'+ea(u)+'">解除</button></div>'; }).join(''):'<div class="nw-empty">沒有封鎖任何人</div>';
+      mask.querySelectorAll('[data-unblk]').forEach(function(b){ b.onclick=function(){ delete _blocked[b.getAttribute('data-unblk')]; lsSet(X+'_blocked',_blocked); paint(); try{ host('render')(); }catch(e){} }; });
+    }
+    paint();
+    mask.querySelector('#nwBlkAdd').onclick=function(){
+      var u=mask.querySelector('#nwBlkSel').value; if(!u) return;
+      var x=allUsersSafe()[u]||{}; _blocked[u]={name:(x.displayName||u),at:Date.now()}; lsSet(X+'_blocked',_blocked); paint(); ntf('已封鎖 '+_blocked[u].name); try{ host('render')(); }catch(e){}
+    };
+  }
+  function openPrivacy(){
+    var priv=lsGet(X+'_privacy',{});
+    var hn=lsGet(X+'_hideNotif',true);
+    var body='<div class="nw-kv"><div class="k">最後上線時間<small>開啟後，其他人看不到你是否在線</small></div><button class="nw-switch'+(priv.lastSeen===false?' on':'')+'" data-pv="lastSeen"></button></div>'
+      +'<div class="nw-kv"><div class="k">隱藏通知內容<small>瀏覽器通知不顯示訊息文字</small></div><button class="nw-switch'+(hn===false?' on':'')+'" data-pv="hideNotif"></button></div>'
+      +'<div class="nw-kv"><div class="k">封鎖名單<small>看不到被封鎖者訊息</small></div><button class="nw-btn sm" id="nwPrBlk">管理</button></div>'
+      +'<div class="nw-kv"><div class="k">登入設備<small>誰在登入你的帳號</small></div><button class="nw-btn sm" id="nwPrDev">查看</button></div>';
+    var mask=sheet('隱私設定',body,'');
+    mask.querySelectorAll('[data-pv]').forEach(function(b){ b.onclick=function(){
+      var k=b.getAttribute('data-pv');
+      if(k==='hideNotif'){ hn=!hn; lsSet(X+'_hideNotif',hn); b.classList.toggle('on',hn===true); }
+      else{ priv[k]=!priv[k]; lsSet(X+'_privacy',priv); b.classList.toggle('on',!!priv[k]); }
+    }; });
+    mask.querySelector('#nwPrBlk').onclick=function(){ mask.remove(); openBlocked(); };
+    mask.querySelector('#nwPrDev').onclick=function(){ mask.remove(); openDevices(); };
+  }
+  function devId(){
+    var id=lsGet(X+'_dev',null);
+    if(!id){ id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); lsSet(X+'_dev',id); }
+    return id;
+  }
+  async function registerDevice(){
+    if(!myU()) return;
+    try{
+      var ua=navigator.userAgent||'';
+      var os=/Android/i.test(ua)?'Android':(/iPhone|iPad/i.test(ua)?'iOS':(/Windows/i.test(ua)?'Windows':(/Mac/i.test(ua)?'Mac':'其他')));
+      var br=/Edg\//i.test(ua)?'Edge':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':(/Firefox\//i.test(ua)?'Firefox':'其他')));
+      var info=os+' · '+br;
+      var p='nwDevices/'+myU()+'/'+devId();
+      var cur=(await G(p)).val();
+      if(cur&&cur.forced===true){ try{ host('handleLogout')(); }catch(e){} return; }
+      await S(p,{info:info,ua:ua.slice(0,160),at:Date.now(),current:true});
+    }catch(e){}
+  }
+  async function openDevices(){
+    var mask=sheet('登入設備','<div class="nw-empty">正在載入…</div>','');
+    try{
+      var snap=await G('nwDevices/'+myU()); var v=snap.val()||{}; var cur=devId();
+      var arr=Object.keys(v).map(function(k){ var x=v[k]; x._k=k; return x; }).sort(function(a,b){ return (b.at||0)-(a.at||0); });
+      var body='<div class="nw-tip">這裡顯示登入過你帳號的裝置。按「踢下線」後，該裝置會自動登出。</div><div class="nw-list">'+(arr.length?arr.map(function(x){
+        var isCur=x._k===cur;
+        return '<div class="nw-blockrow"><div class="u">'+esc(x.info||'未知裝置')+(isCur?' <span class="nw-chip">目前這台</span>':'')+'<small>'+esc(new Date(x.at||0).toLocaleString())+'</small></div>'+(isCur?'':'<button class="nw-btn sm danger" data-kick="'+ea(x._k)+'">踢下線</button>')+'</div>';
+      }).join(''):'<div class="nw-empty">沒有記錄</div>')+'</div>';
+      mask.querySelector('.nw-b').innerHTML=body;
+      mask.querySelectorAll('[data-kick]').forEach(function(b){ b.onclick=async function(){
+        await U('nwDevices/'+myU()+'/'+b.getAttribute('data-kick'),{forced:true,forcedAt:Date.now()});
+        ntf('已踢下線');
+      }; });
+    }catch(e){ mask.querySelector('.nw-b').innerHTML='<div class="nw-empty">載入失敗：'+esc(e&&e.message||e)+'</div>'; }
+  }
+
+  /* ────────────── 18. 釘選／收藏列表 ────────────── */
+  async function openPins(){
+    await refreshLists(true);
+    var all=allMsgsSafe(); var p=all.filter(function(msg){ return isPinned(msg.id); });
+    var body='<div class="nw-list">'+(p.length?p.map(function(msg){ return '<div class="nw-item"><div class="dup"><b>'+esc(msg.displayName||'')+'</b><span class="sub">'+esc(new Date(msg.createdAt||0).toLocaleString())+'</span></div><div class="sub" style="white-space:pre-wrap">'+esc(String(msg.text||'[非文字]').slice(0,200))+'</div></div>'; }).join(''):'<div class="nw-empty">沒有釘選訊息</div>')+'</div>';
+    sheet('釘選訊息',body,'');
+  }
+  function openSaved(){
+    var ks=Object.keys(_saved||{});
+    var arr=ks.map(function(k){ var x=_saved[k]; x._k=k; return x; }).sort(function(a,b){ return (b.at||0)-(a.at||0); });
+    var body='<div class="nw-list">'+(arr.length?arr.map(function(x){ return '<div class="nw-item"><div class="dup"><b>'+esc(x.name||'')+'</b><span class="sub">'+esc(new Date(x.at||0).toLocaleString())+'</span><button class="nw-del" data-svdel="'+ea(x._k)+'">取消收藏</button></div><div class="sub" style="white-space:pre-wrap">'+esc(x.text||'')+'</div></div>'; }).join(''):'<div class="nw-empty">還沒有收藏任何訊息</div>')+'</div>';
+    var mask=sheet('訊息收藏',body,'');
+    mask.querySelectorAll('[data-svdel]').forEach(function(b){ b.onclick=function(){ delete _saved[b.getAttribute('data-svdel')]; lsSet(X+'_saved',_saved); mask.remove(); openSaved(); }; });
+  }
+
+  /* ────────────── 19. 班級空間 hub ────────────── */
+  function openHub(){
+    var tiles=[
+      ['cal','班級日曆','活動・報名 RSVP'],['files','群檔案','文件夾・上傳下載'],['album','群相簿','活動相片'],
+      ['board','清單','待辦・任務・表單'],['remind','提醒','個人提醒'],['ai','AI 助手','摘要未讀・搜尋'],
+      ['events','今日活動','今天有咩事'],['story','24h 動態','限時 24 小時'],['loc','實時位置','共享位置'],
+      ['pin','置頂／歸檔','對話管理'],['saved','訊息收藏','收藏的訊息'],['pins','釘選訊息','釘選的訊息'],
+      ['privacy','隱私設定','封鎖・通知'],['devices','登入設備','踢下線'],['backup','聊天備份','匯出 JSON'],
+      ['sched','排程發送','定時送出'],['mark','圖片標注','在圖上圈寫'],['mentionall','@全體成員','一句通知全班']
+    ];
+    var body='<div class="nw-hub">'+tiles.map(function(t){ return '<button data-hub="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></button>'; }).join('')+'</div><div class="nw-tip" style="margin-top:10px">提示：長按任何訊息 → 編輯／轉發／釘選／收藏／閱後即焚／消失訊息／多選。多選可一次轉發、收藏或刪除多則。</div>';
+    var mask=sheet('班級空間',body,'');
+    mask.querySelectorAll('[data-hub]').forEach(function(b){ b.onclick=function(){ var k=b.getAttribute('data-hub'); mask.remove(); hubGo(k); }; });
+  }
+  function hubGo(k){
+    switch(k){
+      case 'cal': openCal(); break; case 'files': openFiles(); break; case 'album': openAlbum(); break;
+      case 'board': openBoard(); break; case 'remind': openRemind(); break; case 'ai': openAIAssistPanel(); break;
+      case 'events': openEvents(); break; case 'story': openStory(); break; case 'loc': openLiveShare(); break;
+      case 'pin': openChatPin(); break; case 'saved': openSaved(); break; case 'pins': openPins(); break;
+      case 'privacy': openPrivacy(); break; case 'devices': openDevices(); break; case 'backup': backupChat(); break;
+      case 'sched': scheduleMsg(); break; case 'mark': markImageUI(); break; case 'mentionall': mentionAllInsert(); break;
+    }
+  }
+
+  /* ────────────── 20. 動作對應 ────────────── */
+  function menuAct(a,msgId,msg){
+    if(a==='nwEdit') editMsg(msgId);
+    else if(a==='nwForward') forwardMsg(msgId);
+    else if(a==='nwPin') togglePin(msgId,msg);
+    else if(a==='nwSave') toggleSave(msgId,msg);
+    else if(a==='nwBurn') burnMsg(msgId);
+    else if(a==='nwTtl') ttlMsg(msgId);
+    else if(a==='nwSelect') startSelect(msgId);
+  }
+  function dispatch(a){
+    if(a==='nwOpenHub') openHub();
+    else if(a==='nwOpenPrivacy') openPrivacy();
+    else if(a==='nwOpenDevices') openDevices();
+    else if(a==='nwOpenBlocked') openBlocked();
+    else if(a==='nwOpenCal') openCal();
+    else if(a==='nwOpenFiles') openFiles();
+    else if(a==='nwOpenAlbum') openAlbum();
+    else if(a==='nwOpenBoard') openBoard();
+    else if(a==='nwOpenTemplates') openBoard('form');
+    else if(a==='nwOpenRemind') openRemind();
+    else if(a==='nwOpenAI') openAIAssistPanel();
+    else if(a==='nwOpenEvents') openEvents();
+    else if(a==='nwOpenStory') openStory();
+    else if(a==='nwOpenPinBoard') openPins();
+  }
+
+  /* ────────────── 21. 全域點擊 ────────────── */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest) return;
+    var el;
+    if((el=t.closest('[data-nw]'))){
+      e.preventDefault();
+      var a=el.getAttribute('data-nw');
+      if(a==='menu'){ var pp=document.getElementById('plusPanel'); if(pp) pp.classList.add('hidden'); openHub(); return; }
+      if(a==='selForward'){ selForward(); return; }
+      if(a==='selSave'){ selSave(); return; }
+      if(a==='selDel'){ selDel(); return; }
+      if(a==='selCancel'){ exitSelect(); return; }
+    }
+    if(SEL.on){
+      var mEl=t.closest('#chatBox .msg[data-msgid], #pcBody .msg[data-msgid]');
+      if(mEl){
+        e.preventDefault(); e.stopPropagation();
+        var id=mEl.getAttribute('data-msgid');
+        if(id){ if(SEL.ids[id]) delete SEL.ids[id]; else SEL.ids[id]=1; }
+        try{ host('render')(); }catch(err){}
+        var gk=(window.NW_HOST&&window.NW_HOST.currentGroupKey)||null;
+        if(document.getElementById('pcBody')&&gk&&host('renderGroupChat')){ try{ host('renderGroupChat')(gk); }catch(err){} }
+        return;
+      }
+    }
+  }, true);
+
+  /* 多選模式下阻止 openMsgMenu（capture 已 stop，再用 bubble 保險） */
+  document.addEventListener('click',function(e){
+    if(!SEL.on) return; if(!e.target||!e.target.closest) return;
+    if(e.target.closest('#chatBox .msg[data-msgid], #pcBody .msg[data-msgid]')) e.stopImmediatePropagation();
+  }, false);
+
+  /* ────────────── 22. 初始化 ────────────── */
+  function init(){
+    try{ _saved=lsGet(X+'_saved',{}); _blocked=lsGet(X+'_blocked',{}); }catch(e){}
+    remindCheck(); scheduleCheck();
+    refreshChatPrefs().then(function(){ try{ host('renderDeskConvList')(); }catch(e){} });
+    setInterval(function(){ try{ registerDevice(); }catch(e){} }, 60000);
+    refreshLists(true).catch(function(){});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  /* 主模組之後才掛 NW_HOST（模組執行其間 NW 不會被呼叫）→ 定時刷新 pin/saved 快取 */
+  setInterval(function(){ try{ if(document.getElementById('chatBox')) refreshLists(false); }catch(e){} }, 30000);
+
+  window.NW_UI={
+    mainMsgHTML:mainMsgHTML, groupMsgHTML:groupMsgHTML, afterRenderAll:afterRenderAll, afterRenderGroup:afterRenderGroup,
+    filterBlocked:filterBlocked, menuAct:menuAct, dispatch:dispatch,
+    isPinned:isPinned, isSaved:isSaved,
+    openHub:openHub, openPrivacy:openPrivacy, openDevices:openDevices, openBlocked:openBlocked,
+    openCal:openCal, openFiles:openFiles, openAlbum:openAlbum, openBoard:openBoard, openRemind:openRemind,
+    openAIAssistPanel:openAIAssistPanel, openEvents:openEvents, openStory:openStory, openPins:openPins, openLiveShare:openLiveShare,
+    markImageUI:markImageUI, scheduleMsg:scheduleMsg, backupChat:backupChat, aiSummary:aiSummary, aiSearchUI:aiSearchUI,
+    mentionAllInsert:mentionAllInsert, decorateDeskConvList:decorateDeskConvList, hideLastSeen:hideLastSeen, notifBlocked:notifBlocked, notifRewrite:notifRewrite, refreshChatPrefsAndDesk:function(){ refreshChatPrefs().then(function(){ try{ host('renderDeskConvList')(); }catch(e){} }); },
+    editMsg:editMsg, forwardMsg:forwardMsg, togglePin:togglePin, toggleSave:toggleSave, burnMsg:burnMsg, ttlMsg:ttlMsg, startSelect:startSelect,
+    openChatPin:openChatPin, openSaved:openSaved, openPins:openPins, openChatPin2:openChatPin
+  };
+})();
+
 </script>
 </body>
 </html>
